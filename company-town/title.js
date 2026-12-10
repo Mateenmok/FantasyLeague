@@ -39,10 +39,13 @@
   }
   function directory() {
     showPanel('Corporation directory');
+    const briefing = document.createElement('p');
+    briefing.className = 'district-briefing';
+    briefing.textContent = 'In Prospera, each PokéLeague GM owns a corporation. Select a company to view its profile.';
     const grid = document.createElement('div');
     grid.className = 'full-grid';
     grid.append(...corporations.map(card));
-    panelBody.append(grid);
+    panelBody.append(briefing, grid);
   }
   function dossier(corp) {
     showPanel(corp.name);
@@ -93,22 +96,6 @@
   byId('tune').addEventListener('click', () => { channel = (channel + 1) % corporations.length; tune(); });
   byId('ad-detail').addEventListener('click', () => dossier(corporations[channel]));
   byId('directory').addEventListener('click', directory);
-  byId('briefing').addEventListener('click', () => {
-    showPanel('Season briefing');
-    const copy = document.createElement('div');
-    copy.className = 'brief-copy';
-    const lead = document.createElement('h3');
-    lead.textContent = 'Welcome to Novara.';
-    const text = document.createElement('p');
-    text.textContent = 'In Season 2, each PokéLeague GM owns a corporation. Step onto the Novara platform and you’ll see their names in neon above the street. Tune the city broadcast or open the directory to meet the companies behind the league.';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'primary';
-    button.textContent = 'Open corporation directory →';
-    button.addEventListener('click', directory);
-    copy.append(lead, text, button);
-    panelBody.append(copy);
-  });
   byId('close').addEventListener('click', () => panel.close());
   panel.addEventListener('click', event => { if (event.target === panel) panel.close(); });
 
