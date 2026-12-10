@@ -1,8 +1,5 @@
 import { portrait } from './portrait.js';
 import { appearanceFor } from '../studio/appearance.js';
-import { parcels, venues } from './parcels.js';
-const lots=[...venues,...parcels];
-let geography;
 
 const get=id=>document.getElementById(id);
 const corporation=new URLSearchParams(location.search).get('corporation');
@@ -28,20 +25,8 @@ const pages={
 
 };
 const directory=['team','matchups','standings','trades','rosters','profiles','waivers','fnpl','stats','prep','matchprep','history','casino','travel','home','account','admin','registry'];
-const positionKey='prospera.return.v1.'+corporation;
-let travel=null,teleport=false,lastPosition=null,returnPosition=null,ambience=null,ambientTone=null;
-function stopAmbience(){if(ambience){ambience.close().catch(()=>{});ambience=null;ambientTone=null;}get('ambience').setAttribute('aria-pressed','false');}
-function toggleAmbience(){
-  if(ambience){stopAmbience();return;}
-  try{
-    const ac=new AudioContext(),osc=ac.createOscillator(),gain=ac.createGain();
-    osc.type='sine';osc.frequency.value=82.4;gain.gain.value=.018;osc.connect(gain).connect(ac.destination);osc.start();
-    const harmonic=ac.createOscillator();harmonic.frequency.value=123.47;harmonic.connect(gain);harmonic.start();
-    ambience=ac;ambientTone=osc;get('ambience').setAttribute('aria-pressed','true');
-  }catch{stopAmbience();}
-}
 let snapshot, appearance, controller, transitions=Promise.resolve(), poll, busy=false, disposed=false;
-let currentDoor=null,blocked3D=false, draftText='Draft room';
+let blocked3D=false, draftText='Draft room';
 const art=id=>'../assets/Prospera-Registry-Icons/webp/128/'+id+'.webp';
 
 function button(label,action,style='action'){
@@ -66,7 +51,7 @@ function show(title,section='Prospera',full=false) {
   panel.scrollTop=0;get('close').focus();
 }
 function quickMenu(){
-  show('League Menu','Prospera Central');
+  show('League Menu',get('world').hidden?'Prospera Central':'Prospera');
   const identity=document.createElement('div');identity.className='menu-identity';
   const crest=new Image();crest.src=art(company.id);crest.alt='';identity.append(crest,company.name);
   body.append(identity);
@@ -76,7 +61,9 @@ function quickMenu(){
   for(const [title,keys] of sections){
     const group=document.createElement('section');group.className='menu-group';
     const heading=document.createElement('h3');heading.textContent=title;
-    const grid=document.createElement('div');tiles(grid,keys);group.append(heading,grid);body.append(group);
+    const grid=document.createElement('div');
+    tiles(grid,get('world').hidden?keys:keys.filter(key=>key!=='travel'));
+    group.append(heading,grid);body.append(group);
   }
 }
 function profiles(){
@@ -90,25 +77,23 @@ function profiles(){
   }
   body.append(grid);
 }
-function mapMenu(){
+async function mapMenu(){
+  if(!get('world').hidden)return;
   show('District map','Prospera Transit');
   const list=document.createElement('div');list.className='travel-list';body.append(list);
   function section(name){
     const heading=document.createElement('h3');heading.className='travel-quarter';heading.textContent=name;list.append(heading);
   }
-  const mobile=get('world').hidden;
+  const {parcels,venues}=await import('./parcels.js');
+  if(!list.isConnected || !panel.open || !get('world').hidden)return;
   function row(id,label,sub,disabled=false){
     const el=button(label,()=>{
-      if(mobile){if(id==='plaza')quickMenu();else venue(id);return;}
-      panel.close();
-      const lot=lots.find(l=>l.id===id);
-      if(!travel?.go(id,lot?lot.angle+Math.PI:0)){
-        mapMenu();const msg=document.createElement('p');msg.setAttribute('role','status');msg.textContent='Arrival occupied. Choose another stop or try again.';body.prepend(msg);
-      }
-    },'travel-stop');el.disabled=disabled || (!mobile && !travel);
+      if(id==='plaza'){quickMenu();return;}
+      venue([...venues,...parcels].find(lot=>lot.id===id));
+    },'travel-stop');el.disabled=disabled;
     const hint=document.createElement('small');hint.textContent=sub;el.append(hint);list.append(el);
   }
-  section('Public venues');row('plaza','Exchange Plaza',mobile?'League Menu':'Travel to plaza');
+  section('Public venues');row('plaza','Exchange Plaza','League Menu');
   for(const l of venues)row(l.id,l.name,l.id==='casino'?'Casino':'Public venue');
   let quarter;
   for(const l of parcels){
@@ -124,7 +109,7 @@ function openFeature(key) {
     import('./club.js').then(({club})=>{if(root.isConnected)club(root,corporation,()=>panel.close());}).catch(()=>{root.textContent='Could not load Closing Bell.';});return;
   }
   if(key==='studio'){
-    if(desktop.matches&&!blocked3D){if(lastPosition)sessionStorage.setItem(positionKey,JSON.stringify(lastPosition));location.assign(studio);return;}
+    if(desktop.matches&&!blocked3D){location.assign(studio);return;}
     show('Avatar studio',company.name);
     const root=document.createElement('div');root.className='wardrobe';body.append(root);
     import('./wardrobe.js').then(({wardrobe})=>wardrobe(root,gm,saved=>{
@@ -155,11 +140,12 @@ function openFeature(key) {
   });
   frame.src='../../'+path;body.append(strip,frame);
 }
-function venue(id){
+function venue(lot){
+  const id=lot.id;
   if(id==='central'){quickMenu();return;}
   if(id==='casino'){openFeature('casino');return;}
   if(id==='draft'||id==='studio'){openFeature(id);return;}
-  const lot=lots.find(l=>l.id===id);show(lot.name,lot.quarter||'Prospera');
+  show(lot.name,lot.quarter||'Prospera');
   if(id==='cafe'){
     const img=new Image();img.alt='';img.className='venue-image';img.src=art('dunkin-dittos');
     const description=document.createElement('p');description.textContent='The espresso machine hums beneath the league feed. This week’s matchups are on the café screen.';
@@ -186,53 +172,25 @@ function bulletin(draft) {
 function showDraft(text){
   for(const el of document.querySelectorAll('[data-bulletin]'))el.textContent=text;
 }
-function updatePin(x,z){
-  const {districtName,bounds}=geography;
-  const area = districtName(x,z), label = get('district-location');
-  if (label.textContent !== area){
-    label.textContent=area;
-    if(ambience && ambientTone)ambientTone.frequency.setTargetAtTime(({'Freight Street':61.7,'Ditto Terrace':98,'Neon Promenade':92.5})[area]||82.4,ambience.currentTime,.6);
-  }
-  get('pin').style.left=(x+bounds.x)/(2*bounds.x)*100+'%';
-  get('pin').style.top=(z-bounds.north)/(bounds.south-bounds.north)*100+'%';
-}
-function showPrompt(lot){
-  currentDoor=lot;const el=get('door');el.hidden=!lot;
-  if(lot)el.querySelector('span').textContent=lot.name;
-}
 function fallback(){
-  blocked3D=true;get('world-note').hidden=false;get('world-note').textContent='3D preview unavailable. All district destinations are available below.';
+  blocked3D=true;get('world-note').hidden=false;get('world-note').textContent='3D view unavailable. Use the menus below.';
   switchMode();
 }
-function setMap(){
-  const {bounds,bridge}=geography;if(get('map').querySelector('b'))return;
-  const crossing = get('map-bridge');
-  crossing.style.left=(bounds.x-bridge.end)/(bounds.x*2)*100+'%';
-  crossing.style.width=bridge.end/bounds.x*100+'%';
-  crossing.style.top=(bridge.z-bounds.north)/(bounds.south-bounds.north)*100+'%';
-  for(const lot of lots){
-    const mark=document.createElement('b');mark.style.backgroundColor=lot.neon;
-    mark.style.left=(lot.x+bounds.x)/(2*bounds.x)*100+'%';mark.style.top=(lot.z-bounds.north)/(bounds.south-bounds.north)*100+'%';mark.title=lot.name;get('map').append(mark);
-  }
-}
 function switchMode(){
-  controller?.abort();travel=null;showPrompt(null);
+  controller?.abort();
   const active=desktop.matches&&!blocked3D&&!disposed;
   get('world').hidden=!active;get('dashboard').hidden=active;
-  if(!active){stopAmbience();return;}
+  if(panel.open && (get('panel-title').textContent==='League Menu' || (active && body.querySelector('.travel-list'))))quickMenu();
+  if(!active)return;
   controller=new AbortController();
   const signal=controller.signal;
   transitions=transitions.then(async()=>{
     if(signal.aborted)return;
-    await document.fonts.load('28px HubDisplay');
-    const [{startWorld},map]=await Promise.all([import('./world.js'),import('./plaza.js')]);
-    geography=map;setMap();
+    const {startWorld}=await import('./world.js');
     if(signal.aborted)return;
     const oldCanvas=get('district-view'),canvas=oldCanvas.cloneNode(false);
     oldCanvas.replaceWith(canvas);
-    const saved=lastPosition || returnPosition;const initial=saved && geography.landing(saved.x,saved.z,saved.y);
-    await startWorld({initial,onReady:value=>{travel=value;travel.mode(teleport);},savePosition:p=>{lastPosition={x:p.x,y:p.y,z:p.z,level:p.level};},canvas,appearance,corporation,signal,prompt:showPrompt,interact:venue,
-      getMatchup:()=>snapshot.matchup,paused:()=>panel.open,onMove:updatePin,onLost:fallback});
+    await startWorld({canvas,appearance,signal,paused:()=>panel.open,onLost:fallback});
   }).catch(()=>{if(!signal.aborted)fallback();});
 }
 function signOut(){ProsperaGM.signOut();location.replace(registry);}
@@ -253,17 +211,10 @@ async function refresh(){
 }
 async function init(){
   if(!gm){location.replace(registry);return;}
-  try{
-    const saved=JSON.parse(sessionStorage.getItem(positionKey));sessionStorage.removeItem(positionKey);
-    if(saved)returnPosition=saved;
-  }catch{}
-  get('teleport').onclick=()=>{teleport=!teleport;travel?.mode(teleport);get('teleport').setAttribute('aria-pressed',String(teleport));get('district-view').focus();};
-  get('ambience').onclick=toggleAmbience;get('travel-map').onclick=mapMenu;
   get('registry').href=registry;get('registry').addEventListener('click',()=>ProsperaGM.signOut());
   get('gm-name').textContent=company.name;get('crest').src=art(company.id);
   tiles(get('tiles'),directory);
   get('close').onclick=()=>panel.close();get('menu-button').onclick=quickMenu;
-  get('door').onclick=()=>{if(currentDoor)venue(currentDoor.id);};
   panel.addEventListener('close',()=>{if(panel.open)return;body.replaceChildren();if(!get('world').hidden)get('district-view').focus({preventScroll:true});});
   for(const el of document.querySelectorAll('[data-feature]'))el.onclick=()=>openFeature(el.dataset.feature);
   try {
@@ -278,6 +229,6 @@ async function init(){
     get('loading').append(button('Retry',()=>location.reload()));
   }
 }
-window.addEventListener('pagehide',()=>{disposed=true;clearInterval(poll);stopAmbience();desktop.removeEventListener('change',switchMode);controller?.abort();});
+window.addEventListener('pagehide',()=>{disposed=true;clearInterval(poll);desktop.removeEventListener('change',switchMode);controller?.abort();});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 init();

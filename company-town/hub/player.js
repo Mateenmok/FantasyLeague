@@ -1,7 +1,7 @@
 import * as T from '../studio/vendor/three.js';
 import { makeBody, makeHead, shadow } from '../studio/model.js';
 import { footstep, walkSpeed } from './locomotion.js';
-import { groundHeight } from './plaza.js';
+import { groundHeight } from './walking-area.js';
 
 export function createPlayer(appearance) {
   const root = new T.Group(), model = new T.Group();
