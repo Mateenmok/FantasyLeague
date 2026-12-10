@@ -1,5 +1,7 @@
 import * as T from '../studio/vendor/three.js';
-import { lots, fromLot, entrance, lamps, planters } from './plaza.js';
+import { lots, fromLot, entrance, lamps, planters, freight, terraceTables, courtClock } from './plaza.js';
+import { buildStorefront } from './storefronts.js';
+import { buildStreets } from './streets.js';
 import { brandIcon } from '../studio/model.js';
 
 const boxGeometry = () => new T.BoxGeometry(1,1,1);
@@ -16,13 +18,17 @@ export async function buildDistrict(scene, corporation) {
   const solid=[], glow=[], props=new T.Object3D(), group=new T.Group();
   let broadcast, lastMatch;
   scene.add(group);
-  function box(x,y,z,w,h,d,color,angle=0,lit=false) {
-    (lit?glow:solid).push({x,y,z,w,h,d,color,angle});
+  function box(x,y,z,w,h,d,color,angle=0,lit=false,roll=0) {
+    (lit?glow:solid).push({x,y,z,w,h,d,color,angle,roll});
   }
   const loader=new T.TextureLoader();
-  const signIds=[...new Set([corporation,'the-north-fake','dunkin-dittos','typhlos','slowlex','ragebull'])];
-  const brands=new Map(await Promise.all(signIds.map(async id=>{
-    const tex=await loader.loadAsync(brandIcon(id));tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return [id,tex];
+  const signIds=[...new Set([corporation,'the-worm-depot','the-north-fake','dunkin-dittos','typhlos','slowlex','ragebull'])];
+  const signEntries=signIds.map(id=>[id,brandIcon(id)]);
+  signEntries.push(['cafe-enamel',new URL('../assets/corporations/DunkinDittos.webp',import.meta.url).href],
+    ['depot-enamel',new URL('../assets/corporations/WormDepot.webp',import.meta.url).href]);
+  const brands=new Map(await Promise.all(signEntries.map(async ([id,url])=>{
+    const texture=await loader.loadAsync(url);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4;
+    return [id,texture];
   })));
   function print(x,y,z,w,h,angle,texture) {
     const panel=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:texture,side:T.FrontSide}));
@@ -37,7 +43,7 @@ export async function buildDistrict(scene, corporation) {
       ctx.fillStyle=accent;for(let i=0;i<4;i++)ctx.fillRect(w-104+i*20,38,8,22);
     });
   }
-  const facadeNames={draft:['Draft Exchange','League operations'],hq:['Corporate HQ','Registry & rosters'],board:['League Broadcast','Standings / matchups'],studio:['The North Fake','GM outfitters'],cafe:['Dunkin’ Ditto’s','Coffee / open late']};
+  const facadeNames={draft:['Draft Exchange','League operations'],hq:['Corporate HQ','Registry & rosters'],board:['League Broadcast','Standings / matchups'],studio:['The North Fake','GM outfitters']};
   function towerGlass(seed,color) {
     return paint((ctx,w,h)=>{
       ctx.fillStyle='#222533';ctx.fillRect(0,0,w,h);
@@ -67,11 +73,6 @@ export async function buildDistrict(scene, corporation) {
           ctx.beginPath();ctx.moveTo(x+9,y);ctx.lineTo(x+21,y);ctx.lineTo(x+34,y+30);ctx.lineTo(x+26,y+38);
           ctx.lineTo(x+24,y+84);ctx.lineTo(x+4,y+84);ctx.lineTo(x+1,y+38);ctx.lineTo(x-6,y+30);ctx.closePath();ctx.fill();
         }
-      }else if(venue==='cafe'){
-        for(let row=0;row<2;row++){
-          const y=138+row*52;ctx.fillStyle='#4b3137';ctx.fillRect(202,y+16,266,7);
-          for(let j=0;j<7;j++){ctx.beginPath();ctx.strokeStyle=j%2?'#fb9d9e':'#eab36e';ctx.lineWidth=7;ctx.ellipse(222+j*36,y,12,7,0,0,Math.PI*2);ctx.stroke();}
-        }
       }else{
         ctx.fillStyle='#462e3b';ctx.fillRect(235,92,180,80);ctx.fillStyle=neon;ctx.fillRect(244,102,162,4);
         for(let i=0;i<6;i++){ctx.fillStyle=i%2?'#8c6a70':'#b99a87';ctx.fillRect(248,118+i*7,96+i*9,2);}
@@ -93,12 +94,24 @@ export async function buildDistrict(scene, corporation) {
     const place=fromLot(lot,0,lot.d/2+.5);mesh.position.set(place.x,.012,place.z);mesh.rotation.order='YXZ';mesh.rotation.set(-Math.PI/2,lot.angle,0,'YXZ');group.add(mesh);
   }
   // A second skyline beyond the transit line gives the plaza depth and parallax.
-  for(let i=0;i<28;i++) {
-    const x=(i%14-6.5)*5.6+(i>=14?2.8:0),z=i>=14?-37:-27-(i*7%5);
+  for(let i=0;i<40;i++) {
+    const x=(i%20-9.5)*5.6+(i>=20?2.8:0),z=i>=20?-37:-27-(i*7%5);
     const h=6+(i*13%17), w=2.5+(i*3%4)*.65;
     box(x,h/2-1,z,w,h,3.4,'#373346');print(x,h/2-1,z+1.71,w-.22,h-.4,0,glass[i%3]);
     box(x,h-.8,z,w*.8,.5,3,'#292738');box(x,h-.05,z,.13,1.3,.13,'#514357');
     if(i%4===0)box(x,h+.65,z,.15,.11,.15,'#ff817e',0,true);
+  }
+  // Maintenance yards beyond the district walls meet the skyline on either flank.
+  for(const side of [-1,1]){
+    box(side*35,-.58,4,16,.8,43,'#383541');
+    for(let i=0;i<5;i++){
+      const x=side*(33+(i%2)*2.6), z=-16+i*8.5, height=4.1+(i*3%5);
+      box(x,height/2-.1,z,6.8,height,6.2,'#484553');
+      print(x,height*.54,z+3.12,6.32,height*.65,0,glass[i%3]);
+      print(x-side*3.42,height*.58,z,5.85,height*.56,-side*Math.PI/2,glass[(i+1)%3]);
+      box(x,height,z,7.05,.20,6.43,'#635260');
+      box(x,height+.29,z,3.44,.57,2.11,'#353847');
+    }
   }
   // Raised transit viaduct, parapets, railing and lit underside.
   box(0,5.6,-18,64,.7,2.3,'#373746');
@@ -111,34 +124,23 @@ export async function buildDistrict(scene, corporation) {
   for(const [x,id] of [[-16,'slowlex'],[15,'typhlos'],[21,'ragebull']]){
     box(x,7.6,-16.5,2.75,2.75,.18,'#171622');print(x,7.6,-16.39,2.55,2.55,0,brands.get(id));
   }
-  // Large slate pavers, expansion joints, inlaid wayfinding and drain channels.
-  box(0,-.23,-1,34,.42,26,'#292733');
-  for(let i=-9;i<=9;i++)for(let j=-7;j<=6;j++){
-    const palette=['#373946','#343643','#393b45','#343641','#393945'];
-    box(i*1.82+(j%2)*.90,-.039,j*1.65,1.79,.065,1.625,palette[Math.abs(i*11+j*7+i*j)%5]);
-  }
-  for(const x of [-5.6,5.6]){
-    box(x,.007,-.7,.17,.015,20,'#211e29');
-    for(let z=-9;z<9;z+=2)box(x,.02,z,.055,.02,1.5,'#ffb270',0,true);
-  }
-  for(let i=0;i<26;i++){
-    const a=i/26*Math.PI*2;
-    box(Math.sin(a)*3,.014,3+Math.cos(a)*3,.55,.022,.06,i%3?'#b29380':'#f1b67b',a);
-  }
-  for(const x of [-15.9,15.9]) {
-    box(x,.32,0,.45,.64,24,'#34313d');box(x,.68,0,.11,.075,24,'#df9777',0,true);
-  }
-  box(0,.25,10.7,32,.5,.35,'#383342');box(0,.55,10.7,32,.07,.12,'#b58a7b');
+  buildStreets({box, print, paint});
   // Shop windows have an illuminated interior surface, display shelves and exterior mullions.
   for(const lot of lots){
     const {w,d,h,angle,neon,id}=lot, front=d/2;
+    const door=entrance(lot);box(door.x,.02,door.z,1.9,.02,.10,neon,angle,true);
+    lightPool(lot);
+    if(id==='cafe' || id==='depot'){
+      buildStorefront(lot,{group,box,print,paint,logo:brands.get(id+'-enamel'),registry:brands.get(lot.brand)});
+      continue;
+    }
     function part(x,y,z,width,height,depth,color,lit=false){
       const p=fromLot(lot,x,z);box(p.x,y,p.z,width,height,depth,color,angle,lit);
     }
     function sign(x,y,z,width,height,tex) {
       const p=fromLot(lot,x,z);return print(p.x,y,p.z,width,height,angle,tex);
     }
-    part(0,h/2,0,w,h,d,id==='cafe'?'#613447':'#343440');
+    part(0,h/2,0,w,h,d,'#343440');
     part(0,.18,0,w+.32,.36,d+.3,'#403e48');
     part(0,h,0,w+.24,.24,d+.24,'#282737');
     for(const side of [-1,1]){
@@ -168,7 +170,7 @@ export async function buildDistrict(scene, corporation) {
     const windows=shopWindow(brand || (id==='draft'?'ragebull':'slowlex'),neon,id);
     for(const side of [-1,1]){
       const x=side*(w*.29),pane=w*.30;
-      part(x,1.45,front+.055,pane,2.28,.09,id==='cafe'?'#e59e65':id==='studio'?'#9e7fa9':'#ac9a81',true);
+      part(x,1.45,front+.055,pane,2.28,.09,id==='studio'?'#9e7fa9':'#ac9a81',true);
       sign(x,1.44,front+.11,pane,2.16,windows);
       for(let j=0;j<4;j++)part(x-pane*.38+j*pane*.25,.43+(.27+j*.14)/2,front+.13,.18,.27+j*.14,.1,j%2?'#866471':'#45434e');
       for(const s of [-1,0,1])part(x+s*pane*.45,1.45,front+.15,.065,2.4,.14,'#2b2b38');
@@ -178,10 +180,6 @@ export async function buildDistrict(scene, corporation) {
     for(const s of [-1,1]){part(s*.31,1.23,front+.17,.55,2.2,.08,'#555161');part(s*.09,1.20,front+.23,.04,.48,.07,neon,true);}
     part(0,2.72,front+.25,w*.97,.22,.7,'#26232e');
     part(0,2.80,front+.61,w*.96,.06,.035,neon,true);
-    if(id==='cafe'){
-      for(let i=0;i<16;i++)part((i-7.5)*w/16,2.70,front+.54,w/16,.15,.70,i%2?'#ffb299':'#ac325e');
-      for(const x of [-w*.36,w*.36]){part(x,2.37,front+.71,.045,.45,.045,'#35242c');part(x,2.15,front+.71,.28,.25,.28,'#ffcd91',true);}
-    }
     if(id==='studio'||id==='hq'){
       // A projecting blade sign is readable while walking parallel to the storefront.
       part(w*.43,4.4,front+.65,.12,.14,1.18,'#4a4654');
@@ -194,9 +192,22 @@ export async function buildDistrict(scene, corporation) {
       sign(-w*.326,3.84,front+.19,1.86,1.86,brands.get(brand));
       sign(w*.133,3.73,front+.15,w*.65,1.29,placard(label,sub,neon));
     }else sign(0,3.92,front+.15,w*.92,1.62,placard(label,sub,neon));
-    const door=entrance(lot);box(door.x,.02,door.z,1.9,.02,.10,neon,angle,true);
-    lightPool(lot);
   }
+  const contactTexture=paint((ctx,w,h)=>{
+    const shade=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
+    shade.addColorStop(0,'#19101cbb');shade.addColorStop(.52,'#19101c82');shade.addColorStop(1,'#19101c00');
+    ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+  },128,128);
+  const footprints=[...lots.map(l=>[l.x,l.z,l.w+2.6,l.d+2.1,l.angle]),
+    ...terraceTables.map(([x,z])=>[x,z,3.35,3.0,0]),...freight.map(([x,z])=>[x,z,2.7,2.3,0]),
+    ...planters.map(p=>[p.x,p.z,3.3,2.4,0]),[courtClock.x,courtClock.z,3.1,2.8,0]];
+  const contact=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({
+    map:contactTexture,transparent:true,depthWrite:false}),footprints.length);
+  footprints.forEach(([x,z,w,d,angle],i)=>{
+    props.position.set(x,.013,z+.18);props.rotation.set(-Math.PI/2,angle,0,'YXZ');props.scale.set(w,d,1);
+    props.updateMatrix();contact.setMatrixAt(i,props.matrix);
+  });
+  contact.renderOrder=-1;contact.computeBoundingSphere();group.add(contact);
   const shrubGeo=new T.IcosahedronGeometry(1,1), shrubMat=new T.MeshStandardMaterial({color:'#61374c',roughness:.94,flatShading:true});
   for(const {x,z} of planters){
     box(x,.36,z,2.35,.7,1.04,'#34323c');box(x,.71,z,2.43,.10,1.13,'#8b7770');box(x,.78,z,2.12,.07,.86,'#352c35');
@@ -215,7 +226,7 @@ export async function buildDistrict(scene, corporation) {
   for(const [instances,mat] of [[solid,new T.MeshStandardMaterial({roughness:.74,metalness:.23})],[glow,new T.MeshBasicMaterial()]]){
     const batch=new T.InstancedMesh(cube,mat,instances.length);
     instances.forEach((b,i)=>{
-      props.position.set(b.x,b.y,b.z);props.rotation.set(0,b.angle,0);props.scale.set(b.w,b.h,b.d);props.updateMatrix();
+      props.position.set(b.x,b.y,b.z);props.rotation.set(0,b.angle,b.roll,'YXZ');props.scale.set(b.w,b.h,b.d);props.updateMatrix();
       batch.setMatrixAt(i,props.matrix);batch.setColorAt(i,new T.Color(b.color));
     });
     batch.instanceMatrix.needsUpdate=true;batch.instanceColor.needsUpdate=true;batch.computeBoundingSphere();group.add(batch);

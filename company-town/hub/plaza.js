@@ -4,11 +4,40 @@ export const lots = [
   { id:'hq', name:'Corporate HQ', x:-8.6, z:-9.1, w:6.8, d:5, h:7, angle:.22, neon:'#eac277' },
   { id:'board', name:'League Broadcast', x:8.7, z:-9, w:7.2, d:4.7, h:6.8, angle:-.23, neon:'#68e3df' },
   { id:'studio', name:'The North Fake', x:-12.9, z:1.5, w:7.6, d:4.8, h:5.6, angle:1.04, neon:'#cd7dff', brand:'the-north-fake' },
-  { id:'cafe', name:'Dunkin’ Ditto’s', x:12.8, z:1.6, w:7.6, d:4.6, h:5, angle:-1.04, neon:'#ff67ae', brand:'dunkin-dittos' },
+  { id:'cafe', name:'Dunkin’ Ditto’s', x:12.8, z:1.6, w:8.4, d:5.2, h:4.8, angle:-.84, neon:'#ff67ae', brand:'dunkin-dittos' },
+  { id:'depot', name:'The Worm Depot', x:-20.8, z:-7.8, w:9.5, d:6.1, h:5.6, angle:.10, neon:'#ff9d46', brand:'the-worm-depot' },
 ];
-export const planters = [{x:-6.8,z:.6},{x:6.8,z:.6}];
-export const lamps = [[-14,7],[14,7],[-5,-9.8],[5,-10]];
-export const bounds = { x:15.2, north:-11.1, south:9.9 };
+export const planters = [{x:-6.8,z:.6},{x:6.8,z:.6},{x:-15.3,z:11.2},{x:-21.5,z:11.2},{x:19.8,z:-7}];
+export const lamps = [[-14,5.8],[14,7],[-5,-9.8],[5,-10],[-24,6],[-9,13],[8,13],[24,6],[23.9,-4]];
+export const bounds = { x:27, north:-14.5, south:24.5 };
+export const bridge = { z:20, width:4.6, end:22, crest:12, rise:3.1, quay:15 };
+export const terraceTables = [[12,7.9],[16.2,8.6],[20.3,8.6]];
+export const freight = [[-25,-1.4],[-23.1,-1.6],[-24.8,.45]];
+export const courtClock = { x:-18.5, z:10.45 };
+export const signposts = [[-7.3,9.8],[21.3,10.8]];
+const radius = .65;
+
+export function groundHeight(x,z) {
+  if (Math.abs(z - bridge.z) > bridge.width / 2) return 0;
+  return bridge.rise * Math.max(0, Math.min(1, (bridge.end - Math.abs(x)) / (bridge.end - bridge.crest)));
+}
+
+// Steepen the camera on the quay just enough to see the GM's shoes over the near handrail.
+export function quayCamera(x,z) {
+  if (Math.abs(x) > bridge.end || z > bridge.quay) return 0;
+  const gap = bridge.z - bridge.width / 2 - z;
+  const slope = (groundHeight(x,bridge.z) + 1.55) / gap;
+  return Math.max(0, Math.min(1, (14.3*slope - 8.55) / (4.5 + 5.0*slope)));
+}
+
+export function districtName(x,z) {
+  if (z >= bridge.quay) return 'Canal Walk';
+  if (x < -12 && z > 5) return 'Foundry Court';
+  if (x < -15) return 'Freight Street';
+  if (x > 9 && z > 4) return 'Ditto Terrace';
+  if (z > 11.5) return 'Canal Quay';
+  return 'Exchange Plaza';
+}
 export function fromLot(lot,x,z) {
   return {x:lot.x+x*Math.cos(lot.angle)+z*Math.sin(lot.angle), z:lot.z+z*Math.cos(lot.angle)-x*Math.sin(lot.angle)};
 }
@@ -22,7 +51,13 @@ export function nearestDoor(x,z) {
   return nearest;
 }
 export function walkable(x,z) {
-  const radius=.65;
+  // The canal has a continuous north parapet. The bridge is entered at its two ends.
+  if (Math.abs(x) < bridge.end + radius && z > bridge.quay - radius &&
+      Math.abs(z - bridge.z) > bridge.width / 2 - radius - .10) return false;
+  if (terraceTables.some(([tx,tz]) => Math.hypot(x-tx,z-tz) < 1.12 + radius)) return false;
+  if (freight.some(([px,pz]) => Math.abs(x-px) < .82+radius && Math.abs(z-pz) < .75+radius)) return false;
+  if (Math.hypot(x-courtClock.x,z-courtClock.z) < .96+radius) return false;
+  if (signposts.some(([sx,sz]) => Math.hypot(x-sx,z-sz) < .18 + radius)) return false;
   if(Math.abs(x)>bounds.x-radius || z<bounds.north+radius || z>bounds.south-radius) return false;
   if (lamps.some(([lx,lz])=>Math.hypot(x-lx,z-lz)<radius+.13)) return false;
   if (planters.some(p=>Math.hypot(Math.max(0,Math.abs(x-p.x)-1.2),Math.max(0,Math.abs(z-p.z)-.75))<radius)) return false;
@@ -40,15 +75,22 @@ export function step(position,dx,dz) {
     if(walkable(position.x+dx/slices,position.z)) position.x+=dx/slices;
     if(walkable(position.x,position.z+dz/slices)) position.z+=dz/slices;
   }
+  position.y = groundHeight(position.x,position.z);
 }
+
+// The clock and the two terrace parasols can also pass between the GM and camera.
+const cameraBlockers = [...lots,
+  { ...courtClock, w:1.83, d:.7, h:1.85, base:3.59, angle:0 },
+  ...[terraceTables[0],terraceTables[2]].map(([x,z])=>({x,z,w:2.65,d:2.65,base:2.99,h:.52,angle:0}))
+];
 
 export function clearSight(focus,desired) {
   // Clip the camera boom against each rotated building slab before it can hide the character.
   let fraction=1;
-  for(const lot of lots){
+  for(const lot of cameraBlockers){
     const c=Math.cos(lot.angle),s=Math.sin(lot.angle);
     const x=focus.x-lot.x,z=focus.z-lot.z,dx=desired.x-focus.x,dz=desired.z-focus.z;
-    const axes=[[x*c-z*s,dx*c-dz*s,lot.w/2+.15],[x*s+z*c,dx*s+dz*c,lot.d/2+.15],[focus.y-lot.h/2,desired.y-focus.y,lot.h/2+.18]];
+    const axes=[[x*c-z*s,dx*c-dz*s,lot.w/2+.15],[x*s+z*c,dx*s+dz*c,lot.d/2+.15],[focus.y-(lot.base || 0)-lot.h/2,desired.y-focus.y,lot.h/2+.18]];
     let near=0,far=1;
     for(const [origin,delta,radius] of axes){
       if(Math.abs(delta)<.00001){if(Math.abs(origin)>radius){far=-1;break;}continue;}

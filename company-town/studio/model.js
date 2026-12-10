@@ -186,12 +186,13 @@ function patch(p,mat,x,y,z,w,h=w,back=false){
 export function makeBody({outfit,color}){
  const p=new T.Group(),[,,jacket,sleeve,hi]=outfits[outfit],nylon=surface(jacket,.59,.03),cloth=surface(sleeve,.62,.04), rubber=surface('#242434',.68,.04),piping=surface(hi,.29,.19),sole='#dedcea';
  const pearl=colors[color][1],g=group(p);
- p.userData.feet=[];p.userData.arms=[];
+ p.userData.feet=[];p.userData.shins=[];p.userData.arms=[];
  round(g,ink,0,.67,-.028,.954,.493,.666,.21);
  for(const s of [-1,1]){
   const b=group(g,s*.288,0,0);b.rotation.y=s*.113;p.userData.feet.push(b);
-  round(b,rubber,0,.523,0,.477,.516,.541,.146);
-  round(b,trim,s*.207,.515,.049,.108,.213,.282,.04);
+  const shin=group(g,s*.288,.523,0);shin.rotation.y=b.rotation.y;p.userData.shins.push(shin);
+  round(shin,rubber,0,0,0,.477,.516,.541,.146);
+  round(shin,trim,s*.207,-.008,.049,.108,.213,.282,.04);
   round(b,ink,0,.160,.084,.52,.226,.779,.095);
   round(b,sole,0,.118,.097,.549,.135,.808,.062);
   round(b,ink,0,.052,.093,.539,.088,.793,.044);

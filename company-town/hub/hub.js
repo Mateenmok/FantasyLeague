@@ -1,6 +1,6 @@
 import { portrait } from './portrait.js';
 import { appearanceFor } from '../studio/appearance.js';
-import { lots, bounds } from './plaza.js';
+import { lots, bounds, bridge, districtName } from './plaza.js';
 
 const get=id=>document.getElementById(id);
 const corporation=new URLSearchParams(location.search).get('corporation');
@@ -97,13 +97,13 @@ function openFeature(key) {
 }
 function venue(id){
   if(id==='draft'||id==='studio'){openFeature(id);return;}
-  const lot=lots.find(l=>l.id===id);show(lot.name,'Exchange Plaza');
+  const lot=lots.find(l=>l.id===id);show(lot.name,districtName(lot.x,lot.z));
   if(id==='cafe'){
     const img=new Image();img.alt='';img.className='venue-image';img.src=art('dunkin-dittos');
     const description=document.createElement('p');description.textContent='The espresso machine hums beneath the league feed. This week’s matchups are on the café screen.';
     body.append(img,description);
   }
-  const items={hq:['rosters','team','profiles','trades'],board:['standings','matchups'],cafe:['matchups']};
+  const items={depot:['rosters','profiles'],hq:['rosters','team','profiles','trades'],board:['standings','matchups'],cafe:['matchups']};
   for(const key of items[id])body.append(button(pages[key][0]+' →',()=>openFeature(key)));
 }
 function bulletin(draft) {
@@ -121,6 +121,8 @@ function showDraft(text){
   for(const el of document.querySelectorAll('[data-bulletin]'))el.textContent=text;
 }
 function updatePin(x,z){
+  const area = districtName(x,z), label = get('district-location');
+  if (label.textContent !== area) label.textContent = area;
   get('pin').style.left=(x+bounds.x)/(2*bounds.x)*100+'%';
   get('pin').style.top=(z-bounds.north)/(bounds.south-bounds.north)*100+'%';
 }
@@ -170,6 +172,10 @@ async function init(){
   if(!gm){location.replace(registry);return;}
   get('registry').href=registry;get('registry').addEventListener('click',()=>ProsperaGM.signOut());
   get('gm-name').textContent=company.name;get('crest').src=art(company.id);
+  const crossing = get('map-bridge');
+  crossing.style.left=(bounds.x-bridge.end)/(bounds.x*2)*100+'%';
+  crossing.style.width=bridge.end/bounds.x*100+'%';
+  crossing.style.top=(bridge.z-bounds.north)/(bounds.south-bounds.north)*100+'%';
   for(const lot of lots){
     const mark=document.createElement('b');mark.style.backgroundColor=lot.neon;
     mark.style.left=(lot.x+bounds.x)/(2*bounds.x)*100+'%';mark.style.top=(lot.z-bounds.north)/(bounds.south-bounds.north)*100+'%';mark.title=lot.name;get('map').append(mark);

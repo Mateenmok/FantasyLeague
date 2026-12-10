@@ -76,7 +76,7 @@ const assert = require('node:assert/strict');
     assert.deepEqual(saved,{version:1,hat:1,face:2,color:7,outfit:2});
     await page.reload();await page.locator('#dashboard').waitFor();
     assert.match(await page.locator('#portrait i').last().getAttribute('style'),/head-7/);
-    assert.equal(requested.some(url=>/\/(world|player|scenery|model|raster|three|round)\.js(?:\?|$)/.test(url)),false);
+    assert.equal(requested.some(url=>/\/(world|locomotion|player|scenery|streets|storefronts|model|raster|three|round)\.js(?:\?|$)/.test(url)),false);
     console.log('Passed mobile gate, saved portrait, GM directory, existing league sign-in, all wardrobe groups, persisted changes, transparent PNG export and zero 3D imports.');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

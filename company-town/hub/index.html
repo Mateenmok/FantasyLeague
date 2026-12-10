@@ -19,10 +19,10 @@
     <div id="loading" role="status"><p>Opening Exchange Plaza…</p><a href="../index.html">Return to registry</a></div>
     <section id="world" aria-label="Walkable Exchange Plaza" hidden>
       <canvas id="district-view" tabindex="0" aria-label="Walk through Exchange Plaza with WASD or arrow keys. Press E near a destination."></canvas>
-      <div class="location"><p class="kicker">Prospera</p><h1>Exchange Plaza</h1></div>
+      <div class="location"><p class="kicker">Prospera</p><h1 id="district-location">Exchange Plaza</h1></div>
       <button id="door" type="button" hidden><kbd>E</kbd> <span></span> →</button>
       <div class="walk-help"><span>WASD / ↑↓←→</span> Move <b>·</b> <span>E</span> Interact</div>
-      <div class="locator" aria-label="Plaza map"><div id="map"><i id="pin"></i></div><span>District map</span></div>
+      <div class="locator" aria-label="Plaza map"><div id="map"><i id="map-bridge" aria-hidden="true"></i><i id="pin"></i></div><span>District map</span></div>
       <button id="ticker" data-feature="draft" class="ticker"><small>Flash Family · Main draft</small><strong data-bulletin>Draft room</strong><span>↗</span></button>
     </section>
     <section id="dashboard" hidden aria-label="District dashboard">

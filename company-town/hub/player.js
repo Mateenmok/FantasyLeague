@@ -1,26 +1,51 @@
 import * as T from '../studio/vendor/three.js';
 import { makeBody, makeHead, shadow } from '../studio/model.js';
+import { footstep, walkSpeed } from './locomotion.js';
+import { groundHeight } from './plaza.js';
 
-// Per-player pose and gait. The caller owns position and input.
 export function createPlayer(appearance) {
-  const root=new T.Group(), model=new T.Group(), body=makeBody(appearance), head=makeHead(appearance);
-  model.add(body,head); root.add(shadow(),model);
-  let stride=0;
+  const root = new T.Group(), model = new T.Group();
+  const body = makeBody(appearance), head = makeHead(appearance), shade = shadow();
+  const { torso, feet, shins, arms } = body.userData;
+  model.add(body, head);
+  root.add(shade, model);
   return {
     root,
-    pose(time,dt,dx,dz,reduced) {
-      const moving=dx!==0 || dz!==0;
-      if(moving) {
-        const angle=Math.atan2(dx,dz)-model.rotation.y;
-        model.rotation.y+=Math.atan2(Math.sin(angle),Math.cos(angle))*Math.min(1,dt*14);
-        stride+=dt*10;
+    pose(time, motion, reduced) {
+      const { phase, blend, facing, turn } = motion;
+      model.rotation.y = facing;
+      const sway = Math.sin(phase * Math.PI * 2) * blend;
+      const bounce = (.5 - .5 * Math.cos(phase * Math.PI * 4)) * blend;
+      const breath = reduced ? 0 : Math.sin(time * 2.1) * .012 * (1 - blend);
+      const bodyMotion = reduced ? .4 : 1;
+      const sin = Math.sin(facing), cos = Math.cos(facing);
+      for (const [i, foot] of feet.entries()) {
+        const sample = footstep((phase + i * .5) % 1);
+        const z = sample.z * blend;
+        const footX = root.position.x + cos * foot.position.x + sin * z;
+        const footZ = root.position.z - sin * foot.position.x + cos * z;
+        foot.position.set(foot.position.x, sample.lift * blend + groundHeight(footX, footZ) - root.position.y, z);
+        const grade = (groundHeight(footX + .05, footZ) - groundHeight(footX - .05, footZ)) / .1;
+        const toeHeading = facing + foot.rotation.y;
+        foot.rotation.order = 'YXZ';
+        foot.rotation.x = sample.pitch * blend - Math.atan(grade * Math.sin(toeHeading));
+        foot.rotation.z = Math.atan(grade * Math.cos(toeHeading));
+        // The existing trouser cuff bridges the fixed hip and the travelling boot.
+        const shin = shins[i];
+        shin.position.y = .523 + foot.position.y * .48;
+        shin.position.z = z * .5;
+        shin.rotation.x = -.85 * Math.atan2(z, .56);
+        // The arm points down from the shoulder, so positive pitch swings the hand back.
+        arms[i].rotation.x = z * .71;
       }
-      const swing=moving?Math.sin(stride):0;
-      body.userData.feet.forEach((foot,i)=>{const phase=i?-swing:swing;foot.position.z=phase*.15;foot.position.y=Math.max(0,phase)*.07;});
-      body.userData.arms.forEach((arm,i)=>{arm.rotation.x=(i?swing:-swing)*.31;});
-      head.position.y=2.3+(reduced?0:moving?Math.abs(swing)*.055:Math.sin(time*2)*.018);
-      head.rotation.z=reduced?0:Math.sin(time*1.2)*.016;
-      head.userData.blink(!reduced && time%4.8>4.65);
+      torso.position.set(-sway * .045, breath + bounce * .057 * bodyMotion, 0);
+      torso.rotation.set(.045 * Math.min(1, motion.speed / walkSpeed) * blend, sway * .074, -sway * .035);
+      head.position.set(torso.position.x * .78, 2.3 + torso.position.y * .9, torso.rotation.x * .54);
+      head.rotation.set(-bounce * .019 * bodyMotion, sway * .023 + turn * .009, -sway * .022 * bodyMotion);
+      head.userData.blink(!reduced && time % 4.8 > 4.65);
+      // Ground shadow follows the grade independently of the animated skeleton.
+      const grade = (groundHeight(root.position.x + .1, root.position.z) - groundHeight(root.position.x - .1, root.position.z)) / .2;
+      shade.rotation.set(-Math.PI / 2, -Math.atan(grade), 0, 'XYZ');
     }
   };
 }
