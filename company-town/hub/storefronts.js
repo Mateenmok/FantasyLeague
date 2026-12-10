@@ -4,7 +4,7 @@ import { fromLot, freight, terraceTables } from './plaza.js';
 const iron='#363640', brass='#c79466', orange='#ef752a', pink='#ff59aa';
 
 // Furniture, storefront frames, braces and counters join the district's instanced batches.
-export function buildStorefront(lot, {group, box, print, paint, logo, registry}) {
+export function buildStorefront(lot, {group, box, print, paint, logo}) {
   const local = new T.Group();
   local.position.set(lot.x,0,lot.z);local.rotation.y=lot.angle;group.add(local);
   const materials=new Map();
@@ -178,11 +178,11 @@ export function buildStorefront(lot, {group, box, print, paint, logo, registry})
   for(const x of [-3.73,-1.58,1.37]){
     part(x,3.15,f+.37,.49,.18,.38,soot);part(x,3.07,f+.45,.38,.055,.23,'#ffc581',true);
   }
-  // Standalone approved worm enamel plus the registry mural on the east wall.
+  // The entrance sign and east-wall mural share the official registry artwork.
   for(const x of [1.56,3.25])part(x,4.63,f-.03,.12,2.75,.18,'#584b45');
   enamel(2.4,4.87,f+.23,2.58,2.58,logo);
   part(w/2+.09,2.43,-.36,.17,2.98,2.98,soot);
-  panel(w/2+.19,2.43,-.36,2.83,2.83,registry,Math.PI/2);
+  panel(w/2+.19,2.43,-.36,2.83,2.83,logo,Math.PI/2);
   const stencil=paint((ctx,w,h)=>{
     ctx.fillStyle='#333640';ctx.fillRect(0,0,w,h);ctx.fillStyle='#ffba66';
     ctx.font='bold 81px HubDisplay,sans-serif';ctx.fillText('FREIGHT  /  01',22,89,w-44);

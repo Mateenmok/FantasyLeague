@@ -24,8 +24,7 @@ export async function buildDistrict(scene, corporation) {
   const loader=new T.TextureLoader();
   const signIds=[...new Set([corporation,'the-worm-depot','the-north-fake','dunkin-dittos','typhlos','slowlex','ragebull'])];
   const signEntries=signIds.map(id=>[id,brandIcon(id)]);
-  signEntries.push(['cafe-enamel',new URL('../assets/corporations/DunkinDittos.webp',import.meta.url).href],
-    ['depot-enamel',new URL('../assets/corporations/WormDepot.webp',import.meta.url).href]);
+  signEntries.push(['cafe-enamel',new URL('../assets/corporations/DunkinDittos.webp',import.meta.url).href]);
   const brands=new Map(await Promise.all(signEntries.map(async ([id,url])=>{
     const texture=await loader.loadAsync(url);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4;
     return [id,texture];
@@ -131,7 +130,8 @@ export async function buildDistrict(scene, corporation) {
     const door=entrance(lot);box(door.x,.02,door.z,1.9,.02,.10,neon,angle,true);
     lightPool(lot);
     if(id==='cafe' || id==='depot'){
-      buildStorefront(lot,{group,box,print,paint,logo:brands.get(id+'-enamel'),registry:brands.get(lot.brand)});
+      const logo=brands.get(id==='cafe'?'cafe-enamel':lot.brand);
+      buildStorefront(lot,{group,box,print,paint,logo});
       continue;
     }
     function part(x,y,z,width,height,depth,color,lit=false){
