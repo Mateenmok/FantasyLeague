@@ -98,9 +98,9 @@
     const copy = document.createElement('div');
     copy.className = 'brief-copy';
     const lead = document.createElement('h3');
-    lead.textContent = 'Welcome to Company Town.';
+    lead.textContent = 'Welcome to Novara.';
     const text = document.createElement('p');
-    text.textContent = 'In Season 2, each PokéLeague GM owns a corporation. Look up from the train platform and you’ll see their names on every tower. Tune the city broadcast or open the directory to meet the companies behind the league.';
+    text.textContent = 'In Season 2, each PokéLeague GM owns a corporation. Step onto the Novara platform and you’ll see their names in neon above the street. Tune the city broadcast or open the directory to meet the companies behind the league.';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'primary';
@@ -112,32 +112,6 @@
   byId('close').addEventListener('click', () => panel.close());
   panel.addEventListener('click', event => { if (event.target === panel) panel.close(); });
 
-  // A quiet two-note city hum, enabled only by the listener.
-  const sound = byId('sound');
-  let audio;
-  if (!window.AudioContext) sound.hidden = true;
-  sound.addEventListener('click', async () => {
-    sound.disabled = true;
-    try {
-      if (!audio) {
-        audio = new AudioContext();
-        for (const frequency of [55, 82.41]) {
-          const tone = audio.createOscillator();
-          const gain = audio.createGain();
-          tone.type = 'sine';
-          tone.frequency.value = frequency;
-          gain.gain.value = 0.034;
-          tone.connect(gain).connect(audio.destination);
-          tone.start();
-        }
-      }
-      const on = sound.getAttribute('aria-pressed') !== 'true';
-      await (on ? audio.resume() : audio.suspend());
-      sound.setAttribute('aria-pressed', String(on));
-      sound.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
-    } catch { sound.hidden = true; }
-    finally { sound.disabled = false; }
-  });
   tune();
   renderShelf();
 })();
