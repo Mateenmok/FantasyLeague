@@ -27,10 +27,11 @@ export function createPlayer(appearance) {
         const footZ = root.position.z - sin * foot.position.x + cos * z;
         foot.position.set(foot.position.x, sample.lift * blend + floor(footX, footZ) - root.position.y, z);
         const grade = (floor(footX + .05, footZ) - floor(footX - .05, footZ)) / .1;
+        const longitudinal=(floor(footX,footZ+.05)-floor(footX,footZ-.05))/.1;
         const toeHeading = facing + foot.rotation.y;
         foot.rotation.order = 'YXZ';
-        foot.rotation.x = sample.pitch * blend - Math.atan(grade * Math.sin(toeHeading));
-        foot.rotation.z = Math.atan(grade * Math.cos(toeHeading));
+        foot.rotation.x = sample.pitch * blend - Math.atan(grade * Math.sin(toeHeading) + longitudinal * Math.cos(toeHeading));
+        foot.rotation.z = Math.atan(grade * Math.cos(toeHeading) - longitudinal * Math.sin(toeHeading));
         // The existing trouser cuff bridges the fixed hip and the travelling boot.
         const shin = shins[i];
         shin.position.y = .523 + foot.position.y * .48;
@@ -46,7 +47,8 @@ export function createPlayer(appearance) {
       head.userData.blink(!reduced && time % 4.8 > 4.65);
       // Ground shadow follows the grade independently of the animated skeleton.
       const grade = (floor(root.position.x + .1, root.position.z) - floor(root.position.x - .1, root.position.z)) / .2;
-      shade.rotation.set(-Math.PI / 2, -Math.atan(grade), 0, 'XYZ');
+      const longitudinal=(floor(root.position.x,root.position.z+.1)-floor(root.position.x,root.position.z-.1))/.2;
+      shade.rotation.set(-Math.PI / 2-Math.atan(longitudinal), -Math.atan(grade), 0, 'XYZ');
     }
   };
 }

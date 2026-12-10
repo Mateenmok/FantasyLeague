@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 
 (async () => {
-  const {parcels,venues,lots,bounds,arrival,entrance,landing,walkable,step,skyway,bridge,groundHeight}=await import('../company-town/hub/plaza.js');
+  const {parcels,venues,lots,bounds,arrival,entrance,landing,walkable,step,skyway,bridge,canalSpur,groundHeight}=await import('../company-town/hub/plaza.js');
   const {payout}=await import('../company-town/hub/club.js');
   const {move,newMotion}=await import('../company-town/hub/locomotion.js');
   assert.equal(parcels.length,16);assert.equal(parcels.filter(l=>l.reserved).length,4);
@@ -30,6 +30,9 @@ const assert = require('node:assert/strict');
   assert.equal(landing(0,5,0,[{x:0,z:5,y:0}]),null);
   assert.equal(landing(0,bridge.z,0),null);
   assert.equal(landing(0,bridge.z,groundHeight(0,bridge.z)).y,bridge.rise);
+  const south={x:0,z:bridge.z,y:bridge.rise};step(south,0,canalSpur.end+1-bridge.z);
+  assert.equal(south.z,canalSpur.end+1);assert.equal(south.y,0);
+  step(south,0,bridge.z-south.z);assert.equal(south.y,bridge.rise);
   const {x,z,end,rise,width}=skyway;
   assert.equal(landing(x,z,0).level,'street');assert.equal(landing(x,z,rise).level,'skyway');
   assert.equal(landing(x,z,1.9),null);

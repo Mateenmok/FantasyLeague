@@ -1,4 +1,4 @@
-import { bounds, bridge, courtClock, groundHeight, signposts } from './plaza.js';
+import { bounds, bridge, canalSpur, courtClock, groundHeight, signposts } from './plaza.js';
 
 export function buildStreets({ box, print, paint }) {
   const { quay, z: center, crest, end, width, rise } = bridge;
@@ -52,17 +52,39 @@ export function buildStreets({ box, print, paint }) {
       const z=center+side*(width/2-.08);
       box(x,y-.36,z,length,.42,.22,iron,0,false,angle);
       box(x,y-.24,z+side*.12,length,.045,.04,'#ff9d70',0,true,angle);
-      box(x,y+1.04,z,length,.10,.13,brass,0,false,angle);
-      box(x,y+.54,z,length,.06,.07,'#6f6670',0,false,angle);
+      const ranges=side===1 && x1===-crest?[[x1,-canalSpur.width/2],[canalSpur.width/2,x2]]:[[x1,x2]];
+      for(const [lo,hi] of ranges){
+        const span=ranges.length===1?length:hi-lo;
+        box((lo+hi)/2,y+1.04,z,span,.10,.13,brass,0,false,angle);
+        box((lo+hi)/2,y+.54,z,span,.06,.07,'#6f6670',0,false,angle);
+      }
     }
   }
   for(let x=-end;x<=end;x+=1) {
     const y=groundHeight(x,center);
     box(x,y+.008,center,.028,.012,width-.3,'#232837');
-    if(x%2===0)for(const side of [-1,1])box(x,y+.49,center+side*(width/2-.08),.085,1.04,.1,iron);
+    if(x%2===0)for(const side of [-1,1])if(side<0 || Math.abs(x)>=canalSpur.width/2)box(x,y+.49,center+side*(width/2-.08),.085,1.04,.1,iron);
     if(x%6===0 && Math.abs(x)<=crest)box(x,(rise-1.05)/2,center,.46,rise+1.05,width-.45,iron);
   }
 
+  const junction=center+width/2;
+  for(const [lo,hi] of [[junction,canalSpur.crest],[canalSpur.crest,canalSpur.end]]){
+    const y1=groundHeight(0,lo),y2=groundHeight(0,hi),len=Math.hypot(hi-lo,y2-y1),roll=Math.atan2(y2-y1,hi-lo);
+    box(0,(y1+y2)/2-.14,(lo+hi)/2,len+.025,.27,canalSpur.width,'#705e63',-Math.PI/2,false,roll);
+    for(const side of [-1,1]){
+      const x=side*(canalSpur.width/2-.08);
+      box(x,(y1+y2)/2+1.03,(lo+hi)/2,len,.09,.12,brass,-Math.PI/2,false,roll);
+      box(x,(y1+y2)/2+.48,(lo+hi)/2,len,.07,.08,iron,-Math.PI/2,false,roll);
+    }
+  }
+  for(let z=junction+.2;z<canalSpur.end;z+=.65){
+    const y=groundHeight(0,z);
+    box(0,y+.01,z,canalSpur.width-.25,.018,.035,'#3f3842');
+    box(0,y*.48-.12,z,canalSpur.width-.18,Math.max(.2,y+.14),.69,'#685960');
+  }
+  for(let z=junction;z<canalSpur.end;z+=1.7)for(const side of [-1,1]){
+    box(side*(canalSpur.width/2-.08),groundHeight(0,z)+.48,z,.075,1.05,.075,iron);
+  }
   // A compass rose and cast clock distinguish the foundry court from the main plaza.
   const {x:cx,z:cz}=courtClock;
   for(let i=0;i<36;i++){

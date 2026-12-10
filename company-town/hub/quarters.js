@@ -260,7 +260,7 @@ export function addCity({group,box,print,paint,placard}){
   box(0,-4.6,-6,510,5.6,450,'#45404b');
   const road='#383944', curb='#837477',stripe='#c7a87b';
   // Leave the canal bed open. The original detailed pavers overlay these five city blocks.
-  for(const [x0,x1,z0,z1] of [[-113,113,-65,15],[-113,-22,15,25],[22,113,15,25],[-113,113,25,68]]){
+  for(const [x0,x1,z0,z1] of [[-bounds.x,bounds.x,bounds.north,15],[-113,-22,15,25],[22,113,15,25],[-113,113,25,68]]){
     box((x0+x1)/2,-.29,(z0+z1)/2,x1-x0,.52,z1-z0,'#514852');
   }
   const pavers=paint((ctx,w,h)=>{
@@ -271,7 +271,7 @@ export function addCity({group,box,print,paint,placard}){
     }
   },256,256);
   pavers.wrapS=pavers.wrapT=T.RepeatWrapping;
-  for(const [x0,x1,z0,z1] of [[-113,113,-65,15],[-113,-22,15,25],[22,113,15,25],[-113,113,25,68]]){
+  for(const [x0,x1,z0,z1] of [[-bounds.x,bounds.x,bounds.north,15],[-113,-22,15,25],[22,113,15,25],[-113,113,25,68]]){
     const geo=new T.PlaneGeometry(x1-x0,z1-z0),uv=geo.attributes.uv;
     for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*(x1-x0)/9,uv.getY(i)*(z1-z0)/9);
     const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({map:pavers,roughness:.92,color:'#c4b8bd'}));

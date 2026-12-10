@@ -3,8 +3,9 @@ export { parcels, venues };
 export const lots = [...venues,...parcels];
 export const planters = [{x:-6.8,z:.6},{x:6.8,z:.6},{x:-15.3,z:11.2},{x:-21.5,z:11.2},{x:19.8,z:-7}];
 export const lamps = [[-14,5.8],[14,7],[-5,-9.8],[5,-10],[-24,6],[-9,13],[8,13],[24,6],[23.9,-4],...avenueLights];
-export const bounds = { x:113, north:-65, south:68 };
+export const bounds = { x:113, north:-71, south:68 };
 export const bridge = { z:20, width:4.6, end:22, crest:12, rise:3.1, quay:15 };
+export const canalSpur={width:4.4,crest:27,end:39};
 export const terraceTables = [[12,7.9],[16.2,8.6],[20.3,8.6]];
 export const freight = [[-25,-1.4],[-23.1,-1.6],[-24.8,.45]];
 export const courtClock = { x:-18.5, z:10.45 };
@@ -26,6 +27,8 @@ export function onSkyway(x,z){
 }
 export function groundHeight(x,z,level='street') {
   if(level==='skyway')return skyHeight(z);
+  if(Math.abs(x)<=canalSpur.width/2 && z>bridge.z && z<canalSpur.end)
+    return bridge.rise*Math.min(1,(canalSpur.end-z)/(canalSpur.end-canalSpur.crest));
   if (Math.abs(z - bridge.z) > bridge.width / 2) return 0;
   return bridge.rise * Math.max(0, Math.min(1, (bridge.end - Math.abs(x)) / (bridge.end - bridge.crest)));
 }
@@ -40,6 +43,7 @@ export function quayCamera(x,z) {
 
 export function districtName(x,z) {
   const front=nearestDoor(x,z);if(front?.quarter)return front.quarter;
+  if(Math.abs(x)<=canalSpur.width/2 && z>bridge.z && z<canalSpur.end)return 'Canal Walk';
   if(Math.abs(x)<=bridge.end+3 && z>=bridge.quay && z<=25)return 'Canal Walk';
   if(x < -27 || z>27 && x<0)return z>0?'Crown Avenue':'Freight Street';
   if(x>27 || z>27 && x>=0)return z>=0?'Ditto Terrace':'Neon Promenade';
@@ -69,6 +73,11 @@ export function walkable(x,z,level='street') {
   if(across<skyway.width/2+radius && along<skyway.end-.28 && along>skyway.crest-.5)return false;
   if(across<.65+radius && Math.abs(along-11)<.7+radius)return false;
   if(Math.abs(z+18)<.7+radius && [-25,-17,-9,-1,7,15,23].some(px=>Math.abs(px-x)<.425+radius))return false;
+  // The branch leaves a gap in the deck railing and descends on a solid embankment to the southern circuit.
+  if(z>=bridge.z && z<canalSpur.end){
+    if(Math.abs(x)<=canalSpur.width/2-radius)return true;
+    if(z>bridge.z+bridge.width/2-radius && z<canalSpur.end-.28 && Math.abs(x)<canalSpur.width/2+radius)return false;
+  }
   // The canal has a continuous north parapet. The bridge is entered at its two ends.
   if (Math.abs(x) < bridge.end + radius && z > bridge.quay - radius && z<25+radius &&
       Math.abs(z - bridge.z) > bridge.width / 2 - radius - .10) return false;
