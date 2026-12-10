@@ -11,7 +11,7 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
   for(const lot of lots){
     const door=entrance(lot);
     assert.ok(walkable(door.x,door.z));
-    assert.equal(nearestDoor(door.x,door.z).id,lot.id);
+    assert.equal(nearestDoor(door.x,door.z)?.id,lot.reserved?undefined:lot.id);
     assert.equal(walkable(lot.x,lot.z),false);
     const pos={...door};step(pos,lot.x-door.x,lot.z-door.z);
     assert.ok(walkable(pos.x,pos.z));

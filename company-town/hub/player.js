@@ -12,6 +12,7 @@ export function createPlayer(appearance) {
   return {
     root,
     pose(time, motion, reduced) {
+      const floor=(x,z)=>groundHeight(x,z,root.position.level);
       const { phase, blend, facing, turn } = motion;
       model.rotation.y = facing;
       const sway = Math.sin(phase * Math.PI * 2) * blend;
@@ -24,8 +25,8 @@ export function createPlayer(appearance) {
         const z = sample.z * blend;
         const footX = root.position.x + cos * foot.position.x + sin * z;
         const footZ = root.position.z - sin * foot.position.x + cos * z;
-        foot.position.set(foot.position.x, sample.lift * blend + groundHeight(footX, footZ) - root.position.y, z);
-        const grade = (groundHeight(footX + .05, footZ) - groundHeight(footX - .05, footZ)) / .1;
+        foot.position.set(foot.position.x, sample.lift * blend + floor(footX, footZ) - root.position.y, z);
+        const grade = (floor(footX + .05, footZ) - floor(footX - .05, footZ)) / .1;
         const toeHeading = facing + foot.rotation.y;
         foot.rotation.order = 'YXZ';
         foot.rotation.x = sample.pitch * blend - Math.atan(grade * Math.sin(toeHeading));
@@ -44,7 +45,7 @@ export function createPlayer(appearance) {
       head.rotation.set(-bounce * .019 * bodyMotion, sway * .023 + turn * .009, -sway * .022 * bodyMotion);
       head.userData.blink(!reduced && time % 4.8 > 4.65);
       // Ground shadow follows the grade independently of the animated skeleton.
-      const grade = (groundHeight(root.position.x + .1, root.position.z) - groundHeight(root.position.x - .1, root.position.z)) / .2;
+      const grade = (floor(root.position.x + .1, root.position.z) - floor(root.position.x - .1, root.position.z)) / .2;
       shade.rotation.set(-Math.PI / 2, -Math.atan(grade), 0, 'XYZ');
     }
   };

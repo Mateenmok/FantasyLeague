@@ -185,7 +185,18 @@ export function buildStorefront(lot, {group, box, print, paint, logo}) {
   }
   // The entrance sign and east-wall mural share the official registry artwork.
   for(const x of [1.56,3.25])part(x,4.63,f-.03,.12,2.75,.18,'#584b45');
-  enamel(2.4,4.87,f+.23,2.58,2.58,logo);
+  // Isolate the hardhat and the cream-lettered metal plate from the approved registry photograph.
+  const depotSign=paint((ctx,w,h)=>{
+    const image=logo.image;ctx.fillStyle='#241c18';ctx.fillRect(0,0,w,h);
+    ctx.scale(w/350,h/216);ctx.translate(-18,-65);
+    ctx.beginPath();ctx.moveTo(20,144);ctx.quadraticCurveTo(48,97,67,82);
+    ctx.bezierCurveTo(123,44,170,84,179,137);ctx.lineTo(181,109);ctx.lineTo(298,116);
+    ctx.lineTo(298,147);ctx.lineTo(366,154);ctx.lineTo(366,275);ctx.lineTo(157,275);
+    ctx.lineTo(147,277);ctx.lineTo(103,278);ctx.lineTo(81,263);ctx.lineTo(81,217);
+    ctx.quadraticCurveTo(43,207,44,160);ctx.closePath();ctx.clip();
+    ctx.drawImage(image,0,0,380,380);
+  },700,432);
+  enamel(2.38,4.9,f+.23,3.89,2.40,depotSign);
   part(w/2+.09,2.43,-.36,.17,2.98,2.98,soot);
   panel(w/2+.19,2.43,-.36,2.83,2.83,logo,Math.PI/2);
   const stencil=paint((ctx,w,h)=>{

@@ -270,6 +270,11 @@ export function northFake(lot,{local,part,panel,material,paint,logo}){
     section.absellipse(0,0,rx-stroke,ry-stroke,Math.PI/2,0,true,0);
     section.closePath();
     extrusion(section,.36,'#45424d',1.22,3.39,front-.28+tier*.09);
+    // A recessed violet reveal separates the stacked, matte-metal bands at street level.
+    const reveal=new T.Shape();
+    reveal.absellipse(0,0,rx-.10,ry-.10,0,Math.PI/2,false,0);
+    reveal.absellipse(0,0,rx-.122,ry-.122,Math.PI/2,0,true,0);
+    reveal.closePath();extrusion(reveal,.018,'#865591',1.22,3.39,front+.079+tier*.09,false,true);
   }
   // Shape the enamel backing around the wordmark. UVs sample the original file without
   // stretching the lettering or the mascot. Coordinates are in the source print's pixels.

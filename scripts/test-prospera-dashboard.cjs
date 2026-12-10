@@ -76,7 +76,21 @@ const assert = require('node:assert/strict');
     assert.deepEqual(saved,{version:1,hat:1,face:2,color:7,outfit:2});
     await page.reload();await page.locator('#dashboard').waitFor();
     assert.match(await page.locator('#portrait i').last().getAttribute('style'),/head-7/);
-    assert.equal(requested.some(url=>/\/(world|locomotion|player|scenery|streets|storefronts|north-fake|model|raster|three|round)\.js(?:\?|$)/.test(url)),false);
-    console.log('Passed mobile gate, saved portrait, GM directory, existing league sign-in, all wardrobe groups, persisted changes, transparent PNG export and zero 3D imports.');
+    const club=page.locator('#tiles').getByRole('button',{name:/Dividend Club/});
+    await club.click();await page.locator('.spin:enabled').waitFor();
+    // A known losing spin must survive closing the panel before the last reel stops.
+    await page.evaluate(()=>{
+      const random=crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues=bytes=>bytes instanceof Uint8Array && bytes.length===3?
+        (bytes.set([0,1,2]),bytes):random(bytes);
+    });
+    await page.locator('.spin').evaluate(el=>{el.click();el.click();});
+    await page.locator('#close').click();await club.click();await page.locator('.spin:enabled').waitFor();
+    assert.equal(await page.locator('.club-balance strong').innerText(),'19');
+    await page.locator('[data-refill]').click();
+    await page.waitForFunction(()=>document.querySelector('.club-balance strong')?.textContent==='20');
+    await page.locator('[data-exit]').click();
+    assert.equal(requested.some(url=>/\/(world|plaza|quarters|travel|locomotion|player|scenery|streets|storefronts|north-fake|model|raster|three|round)\.js(?:\?|$)/.test(url)),false);
+    console.log('Passed mobile gate, saved portrait, GM directory, existing league sign-in, all wardrobe groups, persisted changes, transparent PNG export, settled casino spin and refill, and zero 3D imports.');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

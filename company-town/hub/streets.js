@@ -16,12 +16,12 @@ export function buildStreets({ box, print, paint }) {
       }
     }
   }
-  pavement(-bounds.x,bounds.x,bounds.north,quay);
-  pavement(-bounds.x,-end,quay,bounds.south);
-  pavement(end,bounds.x,quay,bounds.south);
-  box(0,-1.05,(bounds.south+quay)/2,end*2,.15,bounds.south-quay,'#275164');
+  pavement(-27,27,-14.5,quay);
+  pavement(-27,-end,quay,25);
+  pavement(end,27,quay,25);
+  box(0,-1.05,(25+quay)/2,end*2,.15,25-quay,'#275164');
   for(let i=0;i<76;i++) {
-    const x=-end+.7+(i*7.73)%(end*2-1.4), z=quay+.4+(i*1.73)%(bounds.south-quay-.8);
+    const x=-end+.7+(i*7.73)%(end*2-1.4), z=quay+.4+(i*1.73)%(25-quay-.8);
     box(x,-.964,z,.35+(i%4)*.38,.012,.035,['#466574','#566477','#836d76'][i%3]);
   }
 
@@ -37,7 +37,7 @@ export function buildStreets({ box, print, paint }) {
   for(let x=-end;x<=end;x+=2)box(x,.74,quay,.085,.55,.09,brass);
   box(0,1.02,quay,end*2,.075,.095,brass);
   for(const x of [-end,end]){
-    for(const [start,stop] of [[quay,center-width/2],[center+width/2,bounds.south]]) {
+    for(const [start,stop] of [[quay,center-width/2],[center+width/2,25]]) {
       box(x,-.25,(start+stop)/2,.27,1.46,stop-start,iron);
       box(x,.51,(start+stop)/2,.36,.08,stop-start,brass);
     }

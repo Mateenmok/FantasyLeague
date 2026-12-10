@@ -1,6 +1,6 @@
 // Distances are in plaza units. One cycle covers two alternating steps.
-export const walkSpeed = 4.45;
-export const strideLength = 2.32;
+export const walkSpeed = 6.0;
+export const strideLength = 2.65;
 const contact = .54;
 const tau = 2 * Math.PI;
 export const damp = (from, to, rate, dt) => from + (to - from) * -Math.expm1(-rate * dt);
@@ -16,7 +16,7 @@ export function move(motion, position, inputX, inputZ, dt, step) {
   const targetZ = inputZ / Math.max(1, length) * walkSpeed;
   const diffX = targetX - motion.vx, diffZ = targetZ - motion.vz;
   const reversing = targetX * motion.vx + targetZ * motion.vz < 0;
-  const acceleration = length === 0 ? 31 : reversing ? 40 : 25;
+  const acceleration = length === 0 ? 56 : reversing ? 50 : 32;
   const fraction = Math.min(1, acceleration * dt / (Math.hypot(diffX, diffZ) || 1));
   const oldX = position.x, oldZ = position.z, oldY = position.y;
   const vx = motion.vx + diffX * fraction, vz = motion.vz + diffZ * fraction;

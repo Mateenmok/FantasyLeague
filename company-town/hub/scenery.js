@@ -1,6 +1,7 @@
 import * as T from '../studio/vendor/three.js';
 import { lots, fromLot, entrance, lamps, planters, freight, terraceTables, courtClock } from './plaza.js';
 import { buildStorefront } from './storefronts.js';
+import { buildQuarter, addCity, animateCity } from './quarters.js';
 import { buildStreets } from './streets.js';
 import { brandIcon } from '../studio/model.js';
 
@@ -16,23 +17,43 @@ function paint(draw,w=1024,h=256) {
 // Batch architecture by material instead of issuing a draw call for each window and tile.
 export async function buildDistrict(scene, corporation) {
   const solid=[], glow=[], props=new T.Object3D(), group=new T.Group();
-  let broadcast, lastMatch;
+  const cylinders=new Map(),surfaceMaterials=new Map();
+  // A fixed sunset in world space keeps the distant skyline steady when the camera turns.
+  const sky=paint((ctx,w,h)=>{
+    const grad=ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0,'#242236');grad.addColorStop(.31,'#69344f');grad.addColorStop(.44,'#bd5e66');
+    grad.addColorStop(.50,'#e6a082');grad.addColorStop(.62,'#856779');grad.addColorStop(1,'#544857');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+    const sx=w*.29,sy=h*.42,r=h*.054;
+    const halo=ctx.createRadialGradient(sx,sy,r*.8,sx,sy,r*4);
+    halo.addColorStop(0,'#ffb579a8');halo.addColorStop(1,'#f0a07000');
+    ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);ctx.fillStyle='#ffc287';
+    ctx.beginPath();ctx.arc(sx,sy,r,0,Math.PI*2);ctx.fill();
+    for(let i=0;i<46;i++){
+      const x=(i*317)%w,y=h*(.34+(i*17%100)*.0013);
+      const g=ctx.createRadialGradient(x,y,1,x,y,96);g.addColorStop(0,'#70405855');g.addColorStop(1,'#79485c00');
+      ctx.save();ctx.translate(0,y*.81);ctx.scale(1,.19);ctx.fillStyle=g;ctx.fillRect(x-96,y-96,192,192);ctx.restore();
+    }
+  },1536,768);
+  sky.mapping=T.EquirectangularReflectionMapping;scene.background=sky;
+  let broadcast, lastMatch, building=null;
   scene.add(group);
   function box(x,y,z,w,h,d,color,angle=0,lit=false,roll=0) {
-    (lit?glow:solid).push({x,y,z,w,h,d,color,angle,roll});
+    (lit?glow:solid).push({x,y,z,w,h,d,color,angle,roll,building});
   }
   const loader=new T.TextureLoader();
-  const signIds=[...new Set([corporation,'the-worm-depot','the-north-fake','dunkin-dittos','typhlos','slowlex','ragebull'])];
+  const signIds=[...new Set([corporation,'the-worm-depot','typhlos','slowlex','ragebull'])];
   const signEntries=signIds.map(id=>[id,brandIcon(id)]);
   signEntries.push(['cafe-enamel',new URL('../assets/corporations/DunkinDittos.webp',import.meta.url).href],
     ['north-wordmark',new URL('../assets/corporations/NorthFake.webp',import.meta.url).href]);
+  for(const lot of lots.filter(l=>l.art && !['studio','cafe','depot'].includes(l.id)))signEntries.push([lot.id+'-logo',new URL('../assets/corporations/'+lot.art+'.webp',import.meta.url).href]);
   const brands=new Map(await Promise.all(signEntries.map(async ([id,url])=>{
     const texture=await loader.loadAsync(url);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4;
     return [id,texture];
   })));
   function print(x,y,z,w,h,angle,texture) {
     const panel=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:texture,side:T.FrontSide}));
-    panel.position.set(x,y,z);panel.rotation.y=angle;group.add(panel);return panel;
+    panel.position.set(x,y,z);panel.rotation.y=angle;panel.userData.building=building;group.add(panel);return panel;
   }
   function placard(title,sub,accent) {
     return paint((ctx,w,h)=>{
@@ -43,7 +64,7 @@ export async function buildDistrict(scene, corporation) {
       ctx.fillStyle=accent;for(let i=0;i<4;i++)ctx.fillRect(w-104+i*20,38,8,22);
     });
   }
-  const facadeNames={draft:['Draft Exchange','League operations'],hq:['Corporate HQ','Registry & rosters'],board:['League Broadcast','Standings / matchups']};
+  const facadeNames={central:['Prospera Central','League Menu'],draft:['Draft Exchange','League operations'],hq:['Corporate HQ','Registry & rosters'],board:['League Broadcast','Standings / matchups']};
   function towerGlass(seed,color) {
     return paint((ctx,w,h)=>{
       ctx.fillStyle='#222533';ctx.fillRect(0,0,w,h);
@@ -86,7 +107,7 @@ export async function buildDistrict(scene, corporation) {
   }
   // A second skyline beyond the transit line gives the plaza depth and parallax.
   for(let i=0;i<40;i++) {
-    const x=(i%20-9.5)*5.6+(i>=20?2.8:0),z=i>=20?-37:-27-(i*7%5);
+    const x=(i%20-9.5)*12.4+(i>=20?2.8:0),z=i>=20?-88:-75-(i*7%5);
     const h=6+(i*13%17), w=2.5+(i*3%4)*.65;
     box(x,h/2-1,z,w,h,3.4,'#373346');print(x,h/2-1,z+1.71,w-.22,h-.4,0,glass[i%3]);
     box(x,h-.8,z,w*.8,.5,3,'#292738');box(x,h-.05,z,.13,1.3,.13,'#514357');
@@ -94,9 +115,9 @@ export async function buildDistrict(scene, corporation) {
   }
   // Maintenance yards beyond the district walls meet the skyline on either flank.
   for(const side of [-1,1]){
-    box(side*35,-.58,4,16,.8,43,'#383541');
+    box(side*126,-.58,4,14,.8,160,'#383541');
     for(let i=0;i<5;i++){
-      const x=side*(33+(i%2)*2.6), z=-16+i*8.5, height=4.1+(i*3%5);
+      const x=side*(124+(i%2)*2.6), z=-58+i*29, height=4.1+(i*3%5);
       box(x,height/2-.1,z,6.8,height,6.2,'#484553');
       print(x,height*.54,z+3.12,6.32,height*.65,0,glass[i%3]);
       print(x-side*3.42,height*.58,z,5.85,height*.56,-side*Math.PI/2,glass[(i+1)%3]);
@@ -117,8 +138,11 @@ export async function buildDistrict(scene, corporation) {
   }
   buildStreets({box, print, paint});
   // Shop windows have an illuminated interior surface, display shelves and exterior mullions.
+  addCity({group,box,print,paint,placard});
+  const activity=animateCity(group);
   const storefrontSigns={studio:'north-wordmark',cafe:'cafe-enamel',depot:'the-worm-depot'};
   for(const lot of lots){
+    building=lot.id;
     const {w,d,h,angle,neon,id}=lot, front=d/2;
     const door=entrance(lot);box(door.x,.02,door.z,1.9,.02,.10,neon,angle,true);
     lightPool(lot);
@@ -127,6 +151,7 @@ export async function buildDistrict(scene, corporation) {
       buildStorefront(lot,{group,box,print,paint,logo});
       continue;
     }
+    if(lot.parcel || id==='casino'){buildQuarter(lot,{group,box,print,paint,placard,cylinders,surfaceMaterials,logo:brands.get(id+'-logo')});continue;}
     function part(x,y,z,width,height,depth,color,lit=false){
       const p=fromLot(lot,x,z);box(p.x,y,p.z,width,height,depth,color,angle,lit);
     }
@@ -146,7 +171,18 @@ export async function buildDistrict(scene, corporation) {
     sign(0,h+rise/2,-.45+d*.36,w*.68,rise-.18,glass[id==='draft'?1:0]);
     part(0,h+rise+.06,-.45,w*.76,.12,d*.72,neon,true);
     part(w*.21,h+rise+.64,-.5,.10,1.25,.10,'#a09297');
-    if(id==='board'){
+    if(id==='central'){
+      for(const side of [-1,1]){
+        part(side*w*.40,h*.56,0,.48,h*1.08,d*.87,'#937862');
+        part(side*w*.40,h*.55,front+.12,.11,h*.96,.12,'#ffe2a8',true);
+      }
+      sign(0,h*.75,front+.20,3.7,3.7,paint((ctx,w,h)=>{
+        ctx.fillStyle='#262633';ctx.fillRect(0,0,w,h);ctx.translate(w/2,h/2);
+        ctx.strokeStyle='#f4ce94';ctx.lineWidth=14;ctx.beginPath();ctx.arc(0,0,92,0,Math.PI*2);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(-92,0);ctx.lineTo(92,0);ctx.stroke();
+        ctx.fillStyle='#262633';ctx.beginPath();ctx.arc(0,0,24,0,Math.PI*2);ctx.fill();ctx.stroke();
+      },256,256));
+    } else if(id==='board'){
       broadcast=paint(()=>{},1024,360);
       sign(0,h*.83,front+.12,w*.93,2.45,broadcast);
     } else {
@@ -181,6 +217,7 @@ export async function buildDistrict(scene, corporation) {
       sign(w*.133,3.73,front+.15,w*.65,1.29,placard(label,sub,neon));
     }else sign(0,3.92,front+.15,w*.92,1.62,placard(label,sub,neon));
   }
+  building=null;
   const contactTexture=paint((ctx,w,h)=>{
     const shade=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
     shade.addColorStop(0,'#19101cbb');shade.addColorStop(.52,'#19101c82');shade.addColorStop(1,'#19101c00');
@@ -212,14 +249,23 @@ export async function buildDistrict(scene, corporation) {
   }
   const cube=boxGeometry();
   for(const [instances,mat] of [[solid,new T.MeshStandardMaterial({roughness:.74,metalness:.23})],[glow,new T.MeshBasicMaterial()]]){
-    const batch=new T.InstancedMesh(cube,mat,instances.length);
-    instances.forEach((b,i)=>{
-      props.position.set(b.x,b.y,b.z);props.rotation.set(0,b.angle,b.roll,'YXZ');props.scale.set(b.w,b.h,b.d);props.updateMatrix();
-      batch.setMatrixAt(i,props.matrix);batch.setColorAt(i,new T.Color(b.color));
-    });
-    batch.instanceMatrix.needsUpdate=true;batch.instanceColor.needsUpdate=true;batch.computeBoundingSphere();group.add(batch);
+    const blocks=new Map();
+    for(const obj of instances){
+      const key=Math.floor(obj.x/22)+','+Math.floor(obj.z/22);
+      if(!blocks.has(key))blocks.set(key,[]);
+      blocks.get(key).push(obj);
+    }
+    for(const items of blocks.values()){
+      const batch=new T.InstancedMesh(cube,mat,items.length);
+      batch.userData.owners=items.map(i=>i.building);
+      items.forEach((b,i)=>{
+        props.position.set(b.x,b.y,b.z);props.rotation.set(0,b.angle,b.roll,'YXZ');props.scale.set(b.w,b.h,b.d);props.updateMatrix();
+        batch.setMatrixAt(i,props.matrix);batch.setColorAt(i,new T.Color(b.color));
+      });
+      batch.instanceMatrix.needsUpdate=true;batch.instanceColor.needsUpdate=true;batch.computeBoundingSphere();group.add(batch);
+    }
   }
-  return {
+  return {group,activity,
     updateBroadcast(match) {
       if(lastMatch===match && broadcast.userData.ready)return;
       lastMatch=match;broadcast.userData.ready=true;
