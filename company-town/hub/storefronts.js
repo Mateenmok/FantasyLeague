@@ -1,4 +1,5 @@
 import * as T from '../studio/vendor/three.js';
+import { northFake } from './north-fake.js';
 import { fromLot, freight, terraceTables } from './plaza.js';
 
 const iron='#363640', brass='#c79466', orange='#ef752a', pink='#ff59aa';
@@ -35,6 +36,10 @@ export function buildStorefront(lot, {group, box, print, paint, logo}) {
     }
   }
 
+  if(lot.id==='studio'){
+    northFake(lot,{local,part,panel,material,paint,logo});
+    return;
+  }
   if(lot.id==='cafe') {
     const {w,d}=lot, f=d/2;
     // A wraparound diner facade with a recessed, furnished interior behind actual glass.

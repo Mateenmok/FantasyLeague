@@ -24,7 +24,8 @@ export async function buildDistrict(scene, corporation) {
   const loader=new T.TextureLoader();
   const signIds=[...new Set([corporation,'the-worm-depot','the-north-fake','dunkin-dittos','typhlos','slowlex','ragebull'])];
   const signEntries=signIds.map(id=>[id,brandIcon(id)]);
-  signEntries.push(['cafe-enamel',new URL('../assets/corporations/DunkinDittos.webp',import.meta.url).href]);
+  signEntries.push(['cafe-enamel',new URL('../assets/corporations/DunkinDittos.webp',import.meta.url).href],
+    ['north-wordmark',new URL('../assets/corporations/NorthFake.webp',import.meta.url).href]);
   const brands=new Map(await Promise.all(signEntries.map(async ([id,url])=>{
     const texture=await loader.loadAsync(url);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4;
     return [id,texture];
@@ -42,7 +43,7 @@ export async function buildDistrict(scene, corporation) {
       ctx.fillStyle=accent;for(let i=0;i<4;i++)ctx.fillRect(w-104+i*20,38,8,22);
     });
   }
-  const facadeNames={draft:['Draft Exchange','League operations'],hq:['Corporate HQ','Registry & rosters'],board:['League Broadcast','Standings / matchups'],studio:['The North Fake','GM outfitters']};
+  const facadeNames={draft:['Draft Exchange','League operations'],hq:['Corporate HQ','Registry & rosters'],board:['League Broadcast','Standings / matchups']};
   function towerGlass(seed,color) {
     return paint((ctx,w,h)=>{
       ctx.fillStyle='#222533';ctx.fillRect(0,0,w,h);
@@ -55,27 +56,18 @@ export async function buildDistrict(scene, corporation) {
     },256,512);
   }
   const glass=[towerGlass(1,'#e0a16b'),towerGlass(3,'#f1ba79'),towerGlass(5,'#df9a90')];
-  function shopWindow(id,neon,venue) {
+  function shopWindow(id,neon) {
     return paint((ctx,w,h)=>{
       const art=brands.get(id).image;
       const light=ctx.createLinearGradient(0,0,0,h);
-      light.addColorStop(0,'#38242c');light.addColorStop(.30,venue==='studio'?'#827084':'#be8a60');
-      light.addColorStop(.78,venue==='studio'?'#68566e':'#886953');light.addColorStop(1,'#332831');
+      light.addColorStop(0,'#38242c');light.addColorStop(.30,'#be8a60');
+      light.addColorStop(.78,'#886953');light.addColorStop(1,'#332831');
       ctx.fillStyle=light;ctx.fillRect(0,0,w,h);
       for(let i=0;i<5;i++){ctx.fillStyle='#4a3747';ctx.fillRect(28+i*99,35,4,230);}
       ctx.fillStyle='#ffdeb0';ctx.shadowColor=neon;ctx.shadowBlur=10;ctx.fillRect(34,27,w-68,5);ctx.shadowBlur=0;
       ctx.fillStyle='#3c3034';ctx.fillRect(48,76,122,122);ctx.drawImage(art,54,82,110,110);
-      if(venue==='studio'){
-        ctx.fillStyle='#d1a6c5';ctx.fillRect(210,98,254,5);
-        for(let i=0;i<7;i++){
-          const x=222+i*34,y=111+(i%3)*4;ctx.fillStyle=['#322439','#ab68bc','#6b486d'][i%3];
-          ctx.beginPath();ctx.moveTo(x+9,y);ctx.lineTo(x+21,y);ctx.lineTo(x+34,y+30);ctx.lineTo(x+26,y+38);
-          ctx.lineTo(x+24,y+84);ctx.lineTo(x+4,y+84);ctx.lineTo(x+1,y+38);ctx.lineTo(x-6,y+30);ctx.closePath();ctx.fill();
-        }
-      }else{
-        ctx.fillStyle='#462e3b';ctx.fillRect(235,92,180,80);ctx.fillStyle=neon;ctx.fillRect(244,102,162,4);
-        for(let i=0;i<6;i++){ctx.fillStyle=i%2?'#8c6a70':'#b99a87';ctx.fillRect(248,118+i*7,96+i*9,2);}
-      }
+      ctx.fillStyle='#462e3b';ctx.fillRect(235,92,180,80);ctx.fillStyle=neon;ctx.fillRect(244,102,162,4);
+      for(let i=0;i<6;i++){ctx.fillStyle=i%2?'#8c6a70':'#b99a87';ctx.fillRect(248,118+i*7,96+i*9,2);}
       ctx.fillStyle='#43343c';ctx.fillRect(0,235,w,56);ctx.fillStyle='#d29d7c';ctx.fillRect(0,231,w,4);
       ctx.fillStyle=neon+'29';
       for(const x of [-250,200,650]){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+70,0);ctx.lineTo(x+420,h);ctx.lineTo(x+350,h);ctx.fill();}
@@ -125,12 +117,13 @@ export async function buildDistrict(scene, corporation) {
   }
   buildStreets({box, print, paint});
   // Shop windows have an illuminated interior surface, display shelves and exterior mullions.
+  const storefrontSigns={studio:'north-wordmark',cafe:'cafe-enamel',depot:'the-worm-depot'};
   for(const lot of lots){
     const {w,d,h,angle,neon,id}=lot, front=d/2;
     const door=entrance(lot);box(door.x,.02,door.z,1.9,.02,.10,neon,angle,true);
     lightPool(lot);
-    if(id==='cafe' || id==='depot'){
-      const logo=brands.get(id==='cafe'?'cafe-enamel':lot.brand);
+    if(storefrontSigns[id]){
+      const logo=brands.get(storefrontSigns[id]);
       buildStorefront(lot,{group,box,print,paint,logo});
       continue;
     }
@@ -148,29 +141,24 @@ export async function buildDistrict(scene, corporation) {
       part(side*w/2,h+.14,0,.095,.055,d,neon,true);
       part(side*w*.49,h*.5,0,.13,h*.96,d*.76,'#282b37');
     }
-    if(id==='draft'||id==='hq'||id==='board'){
-      const rise=id==='draft'?4.4:1.8;
-      part(0,h+rise/2,-.45,w*.72,rise,d*.7,'#30303e');
-      sign(0,h+rise/2,-.45+d*.36,w*.68,rise-.18,glass[id==='draft'?1:0]);
-      part(0,h+rise+.06,-.45,w*.76,.12,d*.72,neon,true);
-      part(w*.21,h+rise+.64,-.5,.10,1.25,.10,'#a09297');
-      if(id==='board'){
-        broadcast=paint(()=>{},1024,360);
-        sign(0,h*.83,front+.12,w*.93,2.45,broadcast);
-      } else {
-        sign(0,h*.71,front+.02,w*.92,h*.45,glass[id==='draft'?1:2]);
-        for(const side of [-1,1])part(side*w*.25,h*.75,front+.10,.17,h*.46,.2,'#343643');
-      }
-      for(const side of [-1,1])part(side*(w*.46),h*.66,front+.07,.14,h*.65,.13,neon,true);
-    }else{
-      part(-w*.24,h+.35,-.4,1.5,.7,1.1,'#44404a');
-      for(let j=0;j<5;j++)part(-w*.24-.54+j*.25,h+.71,-.4,.12,.035,.95,'#242533');
+    const rise=id==='draft'?4.4:1.8;
+    part(0,h+rise/2,-.45,w*.72,rise,d*.7,'#30303e');
+    sign(0,h+rise/2,-.45+d*.36,w*.68,rise-.18,glass[id==='draft'?1:0]);
+    part(0,h+rise+.06,-.45,w*.76,.12,d*.72,neon,true);
+    part(w*.21,h+rise+.64,-.5,.10,1.25,.10,'#a09297');
+    if(id==='board'){
+      broadcast=paint(()=>{},1024,360);
+      sign(0,h*.83,front+.12,w*.93,2.45,broadcast);
+    } else {
+      sign(0,h*.71,front+.02,w*.92,h*.45,glass[id==='draft'?1:2]);
+      for(const side of [-1,1])part(side*w*.25,h*.75,front+.10,.17,h*.46,.2,'#343643');
     }
+    for(const side of [-1,1])part(side*(w*.46),h*.66,front+.07,.14,h*.65,.13,neon,true);
     const brand=lot.brand || (id==='hq'?corporation:null);
-    const windows=shopWindow(brand || (id==='draft'?'ragebull':'slowlex'),neon,id);
+    const windows=shopWindow(brand || (id==='draft'?'ragebull':'slowlex'),neon);
     for(const side of [-1,1]){
       const x=side*(w*.29),pane=w*.30;
-      part(x,1.45,front+.055,pane,2.28,.09,id==='studio'?'#9e7fa9':'#ac9a81',true);
+      part(x,1.45,front+.055,pane,2.28,.09,'#ac9a81',true);
       sign(x,1.44,front+.11,pane,2.16,windows);
       for(let j=0;j<4;j++)part(x-pane*.38+j*pane*.25,.43+(.27+j*.14)/2,front+.13,.18,.27+j*.14,.1,j%2?'#866471':'#45434e');
       for(const s of [-1,0,1])part(x+s*pane*.45,1.45,front+.15,.065,2.4,.14,'#2b2b38');
@@ -180,7 +168,7 @@ export async function buildDistrict(scene, corporation) {
     for(const s of [-1,1]){part(s*.31,1.23,front+.17,.55,2.2,.08,'#555161');part(s*.09,1.20,front+.23,.04,.48,.07,neon,true);}
     part(0,2.72,front+.25,w*.97,.22,.7,'#26232e');
     part(0,2.80,front+.61,w*.96,.06,.035,neon,true);
-    if(id==='studio'||id==='hq'){
+    if(id==='hq'){
       // A projecting blade sign is readable while walking parallel to the storefront.
       part(w*.43,4.4,front+.65,.12,.14,1.18,'#4a4654');
       part(w*.43,3.91,front+1.05,.12,.91,.81,'#292532');
