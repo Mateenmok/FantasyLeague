@@ -38,11 +38,11 @@ async function enter(code) {
 (async () => {
   for (const code of ['Season1', ' season1 ', 'SEASON1']) {
     const result = await enter(code);
-    assert.equal(result.destination, 'season-2/index.html');
-    assert.deepEqual([...result.local], result.before.local, 'Season 1 identity and saved data remain unchanged');
-    assert.equal(result.session.get('pokeleague.season2Workspace'), 'SEASON1');
-    for (const [key, value] of result.before.session) assert.equal(result.session.get(key), value);
-    assert.deepEqual(result.requests, [], 'Workspace access never calls the live league or guest APIs');
+    assert.equal(result.destination, undefined);
+    assert.equal(result.nodes.get('[data-access-status]').textContent, 'That access code is not on the league list.');
+    assert.deepEqual([...result.local], result.before.local);
+    assert.deepEqual([...result.session], result.before.session);
+    assert.deepEqual(result.requests, ['data/teams.json?v=teams8', 'SEASON1']);
   }
   assert.equal((await enter('NETO')).destination, 'home.html');
   assert.equal((await enter('DRAFTTEST1')).destination, 'home.html');
@@ -54,23 +54,7 @@ async function enter(code) {
   assert.equal(invalid.destination, undefined);
   assert.deepEqual([...invalid.local], invalid.before.local);
 
-  for (const admitted of [true, false]) {
-    const session = new Map(admitted ? [['pokeleague.season2Workspace', 'SEASON1']] : []);
-    const local = new Map([['pokeleague-theme', 'dark'], ['pokeleague.accessCode', 'NETO']]);
-    const dataset = {}; let redirected;
-    vm.runInNewContext(source('season-2/workspace.js'), {
-      sessionStorage: storage(session), localStorage: storage(local), document: { documentElement: { dataset } },
-      window: { location: { replace: url => { redirected = url; } } },
-      fetch: () => { throw new Error('The workspace must not load live league data'); },
-    });
-    assert.equal(redirected, admitted ? undefined : '../index.html');
-    if (admitted) assert.equal(dataset.theme, 'dark');
-    assert.equal(local.get('pokeleague.accessCode'), 'NETO');
-  }
-  const page = source('season-2/index.html');
-  assert.match(page, /<main[^>]*aria-label="Season 2 workspace"/);
-  assert.deepEqual([...page.matchAll(/<script src="([^"]+)"/g)].map(match => match[1]), ['workspace.js?v=1', 'profile.js?v=studio2', 'trainer-colors.js?v=studio2', 'intro.js?v=studio2']);
-  console.log('PASS: Season1 routes to the isolated Season 2 workspace; ongoing league identity/data and existing access routes remain intact.');
+  console.log('PASS: Retired access code is rejected and existing access routes still work.');
 
   const { PGlite } = require(process.env.PGLITE_PATH || '@electric-sql/pglite');
   const db = new PGlite();
@@ -85,6 +69,6 @@ async function enter(code) {
     assert.equal(account.isAdmin, false);
     assert.equal(account.teamId, null);
     assert.equal((await db.query("select read_flash_family_guest_account('Season1') as account")).rows[0].account, null);
-    console.log('PASS: workspace code cannot be claimed as a guest; regular guest registration still works.');
+    console.log('PASS: Retired access code remains reserved; regular guest registration still works.');
   } finally { await db.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
