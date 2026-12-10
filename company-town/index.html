@@ -12,32 +12,29 @@
       if (sessionStorage.getItem('pokeleague.companyTown') !== 'SEASON2') location.replace('../index.html');
     } catch { location.replace('../index.html'); }
   </script>
-  <link rel="preload" as="image" href="assets/novara.webp">
   <link rel="preload" as="font" type="font/ttf" href="assets/BarlowCondensed-ExtraBold.ttf" crossorigin>
-  <link rel="stylesheet" href="title.css?v=prospera2">
+  <link rel="stylesheet" href="title.css?v=prospera3">
   <script src="corporations.js" defer></script>
   <script src="title.js?v=prospera1" defer></script>
 </head>
 <body>
-  <header class="mast">
-    <div class="wordmark"><span class="brand"><i class="league-mark" aria-hidden="true"></i>POKÉLEAGUE</span><span class="mast-season">Season <b>2</b></span></div>
-  </header>
   <main>
     <section class="hero" aria-labelledby="title">
-      <div class="hero-art" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="title-copy">
-          <h1 id="title"><span>Welcome to</span> Prospera</h1>
-          <button class="enter-district" id="directory" type="button">
-            <span class="entry-face">
-              <i class="entry-lock" aria-hidden="true"></i>
-              <span>Enter District</span>
-              <i class="entry-arrow" aria-hidden="true"></i>
-            </span>
-          </button>
-        </div>
-
-      </div>
+      <picture class="city-art">
+        <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="assets/prospera-street.webp">
+        <img src="assets/prospera-title.webp" width="1754" height="896" fetchpriority="high" alt="The Prospera skyline with a Typhlos billboard above a trainer in a North Fake jacket.">
+      </picture>
+      <header class="mast">
+        <div class="wordmark"><span class="brand"><i class="league-mark" aria-hidden="true"></i>POKÉLEAGUE</span><span class="mast-season">Season <b>02</b></span></div>
+      </header>
+      <h1 id="title"><span>Welcome to</span> Prospera</h1>
+      <button class="enter-district" id="directory" type="button" title="Open the corporation directory" aria-haspopup="dialog">
+        <span class="entry-face">
+          <i class="entry-lock" aria-hidden="true"></i>
+          <span>Enter Access Code</span>
+          <i class="entry-arrow" aria-hidden="true"></i>
+        </span>
+      </button>
     </section>
     <section class="registry" aria-labelledby="registry-title">
       <div class="registry-head"><div class="registry-label"><span class="registry-mark" aria-hidden="true">▥</span><h2 id="registry-title">Corporate registry</h2></div>
