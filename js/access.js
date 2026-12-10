@@ -28,6 +28,9 @@
     guestForm.setAttribute("aria-busy", "true"); submit.disabled = true;
     message.textContent = "Creating your guest account…";
     try {
+      if (window.PokeLeagueGuest.normalize(nicknameInput.value) === "SEASON2") {
+        throw new Error("That nickname is reserved. Please choose another.");
+      }
       const account = await window.PokeLeagueGuest.register(nicknameInput.value);
       signIn(window.PokeLeagueGuest.normalize(account.accountName), account);
     } catch (error) {
@@ -51,6 +54,11 @@
     if (form.getAttribute("aria-busy") === "true") return;
     const code = window.PokeLeagueGuest.normalize(input.value);
     if (!code) return;
+    if (code === "SEASON2") {
+      sessionStorage.setItem("pokeleague.companyTown", code);
+      window.location.assign("company-town/index.html");
+      return;
+    }
     if (code === "PREP") {
       // This read-only tool has its own session, not a team or admin identity.
       sessionStorage.setItem("pokeleague.matchupPrep", "PREP");

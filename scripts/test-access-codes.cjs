@@ -44,6 +44,13 @@ async function enter(code) {
     assert.deepEqual([...result.session], result.before.session);
     assert.deepEqual(result.requests, ['data/teams.json?v=teams8', 'SEASON1']);
   }
+  for (const code of ['season2', ' SEaSoN2 ']) {
+    const result = await enter(code);
+    assert.equal(result.destination, 'company-town/index.html');
+    assert.deepEqual([...result.local], result.before.local);
+    assert.deepEqual([...result.session], [...result.before.session, ['pokeleague.companyTown', 'SEASON2']]);
+    assert.deepEqual(result.requests, []);
+  }
   assert.equal((await enter('NETO')).destination, 'home.html');
   assert.equal((await enter('DRAFTTEST1')).destination, 'home.html');
   assert.equal((await enter('PREP')).destination, 'matchup-prep.html');
@@ -65,6 +72,8 @@ async function enter(code) {
     await db.exec(source('supabase/migrations/20261101170000_reserve_season_two_workspace_code.sql'));
     await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Season1']), /reserved/);
     await assert.rejects(db.query("insert into flash_family_guest_accounts(nickname) values('Season1')"), /guest_season_two_workspace_code_reserved/);
+    await db.exec(source('supabase/migrations/20261210064000_reserve_company_town_code.sql'));
+    await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Season2']), /guest_company_town_code_reserved/);
     const account = (await db.query('select register_flash_family_guest($1,$2) as account', ['GUEST1', 'Viewer Test'])).rows[0].account;
     assert.equal(account.isAdmin, false);
     assert.equal(account.teamId, null);
