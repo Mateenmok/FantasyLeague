@@ -3,8 +3,10 @@ const registry = '../index.html' + (corporation ? '#' + encodeURIComponent(corpo
 const access = document.querySelector('#studio-access');
 access.querySelector('a').href = registry;
 const back = document.querySelector('#registry-link');
-back.href = registry;
-back.addEventListener('click', () => ProsperaGM.signOut());
+back.href = '../hub/index.html?corporation=' + encodeURIComponent(corporation);
+
+
+document.querySelector('.return-district').href = back.href;
 
 async function enter() {
   const gm = ProsperaGM.session(corporation);

@@ -3,7 +3,7 @@
   const SUPABASE_KEY = "sb_publishable_pB_pv3N_-EXLhXBp6OXpkA_U14NjoJu";
   const POINT_CAP = 50;
   const ROSTER_SIZE = 10;
-  const LIVE_ROUNDS = 9;
+  const { teams: MAIN_ORDER, rounds: LIVE_ROUNDS, teamAt } = window.PokeLeagueDraftFormat;
   const POLL_INTERVAL = 2500;
   const TEST_CPU_DELAY = 150;
   const TEST_CODES = new Set(["DRAFTTEST1", "DRAFTTEST2", "DRAFTTEST3", "DRAFTTEST4"]);
@@ -28,14 +28,6 @@
     "stockholm-spin-cycles": { name: "Stockholm Spin Cycles", short: "Spin Cycles", mascot: "Rotom-Wash", color: "#31a6cb", logo: "images/teams/draft/stockholm-spin-cycles.png" },
     "dallas-disguises": { name: "Dallas Disguises", short: "Disguises", mascot: "Mimikyu", color: "#d7a93a", logo: "images/teams/draft/dallas-disguises.png" },
   };
-
-  const MAIN_ORDER = [
-    "daytona-torterras", "kansas-krooks", "south-jersey-hounds",
-    "chicago-conkquerers", "las-vegas-gatrs", "north-carolina-ceruledge",
-    "uconn-arcanines", "boston-eeltics", "sunnyshore-city-shelter",
-    "massachusetts-midnight", "miami-dragapults", "san-francisco-soulfire",
-    "stockholm-spin-cycles", "dallas-disguises",
-  ];
 
   const TYPE_COLORS = {
     Bug: "#91a119", Dark: "#50413f", Dragon: "#5060e1", Electric: "#fac000",
@@ -186,15 +178,7 @@
   const totalLivePicks = () => state.participants.length * LIVE_ROUNDS;
   const currentRound = () => Math.min(LIVE_ROUNDS, Math.floor((state.payload?.picks?.length || 0) / state.participants.length) + 1);
 
-  const expectedTeam = () => {
-    const pickIndex = state.payload?.picks?.length || 0;
-    if (pickIndex >= totalLivePicks()) return null;
-    const roundIndex = Math.floor(pickIndex / state.participants.length);
-    const position = pickIndex % state.participants.length;
-    return roundIndex % 2 === 0
-      ? state.participants[position]
-      : state.participants[state.participants.length - 1 - position];
-  };
+  const expectedTeam = () => teamAt(state.payload?.picks?.length || 0, state.participants);
 
   const catalogPokemon = (slug) => state.bySlug.get(slugify(slug));
   const pointValue = (pokemon) => Number(pokemon?.sortPoints ?? pokemon?.points ?? 0);

@@ -1,27 +1,8 @@
 import * as T from './vendor/three.js';
 import {RoundedBoxGeometry} from './vendor/round.js';
 
-export const hats=['Pixel','Orbit','Bunny','Horns','Snapback','Core'];
-export const looks=['Chill','Joy','Focus','Sleepy','Crush','Glitch'];
-export const colors=[
- ['Pearl','#eeeafa','#ff44ae'], ['Onyx','#252339','#82fcff'], ['Bubblegum','#f878b5','#ffcee1'],
- ['Arctic','#56cce3','#72fff4'], ['Mango','#ffa42f','#ffb743'], ['Iris','#9673ed','#d9a0ff'],
- ['Matcha','#a2d776','#d9ff75'], ['Cherry','#df344d','#ff6b55'], ['Cobalt','#3654b8','#83c4ff']
-];
-export const outfits=[
- ['the-north-fake','The North Fake','#251f37','#8e46d5','#f996ff'],
- ['the-worm-depot','The Worm Depot','#dc5a1b','#38293a','#ffe095'],
- ['slowlex','Slowlex','#155447','#152f31','#f8c663'],
- ['typhlos','Typhlos','#8a1933','#ef4f14','#ffd13d'],
- ['ragebull','RageBull','#234099','#cc213e','#ffe141'],
- ['dunkin-dittos','Dunkin’ Ditto’s','#fb8dba','#fdf0e6','#ff7527'],
- ['emboars-head','Emboar’s Head','#291f2d','#9f2a2c','#ffba43'],
- ['duelingo','duelingo','#58a323','#134f34','#fec235'],
- ['hydrapplebees','HydrApplebee’s','#b32c34','#283928','#e7f6a4'],
- ['flysol','Flysol','#e1effa','#1a98da','#c2e569'],
- ['fetchd','fetch’d','#51236c','#ff9d05','#ffdf91'],
- ['salazzler','Salazzler','#251b25','#a81a43','#ff4590']
-];
+import { hats, looks, colors, outfits } from './appearance.js';
+export { hats, looks, colors, outfits };
 
 const geo=new Map(), mats=new Map(), maps=new Map(),faces=new Map();
 const pi=Math.PI;
@@ -181,7 +162,7 @@ export function makeHead(opt){
  for(let i=0;i<3;i++)round(p,lit(ac),-.167+i*.166,-.11,-.787,.116,.068,.012,.006);
  return p;
 }
-export const brandIcon = id => '../assets/Prospera-Registry-Icons/webp/256/' + id + '.webp';
+export const brandIcon = id => new URL('../assets/Prospera-Registry-Icons/webp/256/' + id + '.webp', import.meta.url).href;
 export async function loadPatches(){
  await Promise.all(outfits.map(async([file],i)=>{
     const img=new Image();img.src=brandIcon(file);
@@ -205,9 +186,10 @@ function patch(p,mat,x,y,z,w,h=w,back=false){
 export function makeBody({outfit,color}){
  const p=new T.Group(),[,,jacket,sleeve,hi]=outfits[outfit],nylon=surface(jacket,.59,.03),cloth=surface(sleeve,.62,.04), rubber=surface('#242434',.68,.04),piping=surface(hi,.29,.19),sole='#dedcea';
  const pearl=colors[color][1],g=group(p);
+ p.userData.feet=[];p.userData.arms=[];
  round(g,ink,0,.67,-.028,.954,.493,.666,.21);
  for(const s of [-1,1]){
-  const b=group(g,s*.288,0,0);b.rotation.y=s*.113;
+  const b=group(g,s*.288,0,0);b.rotation.y=s*.113;p.userData.feet.push(b);
   round(b,rubber,0,.523,0,.477,.516,.541,.146);
   round(b,trim,s*.207,.515,.049,.108,.213,.282,.04);
   round(b,ink,0,.160,.084,.52,.226,.779,.095);
@@ -233,7 +215,7 @@ export function makeBody({outfit,color}){
  round(torso,cloth,0,1.51,.039,1.225,.262,.821,.13);
  oval(torso,rubber,0,1.615,0,1,.21,.844);
  for(const s of [-1,1]){
-  const a=group(torso,.542*s,1.396,0);a.rotation.z=.321*s;
+  const a=group(torso,.542*s,1.396,0);a.rotation.z=.321*s;p.userData.arms.push(a);
   round(a,nylon,0,-.216,0,.412,.668,.554,.185);
   round(a,cloth,0,-.189,0,.428,.236,.581,.115);
   round(a,piping,0,-.156,.272,.203,.026,.025,.011);
@@ -270,4 +252,22 @@ export function shadow(){
  g.addColorStop(0,'#03020bfc');g.addColorStop(.43,'#070411dc');g.addColorStop(.69,'#0704117a');g.addColorStop(1,'#07041100');c.fillStyle=g;c.fillRect(0,0,256,256);
  const plane=new T.Mesh(new T.PlaneGeometry(2.3,1.67),new T.MeshBasicMaterial({map:texture(c),transparent:true,depthWrite:false}));
  plane.rotation.x=-pi/2;plane.position.set(0,.006,.071);return plane
+}
+
+// Call only after removing all actors that share the creator's caches.
+export function disposeModelResources(scene) {
+  const geometries = new Set(geo.values());
+  const materials = new Set([...mats.values(), ...maps.values(), ...faces.values()]);
+  scene.traverse(object => {
+    if (object.isInstancedMesh) object.dispose();
+    if (object.geometry) geometries.add(object.geometry);
+    if (object.material) for (const material of [].concat(object.material)) materials.add(material);
+  });
+  const textures = new Set();
+  for (const mat of materials) for (const value of Object.values(mat)) if (value?.isTexture) textures.add(value);
+  textures.forEach(texture => texture.dispose());
+  materials.forEach(material => material.dispose());
+  geometries.forEach(geometry => geometry.dispose());
+  scene.clear();
+  for (const cache of [geo, mats, maps, faces]) cache.clear();
 }

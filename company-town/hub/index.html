@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14101d"><meta name="robots" content="noindex">
+  <title>Exchange Plaza · Prospera | PokéLeague</title>
+  <link rel="icon" href="../studio/mark.svg"><link rel="stylesheet" href="hub.css">
+  <script src="../gm-profile.js?v=district1" defer></script><script src="../corporations.js" defer></script>
+  <script src="../../js/draft-format.js" defer></script>
+  <script type="module" src="hub.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" id="registry" href="../index.html" title="Return to corporate registry"><img src="../studio/mark.svg" width="29" height="29" alt="">PokéLeague</a>
+    <span class="season">Season <b>02</b></span>
+    <div class="bar-actions" hidden><button type="button" class="draft-shortcut" data-feature="draft"><i></i><span>Draft room</span></button><button type="button" class="menu-button" id="menu-button" aria-haspopup="dialog">☰ <span>Quick menu</span></button></div>
+  </header>
+  <main>
+    <div id="loading" role="status"><p>Opening Exchange Plaza…</p><a href="../index.html">Return to registry</a></div>
+    <section id="world" aria-label="Walkable Exchange Plaza" hidden>
+      <canvas id="district-view" tabindex="0" aria-label="Walk through Exchange Plaza with WASD or arrow keys. Press E near a destination."></canvas>
+      <div class="location"><p class="kicker">Prospera</p><h1>Exchange Plaza</h1></div>
+      <button id="door" type="button" hidden><kbd>E</kbd> <span></span> →</button>
+      <div class="walk-help"><span>WASD / ↑↓←→</span> Move <b>·</b> <span>E</span> Interact</div>
+      <div class="locator" aria-label="Plaza map"><div id="map"><i id="pin"></i></div><span>District map</span></div>
+      <button id="ticker" data-feature="draft" class="ticker"><small>Flash Family · Main draft</small><strong data-bulletin>Draft room</strong><span>↗</span></button>
+    </section>
+    <section id="dashboard" hidden aria-label="District dashboard">
+      <div class="dash-hero"><div class="hero-content"><p class="kicker">Prospera</p><h1>Exchange Plaza</h1><span class="gm-line"><img id="crest" width="27" height="27" alt=""><span id="gm-name"></span></span><button class="edit" data-feature="studio">Edit avatar ↗</button></div><div id="portrait" class="portrait"></div></div>
+      <div class="dash-body"><p id="world-note" role="status" hidden></p><button id="draft-card" class="draft-card" data-feature="draft"><span><small>Flash Family · Main draft</small><strong>Draft Exchange</strong><span data-bulletin>Draft room</span></span><b aria-hidden="true">↗</b></button>
+      <h2>District directory</h2><div class="tiles" id="tiles"></div></div>
+    </section>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title"><div class="panel-bar"><div><small id="panel-section">Prospera</small><h2 id="panel-title"></h2></div><button id="close" aria-label="Close panel">×</button></div><div id="panel-body"></div></dialog>
+</body></html>

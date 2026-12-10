@@ -1,7 +1,7 @@
 // Season 2 credentials are scoped to this tab and never enter a URL.
 (() => {
   const key = 'pokeleague.prospera.gm.v1';
-  const endpoint = 'https://cgvxehwqoviihxndupoj.supabase.co/rest/v1/rpc/prospera_gm_profile';
+  const endpoint = 'https://cgvxehwqoviihxndupoj.supabase.co/rest/v1/rpc/';
 
   function session(corporation) {
     try {
@@ -11,11 +11,11 @@
     } catch { return null; }
   }
 
-  async function profile(gm, appearance, revision) {
-    const response = await fetch(endpoint, {
+  async function request(name, gm, extra) {
+    const response = await fetch(endpoint + name, {
       method: 'POST',
       headers: { apikey: 'sb_publishable_pB_pv3N_-EXLhXBp6OXpkA_U14NjoJu', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_corporation: gm.corporation, p_code: gm.code, p_appearance: appearance, p_revision: revision }),
+      body: JSON.stringify({ p_corporation: gm.corporation, p_code: gm.code, ...extra }),
       cache: 'no-store',
       signal: AbortSignal.timeout(15000),
     }).catch(() => { throw new Error('Could not reach GM profiles. Check your connection and try again.'); });
@@ -29,7 +29,11 @@
   }
 
   window.ProsperaGM = {
-    session, profile,
+    session,
+    profile(gm, appearance, revision) {
+      return request('prospera_gm_profile', gm, { p_appearance: appearance, p_revision: revision });
+    },
+    district(gm) { return request('prospera_district', gm, {}); },
     signIn(gm) { sessionStorage.setItem(key, JSON.stringify(gm)); },
     signOut() { sessionStorage.removeItem(key); },
   };

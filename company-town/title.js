@@ -78,7 +78,7 @@
         await ProsperaGM.profile(gm);
         if (!form.isConnected || !panel.open) return;
         ProsperaGM.signIn(gm);
-        location.assign('studio/index.html?corporation=' + encodeURIComponent(corp.id));
+        location.assign('hub/index.html?corporation=' + encodeURIComponent(corp.id));
       } catch (error) {
         status.textContent = error.message || 'Could not open the studio. Try again.';
         input.select();

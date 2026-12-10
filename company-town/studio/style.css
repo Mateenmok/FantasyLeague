@@ -115,3 +115,5 @@ dialog p{font:1rem/1.5 regular;color:#d4c6dd}form{gap:12px;margin-top:24px}form 
 #pnglink{display:block;padding:.8em;text-decoration:none;background:var(--pink);color:#210e20;font-family:sans;border-radius:7px;text-align:center}
 #pnglink:hover{background:#ffa2db}
 #export .exportNote{font:12px mono;text-align:center;color:#aaa3b9;margin:14px 0 1px}
+
+.return-district{display:inline-block;color:var(--cream);font:14px sans;margin-top:12px;text-underline-offset:3px}

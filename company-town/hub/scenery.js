@@ -1,0 +1,239 @@
+import * as T from '../studio/vendor/three.js';
+import { lots, fromLot, entrance, lamps, planters } from './plaza.js';
+import { brandIcon } from '../studio/model.js';
+
+const boxGeometry = () => new T.BoxGeometry(1,1,1);
+function paint(draw,w=1024,h=256) {
+  const canvas=document.createElement('canvas'); canvas.width=w; canvas.height=h;
+  draw(canvas.getContext('2d'),w,h);
+  const texture=new T.CanvasTexture(canvas);
+  texture.colorSpace=T.SRGBColorSpace; texture.anisotropy=4;
+  return texture;
+}
+
+// Batch architecture by material instead of issuing a draw call for each window and tile.
+export async function buildDistrict(scene, corporation) {
+  const solid=[], glow=[], props=new T.Object3D(), group=new T.Group();
+  let broadcast, lastMatch;
+  scene.add(group);
+  function box(x,y,z,w,h,d,color,angle=0,lit=false) {
+    (lit?glow:solid).push({x,y,z,w,h,d,color,angle});
+  }
+  const loader=new T.TextureLoader();
+  const signIds=[...new Set([corporation,'the-north-fake','dunkin-dittos','typhlos','slowlex','ragebull'])];
+  const brands=new Map(await Promise.all(signIds.map(async id=>{
+    const tex=await loader.loadAsync(brandIcon(id));tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return [id,tex];
+  })));
+  function print(x,y,z,w,h,angle,texture) {
+    const panel=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:texture,side:T.FrontSide}));
+    panel.position.set(x,y,z);panel.rotation.y=angle;group.add(panel);return panel;
+  }
+  function placard(title,sub,accent) {
+    return paint((ctx,w,h)=>{
+      ctx.fillStyle='#121326';ctx.fillRect(0,0,w,h);
+      ctx.fillStyle=accent;ctx.fillRect(18,18,10,h-36);
+      ctx.fillStyle='#aeb2c1';ctx.font='31px monospace';ctx.fillText(sub.toUpperCase(),54,74);
+      ctx.font='bold 112px HubDisplay, Impact, sans-serif';ctx.fillStyle='#fff2d8';ctx.fillText(title.toUpperCase(),50,192,w-85);
+      ctx.fillStyle=accent;for(let i=0;i<4;i++)ctx.fillRect(w-104+i*20,38,8,22);
+    });
+  }
+  const facadeNames={draft:['Draft Exchange','League operations'],hq:['Corporate HQ','Registry & rosters'],board:['League Broadcast','Standings / matchups'],studio:['The North Fake','GM outfitters'],cafe:['Dunkin’ Ditto’s','Coffee / open late']};
+  function towerGlass(seed,color) {
+    return paint((ctx,w,h)=>{
+      ctx.fillStyle='#222533';ctx.fillRect(0,0,w,h);
+      for(let r=0;r<14;r++)for(let c=0;c<9;c++){
+        const n=(r*173+c*347+seed*719+r*c*53)%101;
+        ctx.fillStyle=n>69?color:n>48?'#87694e':n>31?'#4f4e53':'#303544';
+        ctx.fillRect(c*w/9+4,r*h/14+5,w/9-9,h/14-12);
+        ctx.fillStyle='#222534';ctx.fillRect(c*w/9+w/17,r*h/14+5,2,h/14-10);
+      }
+    },256,512);
+  }
+  const glass=[towerGlass(1,'#e0a16b'),towerGlass(3,'#f1ba79'),towerGlass(5,'#df9a90')];
+  function shopWindow(id,neon,venue) {
+    return paint((ctx,w,h)=>{
+      const art=brands.get(id).image;
+      const light=ctx.createLinearGradient(0,0,0,h);
+      light.addColorStop(0,'#38242c');light.addColorStop(.30,venue==='studio'?'#827084':'#be8a60');
+      light.addColorStop(.78,venue==='studio'?'#68566e':'#886953');light.addColorStop(1,'#332831');
+      ctx.fillStyle=light;ctx.fillRect(0,0,w,h);
+      for(let i=0;i<5;i++){ctx.fillStyle='#4a3747';ctx.fillRect(28+i*99,35,4,230);}
+      ctx.fillStyle='#ffdeb0';ctx.shadowColor=neon;ctx.shadowBlur=10;ctx.fillRect(34,27,w-68,5);ctx.shadowBlur=0;
+      ctx.fillStyle='#3c3034';ctx.fillRect(48,76,122,122);ctx.drawImage(art,54,82,110,110);
+      if(venue==='studio'){
+        ctx.fillStyle='#d1a6c5';ctx.fillRect(210,98,254,5);
+        for(let i=0;i<7;i++){
+          const x=222+i*34,y=111+(i%3)*4;ctx.fillStyle=['#322439','#ab68bc','#6b486d'][i%3];
+          ctx.beginPath();ctx.moveTo(x+9,y);ctx.lineTo(x+21,y);ctx.lineTo(x+34,y+30);ctx.lineTo(x+26,y+38);
+          ctx.lineTo(x+24,y+84);ctx.lineTo(x+4,y+84);ctx.lineTo(x+1,y+38);ctx.lineTo(x-6,y+30);ctx.closePath();ctx.fill();
+        }
+      }else if(venue==='cafe'){
+        for(let row=0;row<2;row++){
+          const y=138+row*52;ctx.fillStyle='#4b3137';ctx.fillRect(202,y+16,266,7);
+          for(let j=0;j<7;j++){ctx.beginPath();ctx.strokeStyle=j%2?'#fb9d9e':'#eab36e';ctx.lineWidth=7;ctx.ellipse(222+j*36,y,12,7,0,0,Math.PI*2);ctx.stroke();}
+        }
+      }else{
+        ctx.fillStyle='#462e3b';ctx.fillRect(235,92,180,80);ctx.fillStyle=neon;ctx.fillRect(244,102,162,4);
+        for(let i=0;i<6;i++){ctx.fillStyle=i%2?'#8c6a70':'#b99a87';ctx.fillRect(248,118+i*7,96+i*9,2);}
+      }
+      ctx.fillStyle='#43343c';ctx.fillRect(0,235,w,56);ctx.fillStyle='#d29d7c';ctx.fillRect(0,231,w,4);
+      ctx.fillStyle=neon+'29';
+      for(const x of [-250,200,650]){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+70,0);ctx.lineTo(x+420,h);ctx.lineTo(x+350,h);ctx.fill();}
+    },512,320);
+  }
+  function lightPool(lot) {
+    const tex=paint((ctx,w,h)=>{
+      const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
+      g.addColorStop(0,lot.neon+'a8');g.addColorStop(.42,lot.neon+'56');g.addColorStop(1,lot.neon+'00');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      ctx.globalCompositeOperation='destination-out';
+      for(let i=0;i<95;i++){ctx.fillStyle='rgba(0,0,0,'+((i*17)%71)/100+')';ctx.fillRect((i*97)%w,(i*53)%h,10+(i*29)%70,1.5);}
+    },256,256);
+    const mesh=new T.Mesh(new T.PlaneGeometry(lot.w*1.45,6.5),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,opacity:.42}));
+    const place=fromLot(lot,0,lot.d/2+.5);mesh.position.set(place.x,.012,place.z);mesh.rotation.order='YXZ';mesh.rotation.set(-Math.PI/2,lot.angle,0,'YXZ');group.add(mesh);
+  }
+  // A second skyline beyond the transit line gives the plaza depth and parallax.
+  for(let i=0;i<28;i++) {
+    const x=(i%14-6.5)*5.6+(i>=14?2.8:0),z=i>=14?-37:-27-(i*7%5);
+    const h=6+(i*13%17), w=2.5+(i*3%4)*.65;
+    box(x,h/2-1,z,w,h,3.4,'#373346');print(x,h/2-1,z+1.71,w-.22,h-.4,0,glass[i%3]);
+    box(x,h-.8,z,w*.8,.5,3,'#292738');box(x,h-.05,z,.13,1.3,.13,'#514357');
+    if(i%4===0)box(x,h+.65,z,.15,.11,.15,'#ff817e',0,true);
+  }
+  // Raised transit viaduct, parapets, railing and lit underside.
+  box(0,5.6,-18,64,.7,2.3,'#373746');
+  for(const z of [-19,-17]){
+    box(0,6.18,z,64,.35,.18,'#3e4250');box(0,6.55,z,64,.075,.09,'#edb58e',0,true);
+    for(let x=-30;x<32;x+=1.6)box(x,6.32,z,.07,.53,.09,'#707481');
+  }
+  box(0,5.32,-16.84,64,.075,.1,'#ff974d',0,true);
+  for(let x=-25;x<28;x+=8)box(x,2.6,-18,.85,5.4,1.4,'#393743');
+  for(const [x,id] of [[-16,'slowlex'],[15,'typhlos'],[21,'ragebull']]){
+    box(x,7.6,-16.5,2.75,2.75,.18,'#171622');print(x,7.6,-16.39,2.55,2.55,0,brands.get(id));
+  }
+  // Large slate pavers, expansion joints, inlaid wayfinding and drain channels.
+  box(0,-.23,-1,34,.42,26,'#292733');
+  for(let i=-9;i<=9;i++)for(let j=-7;j<=6;j++){
+    const palette=['#373946','#343643','#393b45','#343641','#393945'];
+    box(i*1.82+(j%2)*.90,-.039,j*1.65,1.79,.065,1.625,palette[Math.abs(i*11+j*7+i*j)%5]);
+  }
+  for(const x of [-5.6,5.6]){
+    box(x,.007,-.7,.17,.015,20,'#211e29');
+    for(let z=-9;z<9;z+=2)box(x,.02,z,.055,.02,1.5,'#ffb270',0,true);
+  }
+  for(let i=0;i<26;i++){
+    const a=i/26*Math.PI*2;
+    box(Math.sin(a)*3,.014,3+Math.cos(a)*3,.55,.022,.06,i%3?'#b29380':'#f1b67b',a);
+  }
+  for(const x of [-15.9,15.9]) {
+    box(x,.32,0,.45,.64,24,'#34313d');box(x,.68,0,.11,.075,24,'#df9777',0,true);
+  }
+  box(0,.25,10.7,32,.5,.35,'#383342');box(0,.55,10.7,32,.07,.12,'#b58a7b');
+  // Shop windows have an illuminated interior surface, display shelves and exterior mullions.
+  for(const lot of lots){
+    const {w,d,h,angle,neon,id}=lot, front=d/2;
+    function part(x,y,z,width,height,depth,color,lit=false){
+      const p=fromLot(lot,x,z);box(p.x,y,p.z,width,height,depth,color,angle,lit);
+    }
+    function sign(x,y,z,width,height,tex) {
+      const p=fromLot(lot,x,z);return print(p.x,y,p.z,width,height,angle,tex);
+    }
+    part(0,h/2,0,w,h,d,id==='cafe'?'#613447':'#343440');
+    part(0,.18,0,w+.32,.36,d+.3,'#403e48');
+    part(0,h,0,w+.24,.24,d+.24,'#282737');
+    for(const side of [-1,1]){
+      part(0,h+.14,side*d/2,w+.18,.055,.095,neon,true);
+      part(side*w/2,h+.14,0,.095,.055,d,neon,true);
+      part(side*w*.49,h*.5,0,.13,h*.96,d*.76,'#282b37');
+    }
+    if(id==='draft'||id==='hq'||id==='board'){
+      const rise=id==='draft'?4.4:1.8;
+      part(0,h+rise/2,-.45,w*.72,rise,d*.7,'#30303e');
+      sign(0,h+rise/2,-.45+d*.36,w*.68,rise-.18,glass[id==='draft'?1:0]);
+      part(0,h+rise+.06,-.45,w*.76,.12,d*.72,neon,true);
+      part(w*.21,h+rise+.64,-.5,.10,1.25,.10,'#a09297');
+      if(id==='board'){
+        broadcast=paint(()=>{},1024,360);
+        sign(0,h*.83,front+.12,w*.93,2.45,broadcast);
+      } else {
+        sign(0,h*.71,front+.02,w*.92,h*.45,glass[id==='draft'?1:2]);
+        for(const side of [-1,1])part(side*w*.25,h*.75,front+.10,.17,h*.46,.2,'#343643');
+      }
+      for(const side of [-1,1])part(side*(w*.46),h*.66,front+.07,.14,h*.65,.13,neon,true);
+    }else{
+      part(-w*.24,h+.35,-.4,1.5,.7,1.1,'#44404a');
+      for(let j=0;j<5;j++)part(-w*.24-.54+j*.25,h+.71,-.4,.12,.035,.95,'#242533');
+    }
+    const brand=lot.brand || (id==='hq'?corporation:null);
+    const windows=shopWindow(brand || (id==='draft'?'ragebull':'slowlex'),neon,id);
+    for(const side of [-1,1]){
+      const x=side*(w*.29),pane=w*.30;
+      part(x,1.45,front+.055,pane,2.28,.09,id==='cafe'?'#e59e65':id==='studio'?'#9e7fa9':'#ac9a81',true);
+      sign(x,1.44,front+.11,pane,2.16,windows);
+      for(let j=0;j<4;j++)part(x-pane*.38+j*pane*.25,.43+(.27+j*.14)/2,front+.13,.18,.27+j*.14,.1,j%2?'#866471':'#45434e');
+      for(const s of [-1,0,1])part(x+s*pane*.45,1.45,front+.15,.065,2.4,.14,'#2b2b38');
+      part(x,2.04,front+.16,pane,.10,.15,'#34313b');part(x,.32,front+.15,pane+.12,.14,.2,'#403841');
+    }
+    part(0,1.23,front+.08,1.35,2.46,.16,'#151823');
+    for(const s of [-1,1]){part(s*.31,1.23,front+.17,.55,2.2,.08,'#555161');part(s*.09,1.20,front+.23,.04,.48,.07,neon,true);}
+    part(0,2.72,front+.25,w*.97,.22,.7,'#26232e');
+    part(0,2.80,front+.61,w*.96,.06,.035,neon,true);
+    if(id==='cafe'){
+      for(let i=0;i<16;i++)part((i-7.5)*w/16,2.70,front+.54,w/16,.15,.70,i%2?'#ffb299':'#ac325e');
+      for(const x of [-w*.36,w*.36]){part(x,2.37,front+.71,.045,.45,.045,'#35242c');part(x,2.15,front+.71,.28,.25,.28,'#ffcd91',true);}
+    }
+    if(id==='studio'||id==='hq'){
+      // A projecting blade sign is readable while walking parallel to the storefront.
+      part(w*.43,4.4,front+.65,.12,.14,1.18,'#4a4654');
+      part(w*.43,3.91,front+1.05,.12,.91,.81,'#292532');
+      const side=fromLot(lot,w*.43+.068,front+1.05);print(side.x,3.91,side.z,.77,.80,angle+Math.PI/2,brands.get(brand));
+    }
+    const [label,sub]=facadeNames[id];
+    if(brand){
+      part(-w*.326,3.84,front+.08,1.96,1.96,.18,'#201b28');
+      sign(-w*.326,3.84,front+.19,1.86,1.86,brands.get(brand));
+      sign(w*.133,3.73,front+.15,w*.65,1.29,placard(label,sub,neon));
+    }else sign(0,3.92,front+.15,w*.92,1.62,placard(label,sub,neon));
+    const door=entrance(lot);box(door.x,.02,door.z,1.9,.02,.10,neon,angle,true);
+    lightPool(lot);
+  }
+  const shrubGeo=new T.IcosahedronGeometry(1,1), shrubMat=new T.MeshStandardMaterial({color:'#61374c',roughness:.94,flatShading:true});
+  for(const {x,z} of planters){
+    box(x,.36,z,2.35,.7,1.04,'#34323c');box(x,.71,z,2.43,.10,1.13,'#8b7770');box(x,.78,z,2.12,.07,.86,'#352c35');
+    box(x,.39,z+.67,2.34,.13,.35,'#8b6a5d');
+    for(let i=0;i<6;i++){
+      const bush=new T.Mesh(shrubGeo,shrubMat);bush.position.set(x-.83+i*.33,.88+(i%2)*.10,z);bush.rotation.y=i*1.6;bush.scale.set(.46,.34+(i%3)*.10,.40);group.add(bush);
+    }
+    box(x,.55,z+.54,1.98,.044,.04,'#ffc098',0,true);
+  }
+  // Street lighting lives outside the walking lanes, along the shopfronts.
+  for(const [x,z] of lamps){
+    box(x,1.96,z,.115,3.92,.115,'#514854');box(x,3.97,z,.74,.13,.26,'#383641');
+    box(x,3.88,z,.62,.06,.23,'#ffe4b3',0,true);
+  }
+  const cube=boxGeometry();
+  for(const [instances,mat] of [[solid,new T.MeshStandardMaterial({roughness:.74,metalness:.23})],[glow,new T.MeshBasicMaterial()]]){
+    const batch=new T.InstancedMesh(cube,mat,instances.length);
+    instances.forEach((b,i)=>{
+      props.position.set(b.x,b.y,b.z);props.rotation.set(0,b.angle,0);props.scale.set(b.w,b.h,b.d);props.updateMatrix();
+      batch.setMatrixAt(i,props.matrix);batch.setColorAt(i,new T.Color(b.color));
+    });
+    batch.instanceMatrix.needsUpdate=true;batch.instanceColor.needsUpdate=true;batch.computeBoundingSphere();group.add(batch);
+  }
+  return {
+    updateBroadcast(match) {
+      if(lastMatch===match && broadcast.userData.ready)return;
+      lastMatch=match;broadcast.userData.ready=true;
+      const ctx=broadcast.image.getContext('2d');
+      ctx.fillStyle='#10222c';ctx.fillRect(0,0,1024,360);
+      ctx.fillStyle='#64ddce';ctx.fillRect(0,0,1024,8);
+      ctx.font='34px monospace';ctx.fillText(match?'FLASH FAMILY  /  WEEK '+match.week:'LEAGUE BROADCAST',32,62);
+      ctx.fillStyle='#ffedcc';ctx.font='76px HubDisplay,Impact,sans-serif';
+      const name=id=>id.replaceAll('-',' ').toUpperCase();
+      ctx.fillText(match?name(match.home):'MATCHUPS',32,170,800);ctx.fillText(match?name(match.away):'& STANDINGS',32,272,800);
+      if(match){ctx.fillStyle='#7fe9d4';ctx.fillText(match.homeScore??'–',896,170);ctx.fillText(match.awayScore??'–',896,272);}
+      ctx.fillStyle='#71b4b0';ctx.fillRect(32,200,960,2);ctx.fillRect(32,313,960,2);
+      broadcast.needsUpdate=true;
+    }
+  };
+}

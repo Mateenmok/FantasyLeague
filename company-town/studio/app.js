@@ -1,7 +1,8 @@
+import {appearanceFor} from './appearance.js';
 import {StudioRenderer} from './raster.js';
 import * as T from './vendor/three.js';
 import {makePodium} from './podium.js';
-import {makeBody, makeHead, shadow, loadPatches, brandIcon, colors, outfits, hats, looks, lights} from './model.js';
+import {makeBody, makeHead, shadow, loadPatches, disposeModelResources, brandIcon, colors, outfits, hats, looks, lights} from './model.js';
 
 const $=s=>document.querySelector(s), stage=$('#stage'), canvas=$('#viewer'), panel=$('#options');
 const tabs=[...document.querySelectorAll('[role=tab]')], info={hat:hats,face:looks,color:colors,outfit:outfits};
@@ -14,7 +15,7 @@ const scene=new T.Scene(), camera=new T.PerspectiveCamera(31,1,.1,33);
 const avatar=new T.Group(),stand=makePodium(T),floor=shadow();
 avatar.add(floor);scene.add(stand,avatar);lights(scene);
 const thumbnails=new Map();
-let renderer,head,body;
+let renderer,head,body,frame,observer,closed=false;
 function setup(){
  const context=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power'});
  if(!context){renderer=new StudioRenderer(canvas);return}
@@ -126,7 +127,7 @@ function controls(gm, revision){
  stage.onpointermove=e=>{if(pointer?.id===e.pointerId)target=pointer.start+(e.clientX-pointer.x)*Math.PI*2/Math.max(290,stage.clientWidth*.71)};
  stage.onlostpointercapture=stage.onpointercancel=()=>{pointer=null};
  stage.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?.35:-.35)}if(e.key==='Home'){e.preventDefault();yaw=target=0;draw()}};
- new ResizeObserver(layout).observe(stage)
+ observer=new ResizeObserver(layout);observer.observe(stage)
 }
 function saveImage(){
  const oldRatio=renderer.getPixelRatio(),oldSize=renderer.getSize(new T.Vector2());
@@ -140,7 +141,7 @@ function saveImage(){
 }
 let last=0, blinkDrawn=false;
 function loop(t){
- requestAnimationFrame(loop);
+ frame=requestAnimationFrame(loop);
  if(document.hidden)return;
  const moving=Math.abs(target-yaw)>.001;
  const blink=t%4770>4620&&t%4770<4740; if(!moving && (motion.matches || (renderer.cpu && t-flash>350 && blinkDrawn===blink) || t-last<(renderer.cpu?50:32)))return;blinkDrawn=blink;
@@ -148,14 +149,12 @@ function loop(t){
  last=t;draw(t)
 }
 export async function startStudio(gm, profile){
- initial.outfit=Math.max(0,outfits.findIndex(outfit=>outfit[0]===gm.corporation));
- state={...initial};
- const saved=profile.appearance;
- if(saved?.version===1){
-   for(const key of Object.keys(info)) {
-     if(Number.isInteger(saved[key]) && info[key][saved[key]]) state[key]=saved[key];
-   }
- }
+ Object.assign(initial,appearanceFor(gm.corporation,null));
+ state=appearanceFor(gm.corporation,profile.appearance);
+ window.addEventListener('pagehide',()=>{
+   closed=true;cancelAnimationFrame(frame);observer?.disconnect();clearTimeout(noticeTimer);
+   thumbnails.clear();disposeModelResources(scene);renderer?.dispose?.();renderer?.forceContextLoss?.();
+ },{once:true});
  try {setup()}catch(e){console.error(e);document.querySelector('.loading').textContent='This preview needs WebGL 2.';return}
- await loadPatches();update(false);layout();controls(gm,profile.revision);$('.loading').remove();requestAnimationFrame(loop);
+ await loadPatches();if(closed){disposeModelResources(scene);return;}update(false);layout();controls(gm,profile.revision);$('.loading').remove();frame=requestAnimationFrame(loop);
 }

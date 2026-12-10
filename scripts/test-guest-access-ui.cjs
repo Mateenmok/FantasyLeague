@@ -53,7 +53,7 @@ const origin = 'http://127.0.0.1:8014';
             room: { key: 'main', label: 'Main Draft', pickSeconds: 90, isStarted: running, isPaused: false, currentPickStartedAt: new Date().toISOString(), revision: running ? 2 : 1 }, picks: [],
           } });
         }
-        if (endpoint === 'stat-tracker') return route.fulfill({ status: 503, json: { error: 'Fixture offline' } });
+        if (['stat-tracker', 'twitch-live', 'read_flash_family_fnpl'].includes(endpoint)) return route.fulfill({ status: 503, json: { error: 'Fixture offline' } });
         errors.push(`Unexpected API ${endpoint}`);
         return route.fulfill({ status: 403, json: { message: 'Fixture denied' } });
       }
