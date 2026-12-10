@@ -1,15 +1,15 @@
-// Each entry uses a web-sized copy of its original NewLogos artwork.
+// IDs match the filenames in the official Prospera-Registry-Icons pack.
 const corporations = [
-  { name: 'Rage Bull', logo: 'RageBull', sector: 'Energy drinks', color: '#0b097f' },
-  { name: 'Slowlex', logo: 'Slowlex', sector: 'Timepieces', color: '#fef9f6' },
-  { name: 'The Worm Depot', logo: 'WormDepot', sector: 'Home improvement' },
-  { name: 'Dunkin’ Dittos', logo: 'DunkinDittos', sector: 'Coffee & doughnuts' },
-  { name: 'Emboar’s Head', logo: 'EmboarsHead', sector: 'Delicatessen', color: '#030303' },
-  { name: 'The North Fake', logo: 'NorthFake', sector: 'Outdoor apparel' },
-  { name: 'Duelingo', logo: 'Duelingo', sector: 'Education' },
-  { name: 'Fetch’d', logo: 'Fetchd', sector: 'Delivery services' },
-  { name: 'Flysol', logo: 'Flysol', sector: 'Home care' },
-  { name: 'HydrApplebee’s', logo: 'Hydrapplebees', sector: 'Grill & bar' },
-  { name: 'Salazzler', logo: 'Salazzler', sector: 'Restaurants' },
-  { name: 'Typhlos', logo: 'Typhlos', sector: 'Snack foods', color: '#020202' },
+  { id: 'the-worm-depot', name: 'The Worm Depot', sector: 'Home improvement' },
+  { id: 'the-north-fake', name: 'The North Fake', sector: 'Outdoor apparel' },
+  { id: 'slowlex', name: 'Slowlex', sector: 'Timepieces' },
+  { id: 'typhlos', name: 'Typhlos', sector: 'Snack foods' },
+  { id: 'ragebull', name: 'RageBull', sector: 'Energy drinks' },
+  { id: 'dunkin-dittos', name: 'Dunkin’ Ditto’s', sector: 'Coffee & doughnuts' },
+  { id: 'emboars-head', name: 'Emboar’s Head', sector: 'Delicatessen' },
+  { id: 'duelingo', name: 'duelingo', sector: 'Education' },
+  { id: 'hydrapplebees', name: 'HydrApplebee’s', sector: 'Grill & bar' },
+  { id: 'flysol', name: 'Flysol', sector: 'Home care' },
+  { id: 'fetchd', name: 'fetch’d', sector: 'Delivery services' },
+  { id: 'salazzler', name: 'Salazzler', sector: 'Restaurants' },
 ];

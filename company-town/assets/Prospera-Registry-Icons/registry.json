@@ -1,0 +1,122 @@
+[
+  {
+    "id": "the-worm-depot",
+    "name": "The Worm Depot",
+    "png": "png/the-worm-depot.png",
+    "webp": {
+      "128": "webp/128/the-worm-depot.webp",
+      "256": "webp/256/the-worm-depot.webp",
+      "512": "webp/512/the-worm-depot.webp"
+    }
+  },
+  {
+    "id": "the-north-fake",
+    "name": "The North Fake",
+    "png": "png/the-north-fake.png",
+    "webp": {
+      "128": "webp/128/the-north-fake.webp",
+      "256": "webp/256/the-north-fake.webp",
+      "512": "webp/512/the-north-fake.webp"
+    }
+  },
+  {
+    "id": "slowlex",
+    "name": "Slowlex",
+    "png": "png/slowlex.png",
+    "webp": {
+      "128": "webp/128/slowlex.webp",
+      "256": "webp/256/slowlex.webp",
+      "512": "webp/512/slowlex.webp"
+    }
+  },
+  {
+    "id": "typhlos",
+    "name": "Typhlos",
+    "png": "png/typhlos.png",
+    "webp": {
+      "128": "webp/128/typhlos.webp",
+      "256": "webp/256/typhlos.webp",
+      "512": "webp/512/typhlos.webp"
+    }
+  },
+  {
+    "id": "ragebull",
+    "name": "RageBull",
+    "png": "png/ragebull.png",
+    "webp": {
+      "128": "webp/128/ragebull.webp",
+      "256": "webp/256/ragebull.webp",
+      "512": "webp/512/ragebull.webp"
+    }
+  },
+  {
+    "id": "dunkin-dittos",
+    "name": "Dunkin’ Ditto’s",
+    "png": "png/dunkin-dittos.png",
+    "webp": {
+      "128": "webp/128/dunkin-dittos.webp",
+      "256": "webp/256/dunkin-dittos.webp",
+      "512": "webp/512/dunkin-dittos.webp"
+    }
+  },
+  {
+    "id": "emboars-head",
+    "name": "Emboar’s Head",
+    "png": "png/emboars-head.png",
+    "webp": {
+      "128": "webp/128/emboars-head.webp",
+      "256": "webp/256/emboars-head.webp",
+      "512": "webp/512/emboars-head.webp"
+    }
+  },
+  {
+    "id": "duelingo",
+    "name": "duelingo",
+    "png": "png/duelingo.png",
+    "webp": {
+      "128": "webp/128/duelingo.webp",
+      "256": "webp/256/duelingo.webp",
+      "512": "webp/512/duelingo.webp"
+    }
+  },
+  {
+    "id": "hydrapplebees",
+    "name": "HydrApplebee’s",
+    "png": "png/hydrapplebees.png",
+    "webp": {
+      "128": "webp/128/hydrapplebees.webp",
+      "256": "webp/256/hydrapplebees.webp",
+      "512": "webp/512/hydrapplebees.webp"
+    }
+  },
+  {
+    "id": "flysol",
+    "name": "Flysol",
+    "png": "png/flysol.png",
+    "webp": {
+      "128": "webp/128/flysol.webp",
+      "256": "webp/256/flysol.webp",
+      "512": "webp/512/flysol.webp"
+    }
+  },
+  {
+    "id": "fetchd",
+    "name": "fetch’d",
+    "png": "png/fetchd.png",
+    "webp": {
+      "128": "webp/128/fetchd.webp",
+      "256": "webp/256/fetchd.webp",
+      "512": "webp/512/fetchd.webp"
+    }
+  },
+  {
+    "id": "salazzler",
+    "name": "Salazzler",
+    "png": "png/salazzler.png",
+    "webp": {
+      "128": "webp/128/salazzler.webp",
+      "256": "webp/256/salazzler.webp",
+      "512": "webp/512/salazzler.webp"
+    }
+  }
+]

@@ -4,28 +4,29 @@
   const panelBody = byId('panel-body');
   const panelHeading = byId('panel-heading');
   const number = value => String(value).padStart(2, '0');
-  const logoPath = corp => 'assets/corporations/' + corp.logo + '.webp';
-  const background = corp => corp.color || '#fdfefd';
+  const iconFolder = 'assets/Prospera-Registry-Icons/webp';
   const wide = matchMedia('(min-width: 1200px)');
   const medium = matchMedia('(min-width: 700px)');
   let first = 0;
   let channel = 0;
 
+  function setIcon(image, corp, sizes) {
+    const path = size => `${iconFolder}/${size}/${corp.id}.webp`;
+    image.width = image.height = 512;
+    image.sizes = sizes;
+    image.srcset = [128, 256, 512].map(size => `${path(size)} ${size}w`).join(', ');
+    image.src = path(256);
+  }
+
   function card(corp) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'corp';
-    const art = document.createElement('span');
-    art.className = 'corp-art';
-    art.style.backgroundColor = background(corp);
+    button.setAttribute('aria-label', corp.name);
     const image = new Image();
-    image.src = logoPath(corp);
     image.alt = '';
-    art.append(image);
-    const label = document.createElement('span');
-    label.className = 'corp-label';
-    label.textContent = corp.name;
-    button.append(art, label);
+    setIcon(image, corp, '(max-width: 699px) 44vw, 220px');
+    button.append(image);
     button.addEventListener('click', () => dossier(corp));
     return button;
   }
@@ -51,10 +52,9 @@
     showPanel(corp.name);
     const screen = document.createElement('div');
     screen.className = 'dossier-art';
-    screen.style.backgroundColor = background(corp);
     const image = new Image();
-    image.src = logoPath(corp);
-    image.alt = corp.name + ' corporate logo';
+    setIcon(image, corp, '(max-width: 480px) 82vw, 440px');
+    image.alt = corp.name + ' registry artwork';
     screen.append(image);
     const sector = document.createElement('p');
     sector.className = 'sector';
@@ -83,8 +83,7 @@
   }
   function tune() {
     const corp = corporations[channel];
-    byId('ad-logo').src = logoPath(corp);
-    byId('ad-detail').style.backgroundColor = background(corp);
+    setIcon(byId('ad-logo'), corp, '(max-width: 699px) 240px, (min-width: 1200px) 14vw, 160px');
     byId('ad-detail').setAttribute('aria-label', 'View ' + corp.name);
     byId('ad-name').textContent = corp.name;
     byId('channel').textContent = 'CH.' + number(channel + 1);
