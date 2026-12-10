@@ -83,14 +83,14 @@ body:has(dialog[open]){overflow:hidden}
 .sector{margin:16px 0 24px;color:#e1d9c7}.back{padding:9px 0;color:#ff9a78}
 .district-briefing{margin:0 0 20px;max-width:52ch;color:#dad6c8;line-height:1.5}
 /* The desktop image includes the lettering and button. Anchor its native
-   control to the button on the original 1754 × 896 canvas. */
+   control to the button on the original 1672 × 941 canvas. */
 @media (width > 760px) and (aspect-ratio > 1/1){
   .hero .mast,.hero h1,.enter-district .entry-face{
     position:absolute;width:1px;height:1px;min-height:0;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
   }
   .enter-district{
-    position:absolute;left:4.22%;top:49.16%;transform:translateY(-50%);
-    width:25.55%;height:7.93%;min-height:44px;margin:0;background:transparent;
+    position:absolute;left:3.59%;top:46.17%;transform:translateY(-50%);
+    width:22.43%;height:7.33%;min-height:44px;margin:0;background:transparent;
     clip-path:var(--outline);
   }
   .enter-district::before,.enter-district::after{content:none}
@@ -100,7 +100,7 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:760px), (max-aspect-ratio:1/1){
   .hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;padding:110px var(--gutter) max(40px,8svh);overflow:hidden}
   .city-art{position:absolute;z-index:-2;inset:0;height:100%}
-  .city-art img{width:100%;height:100%;object-fit:cover;object-position:87% center}
+  .city-art img{width:100%;height:100%;object-fit:cover;object-position:right center}
   .hero::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#100c12f2,#160f1840 51%,transparent 72%)}
   .wordmark{min-height:45px;gap:9px;padding-left:18px}.brand{font-size:21px;gap:7px}
   .league-mark{width:21px;height:21px}.mast-season{font-size:10px}
@@ -111,7 +111,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media (max-aspect-ratio:2/3){
   .city-art{height:78%;mask-image:linear-gradient(to bottom,#000 0 83%,transparent 100%)}
-  .city-art img{object-position:86% center}
 }
 @media(max-width:1199px){
   .shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
