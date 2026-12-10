@@ -13,9 +13,10 @@
     } catch { location.replace('../index.html'); }
   </script>
   <link rel="preload" as="font" type="font/ttf" href="assets/BarlowCondensed-ExtraBold.ttf" crossorigin>
-  <link rel="stylesheet" href="title.css?v=registry-icons1">
+  <link rel="stylesheet" href="title.css?v=gm-studio1">
   <script src="corporations.js?v=registry-icons1" defer></script>
-  <script src="title.js?v=registry-icons1" defer></script>
+  <script src="gm-profile.js" defer></script>
+  <script src="title.js?v=gm-studio1" defer></script>
 </head>
 <body>
   <main>
@@ -50,6 +51,14 @@
       </div>
     </section>
   </main>
+  <template id="gm-access">
+    <form class="gm-access">
+      <label for="gm-code">Corporation access code</label>
+      <div><input id="gm-code" name="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="96" required>
+        <button type="submit">Enter GM Studio →</button></div>
+      <p role="status" aria-live="polite"></p>
+    </form>
+  </template>
   <dialog id="panel" aria-labelledby="panel-heading"><div class="panel-frame">
     <div class="panel-bar"><span>PokéLeague / Season 02</span><button id="close" aria-label="Close menu" type="button">×</button></div>
     <div class="panel-content"><h2 id="panel-heading" tabindex="-1"></h2><div id="panel-body"></div></div>

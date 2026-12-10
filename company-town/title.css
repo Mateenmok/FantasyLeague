@@ -79,6 +79,13 @@ dialog:has(.full-grid){width:min(960px,calc(100% - 36px));background:#0c0b13}
 .dossier-art{width:min(100%,440px,55dvh);margin-inline:auto}
 .sector{margin:16px 0 24px;color:#e1d9c7}.back{padding:9px 0;color:#ff9a78}
 .district-briefing{margin:0 0 20px;max-width:52ch;color:#dad6c8;line-height:1.5}
+.gm-access{margin:0 0 16px}
+.gm-access label{display:block;font:800 19px/1.2 var(--display);text-transform:uppercase;margin-bottom:8px}
+.gm-access div{display:flex;gap:8px;flex-wrap:wrap}
+.gm-access input,.gm-access button{min-height:44px;border:1px solid #8a7d87;padding:8px 12px;border-radius:3px}
+.gm-access input{min-width:0;flex:1 1 140px;background:#100f14;color:var(--paper);font:16px var(--mono)}
+.gm-access button{background:#f18ac5;color:#180b18;border-color:#f18ac5;font:800 18px var(--display);text-transform:uppercase}
+.gm-access p{color:#ffb9dd;font:14px/1.4 Arial,sans-serif}.gm-access p:not(:empty){margin-top:8px}
 /* The desktop image includes the lettering and button. Anchor its native
    control to the button on the original 1672 × 941 canvas. */
 @media (width > 760px) and (aspect-ratio > 1/1){

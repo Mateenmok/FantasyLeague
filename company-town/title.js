@@ -64,7 +64,27 @@
     back.className = 'back';
     back.textContent = '← All corporations';
     back.addEventListener('click', directory);
-    panelBody.append(screen, sector, back);
+    const form = byId('gm-access').content.firstElementChild.cloneNode(true);
+    const input = form.elements.code;
+    const submit = form.querySelector('button');
+    const status = form.querySelector('[role=status]');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const gm = { corporation: corp.id, code: input.value.trim() };
+      submit.disabled = true;
+      status.textContent = 'Checking access…';
+      try {
+        await ProsperaGM.profile(gm);
+        if (!form.isConnected || !panel.open) return;
+        ProsperaGM.signIn(gm);
+        location.assign('studio/index.html?corporation=' + encodeURIComponent(corp.id));
+      } catch (error) {
+        status.textContent = error.message || 'Could not open the studio. Try again.';
+        input.select();
+      } finally { submit.disabled = false; }
+    });
+    panelBody.append(screen, sector, form, back);
   }
   function shelfSize() { return wide.matches ? 6 : medium.matches ? 4 : 2; }
   function renderShelf() {
@@ -100,4 +120,6 @@
 
   tune();
   renderShelf();
+  const returning = corporations.find(corp => '#' + corp.id === location.hash);
+  if (returning) dossier(returning);
 })();
