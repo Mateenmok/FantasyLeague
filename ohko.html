@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Damage Calculator · Pokémon Champions | PokéLeague</title>
+  <link rel="icon" href="images/favicon.webp">
+  <link rel="stylesheet" href="css/ohko.css">
+  <script>
+    if (sessionStorage.getItem('pokeleague.ohko') !== 'OHKO') location.replace('index.html');
+  </script>
+  <script src="js/vendor/ohko.js" defer></script>
+  <script src="js/prep-ko.js?v=repair3.1" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="index.html"><img src="images/favicon.webp" alt="">PokéLeague</a>
+    <span class="game">Pokémon Champions</span><a class="reg" href="https://news.pokemon-home.com/en/page/878.html" target="_blank" rel="noopener">Reg M-D</a>
+    <a class="exit" href="index.html">Exit <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap">
+    <div class="toolbar">
+      <h1>Damage Calculator</h1>
+      <div class="format" role="group" aria-label="Battle format">
+        <button data-format="Singles">Singles</button><button data-format="Doubles" aria-pressed="true">Doubles</button>
+      </div>
+      <button id="transfer" class="action"><span aria-hidden="true">⇅</span> Import / Export</button>
+      <button id="reset" class="action"><span aria-hidden="true">↻</span> Reset</button>
+    </div>
+    <p id="loading" role="status">Loading Regulation M-D…</p>
+    <div id="app" hidden>
+      <section class="arena" aria-label="Matchup">
+        <div class="fighter blue" data-portrait="0"></div>
+        <div class="outcome" aria-live="polite"></div>
+        <div class="fighter red" data-portrait="1"></div>
+      </section>
+      <div class="calculation">
+        <div id="summary"></div>
+        <button id="units" aria-label="Switch to 48ths" title="Switch units">100%</button>
+        <button id="breakdown" aria-expanded="false" aria-controls="rolls">Damage rolls <span>⌄</span></button>
+        <button id="copy" title="Copy calculation">Copy</button>
+      </div>
+      <div id="rolls" hidden></div>
+      <div class="tabs" role="group" aria-label="Edit matchup"></div>
+      <div class="workspace">
+        <section class="card blue" data-side="0" aria-label="Left Pokémon"></section>
+        <section class="card field" aria-label="Battlefield"></section>
+        <section class="card red" data-side="1" aria-label="Right Pokémon"></section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">Damage engine and sets by <a href="https://github.com/smogon/damage-calc">Smogon</a> · Learnsets from <a href="https://github.com/smogon/pokemon-showdown">Pokémon Showdown</a> · <a href="js/vendor/ohko.LICENSE">Licenses</a> · <a href="https://news.pokemon-home.com/en/page/878.html">Regulation M-D</a> · Portraits © Pokémon / Nintendo / Creatures / GAME FREAK</footer>
+  <dialog id="picker" aria-labelledby="pick-title">
+    <div class="dialog-head"><h2 id="pick-title"></h2><button data-close aria-label="Close">×</button></div>
+    <input id="search" type="search" placeholder="Search" aria-label="Search" autocomplete="off" spellcheck="false">
+    <div id="choices"></div>
+  </dialog>
+  <dialog id="sets" aria-labelledby="sets-title">
+    <div class="dialog-head"><h2 id="sets-title">Import / Export</h2><button data-close aria-label="Close">×</button></div>
+    <div class="format" id="target" aria-label="Choose side" role="group"></div>
+    <label for="paste">Showdown sets</label>
+    <textarea id="paste" rows="10" spellcheck="false" maxlength="16000" placeholder="Paste one or more sets, separated by blank lines."></textarea>
+    <div class="hint">Use Champions stat points on the EVs or SPs line. Import saves sets in this browser and loads the first on the selected side.</div>
+    <p id="set-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="action" id="write">Export side</button>
+      <button class="action" id="clipboard">Copy text</button>
+      <button class="action solid" id="read">Import sets</button>
+    </div>
+    <div id="library"></div>
+  </dialog>
+  <script type="module">
+    if (sessionStorage.getItem('pokeleague.ohko') === 'OHKO') {
+      import('./js/ohko.js').catch(error => {
+        document.querySelector('#loading').textContent = 'Could not load the calculator. Refresh to try again.';
+        console.error(error);
+      });
+    }
+  </script>
+</body>
+</html>

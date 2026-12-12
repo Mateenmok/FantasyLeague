@@ -28,7 +28,7 @@
     guestForm.setAttribute("aria-busy", "true"); submit.disabled = true;
     message.textContent = "Creating your guest account…";
     try {
-      if (window.PokeLeagueGuest.normalize(nicknameInput.value) === "SEASON2") {
+      if (["SEASON2", "OHKO"].includes(window.PokeLeagueGuest.normalize(nicknameInput.value))) {
         throw new Error("That nickname is reserved. Please choose another.");
       }
       const account = await window.PokeLeagueGuest.register(nicknameInput.value);
@@ -57,6 +57,11 @@
     if (code === "SEASON2") {
       sessionStorage.setItem("pokeleague.companyTown", code);
       window.location.assign("company-town/index.html");
+      return;
+    }
+    if (code === "OHKO") {
+      sessionStorage.setItem("pokeleague.ohko", code);
+      window.location.assign("ohko.html");
       return;
     }
     if (code === "PREP") {
