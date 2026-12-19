@@ -1,0 +1,239 @@
+:root {
+  color-scheme: dark;
+  --cyan: #92fbff;
+  background: #284596;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.title-screen {
+  --art-width: clamp(min(100vw, 192dvh), 177.68dvh, 116vw);
+  position: relative;
+  display: grid;
+  place-content: center;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 320px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(#233f8d, #304b9e 40%, #334e9b 70%, #28448f);
+}
+
+.scene {
+  position: relative;
+  container-type: inline-size;
+  width: var(--art-width);
+  aspect-ratio: 1672 / 941;
+}
+
+.skyline {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Keep the live field registered to the illustrated control at every scale. */
+.access-form {
+  --height: max(48px, 3.84cqw);
+  position: absolute;
+  top: 90.65%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(300px, 28.65%);
+  height: var(--height);
+  border: max(3px, .3cqw) solid var(--cyan);
+  border-radius: 999px;
+  background: linear-gradient(#18346f, #172f68 65%, #183b7b);
+  box-shadow: 0 0 .7em #2468f5, inset 0 0 .8em #3271e899, 0 0 .3em #63eaff73;
+  transition: box-shadow .18s, border-color .18s;
+}
+
+.access-form:hover, .access-form:focus-within {
+  border-color: white;
+  box-shadow: 0 0 .5em #73fbff, 0 0 1.5em #2f9cff, inset 0 0 1em #347ff0bf;
+}
+
+.access-form input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 max(44px, 3.3cqw);
+  background: transparent;
+  color: white;
+  border: none;
+  border-radius: inherit;
+  outline: 0;
+  text-align: center;
+  font: bold max(17px, 1.42cqw) Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-indent: .1em;
+  caret-color: var(--cyan);
+}
+
+.access-form input::placeholder {
+  color: #fff;
+  opacity: 1;
+  font: italic 900 max(18px, 1.78cqw) Arial, sans-serif;
+  letter-spacing: .24em;
+  text-shadow: 0 2px 3px #0d245f;
+}
+
+.access-form input:placeholder-shown {
+  padding-inline: 0;
+  text-indent: .24em;
+  transform: scaleX(1.13);
+}
+
+.access-form input:focus::placeholder { opacity: .48; }
+
+.access-form button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 50% 0 auto auto;
+  transform: translateY(-50%);
+  width: var(--height);
+  height: var(--height);
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  color: var(--cyan);
+  background: transparent;
+  cursor: pointer;
+}
+
+.access-form svg { width: 48%; }
+.access-form button:hover { color: #fff; }
+.access-form button:focus-visible { outline: 2px solid white; }
+.access-form input:placeholder-shown + button:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.access-status {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  width: min(92vw, 38em);
+  text-align: center;
+  text-shadow: 0 1px 4px #061744;
+  font-size: clamp(14px, 1.05cqw, 21px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Extend just the edges of the city for extra-wide screens. */
+@media (min-aspect-ratio: 192/100),
+       (max-height: 520px) and (min-aspect-ratio: 16/9) {
+  .title-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(corporate-clash.png) center / var(--art-width) auto repeat-x;
+    transform: scaleX(-1);
+    mask-image: linear-gradient(90deg,
+      transparent calc(50% - .64 * var(--art-width)),
+      black calc(50% - .61 * var(--art-width)),
+      black calc(50% + .61 * var(--art-width)),
+      transparent calc(50% + .64 * var(--art-width)));
+  }
+}
+
+@media (max-aspect-ratio: 3/2) {
+  .skyline { mask-image: linear-gradient(transparent, black 10% 96%, transparent); }
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .title-screen {
+    background: linear-gradient(#152f76, #2a4799 30% 48%, #324c9b 65%, #132c6b);
+  }
+
+  .scene { width: 127vw; }
+  .skyline {
+    clip-path: inset(0 0 13% 0);
+    mask-image: linear-gradient(transparent, black 11% 85%, transparent 87%);
+  }
+
+  /* Carry the shoreline reflections into the extra space on tall screens. */
+  @supports (mask-composite: intersect) {
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: 85.5% 0 auto;
+      height: 26dvh;
+      background: url(corporate-clash.png) center bottom / 100% 690%;
+      mask-image: linear-gradient(90deg, black, transparent 35% 65%, black),
+                  linear-gradient(black, transparent 94%);
+      mask-composite: intersect;
+      pointer-events: none;
+    }
+  }
+  .access-form {
+    width: min(80vw, 420px);
+    --height: clamp(50px, 7vh, 62px);
+    top: min(max(98%, 50% + 24dvh), 50% + 50dvh - 66px);
+    z-index: 1;
+  }
+}
+
+@media (max-aspect-ratio: 2/3) {
+  .scene { bottom: 5dvh; }
+  .access-form { top: calc(50% + 27dvh); }
+}
+
+@media (max-height: 680px) and (min-aspect-ratio: 6/5),
+       (max-height: 420px),
+       (min-aspect-ratio: 18/10) {
+  .access-status {
+    top: auto;
+    bottom: calc(100% + 10px);
+    width: max-content;
+    max-width: 90vw;
+    background: #102960f5;
+    border-radius: 12px;
+    padding: 6px 14px;
+  }
+  .access-status:empty { display: none; }
+}
+
+@media (max-height: 520px) and (min-aspect-ratio: 6/5) {
+  .title-screen { --art-width: min(116vw, 177.68dvh); }
+  .access-form { --height: 44px; }
+}
+
+.guest-dialog {
+  font-family: Arial, sans-serif;
+  border: 2px solid var(--cyan);
+  background: #12285b;
+  box-shadow: 0 0 28px #5fd4ff55;
+  color: white;
+}
+
+.guest-dialog h2 { font: italic 900 30px/1.1 Arial, sans-serif; }
+.guest-dialog input { border: 1px solid #6f8dcb; background: #0a1c49; color: white; }
+.guest-dialog .guest-warning { background: #0a1c49; }
+.guest-dialog .guest-actions button {
+  border: none;
+  border-radius: 30px;
+  font: 700 15px Arial, sans-serif;
+  min-height: 44px;
+}

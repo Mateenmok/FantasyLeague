@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const root = path.join(__dirname, '..');
+const landing = path.resolve(root, '../season2/landing');
 const teams = JSON.parse(fs.readFileSync(path.join(root, 'data/league-teams.json'))).teams;
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const origin = 'http://127.0.0.1:8014';
@@ -58,7 +59,9 @@ const origin = 'http://127.0.0.1:8014';
         return route.fulfill({ status: 403, json: { message: 'Fixture denied' } });
       }
       if (url.origin === origin) {
-        const file = path.join(root, decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
+        const pathname = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+        const titleFile = path.join(landing, pathname);
+        const file = fs.existsSync(titleFile) ? titleFile : path.join(root, pathname);
         if (!fs.existsSync(file)) return route.fulfill({ status: 404 });
         // Optionally exercise exactly the Git index, excluding unrelated local edits.
         const body = process.env.GUEST_TEST_INDEX === '1'
@@ -71,13 +74,20 @@ const origin = 'http://127.0.0.1:8014';
   };
   const enter = async (page, code) => {
     await page.locator('#accessCodeInput').fill(code);
-    await page.locator('.access-form').evaluate(form => form.requestSubmit());
+    await page.getByRole('button', { name: 'Enter league' }).click();
   };
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     await attach(context);
     const page = await context.newPage();
     await page.goto(`${origin}/index.html`);
+    await page.locator('.skyline').evaluate(image => image.decode());
+    for (const [width, height] of [[320, 568], [844, 390], [1440, 1000]]) {
+      await page.setViewportSize({ width, height });
+      const box = await page.locator('.access-form').boundingBox();
+      assert(box.y > 0 && box.y + box.height <= height && box.height >= 44);
+      assert(box.x > 0 && Math.abs(box.x + box.width / 2 - width / 2) < 1);
+    }
     await enter(page, ' guest1 ');
     await page.locator('[data-guest-dialog]').waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem('pokeleague.accessCode')), null);

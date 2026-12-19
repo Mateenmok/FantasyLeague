@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#284596">
+  <link rel="icon" type="image/webp" href="images/favicon.webp">
+  <title>PokéLeague | Season 2 · Corporate Clash</title>
+  <meta name="description" content="Enter your access code to join PokéLeague.">
+  <meta property="og:title" content="PokéLeague · Season 2">
+  <meta property="og:description" content="Corporate Clash">
+  <meta property="og:image" content="https://www.pokeleague.org/corporate-clash.png">
+  <meta property="og:url" content="https://www.pokeleague.org/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="corporate-clash.png">
+  <link rel="stylesheet" href="css/guest-access.css?v=guest1">
+  <link rel="stylesheet" href="corporate-clash.css">
+  <script defer src="js/guest-access.js?v=guest1"></script>
+  <script defer src="js/access.js?v=retire2"></script>
+</head>
+<body>
+  <main class="title-screen">
+    <h1 class="visually-hidden">PokéLeague Season 2 · Corporate Clash</h1>
+    <div class="scene">
+      <img class="skyline" src="corporate-clash.png" width="1672" height="941" fetchpriority="high" alt="" draggable="false">
+      <form class="access-form" action="home.html">
+        <label class="visually-hidden" for="accessCodeInput">Access code</label>
+        <input id="accessCodeInput" type="text" placeholder="Access Code" required
+          autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
+          enterkeyhint="go" aria-describedby="accessStatus">
+        <button type="submit" aria-label="Enter league">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+            <path d="m8 4 8 8-8 8"/>
+          </svg>
+        </button>
+        <p class="access-status" id="accessStatus" data-access-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <dialog class="guest-dialog" data-guest-dialog aria-labelledby="guestTitle">
+    <form data-guest-form>
+      <p class="guest-kicker">Welcome to the league</p>
+      <h2 id="guestTitle">Create your guest pass</h2>
+      <p>Browse the league and make Pick’ems predictions. Guest accounts do not have a team or roster-management access.</p>
+      <label for="guestNickname">Choose a nickname</label>
+      <input id="guestNickname" name="nickname" type="text" minlength="3" maxlength="24" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your guest nickname" aria-describedby="guestHelp">
+      <p id="guestHelp" class="guest-help">Use 3–24 letters, numbers, spaces, underscores or hyphens. Your nickname becomes your access code for future visits.</p>
+      <p class="guest-warning">Your nickname appears on Pick’ems. Anyone who knows it can sign into this guest account.</p>
+      <p class="guest-status" data-guest-status role="status" aria-live="polite"></p>
+      <div class="guest-actions"><button type="button" data-guest-cancel>Cancel</button><button type="submit">Create &amp; enter</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
