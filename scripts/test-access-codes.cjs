@@ -36,20 +36,13 @@ async function enter(code) {
 }
 
 (async () => {
-  for (const code of ['Season1', ' season1 ', 'SEASON1']) {
+  for (const code of ['Season1', ' season1 ', 'SEASON1', 'season2', ' SEaSoN2 ', 'SEASON2']) {
     const result = await enter(code);
     assert.equal(result.destination, undefined);
     assert.equal(result.nodes.get('[data-access-status]').textContent, 'That access code is not on the league list.');
     assert.deepEqual([...result.local], result.before.local);
     assert.deepEqual([...result.session], result.before.session);
-    assert.deepEqual(result.requests, ['data/teams.json?v=teams8', 'SEASON1']);
-  }
-  for (const code of ['season2', ' SEaSoN2 ']) {
-    const result = await enter(code);
-    assert.equal(result.destination, 'company-town/index.html');
-    assert.deepEqual([...result.local], result.before.local);
-    assert.deepEqual([...result.session], [...result.before.session, ['pokeleague.companyTown', 'SEASON2']]);
-    assert.deepEqual(result.requests, []);
+    assert.deepEqual(result.requests, ['data/teams.json?v=teams8', code.trim().toUpperCase()]);
   }
   for (const code of ['OHKO', ' OhKo ']) {
     const result = await enter(code);
@@ -68,7 +61,7 @@ async function enter(code) {
   assert.equal(invalid.destination, undefined);
   assert.deepEqual([...invalid.local], invalid.before.local);
 
-  console.log('PASS: Retired access code is rejected and existing access routes still work.');
+  console.log('PASS: Retired access codes are rejected and existing access routes still work.');
 
   const { PGlite } = require(process.env.PGLITE_PATH || '@electric-sql/pglite');
   const db = new PGlite();
@@ -88,6 +81,6 @@ async function enter(code) {
     assert.equal(account.isAdmin, false);
     assert.equal(account.teamId, null);
     assert.equal((await db.query("select read_flash_family_guest_account('Season1') as account")).rows[0].account, null);
-    console.log('PASS: Retired access code remains reserved; regular guest registration still works.');
+    console.log('PASS: Retired access codes remain reserved; regular guest registration still works.');
   } finally { await db.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

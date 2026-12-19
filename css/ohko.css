@@ -1,6 +1,6 @@
-@font-face{font-family:League;src:url(../company-town/assets/BarlowCondensed-ExtraBold.ttf);font-weight:800;font-display:swap}
-@font-face{font-family:Body;src:url(../company-town/studio/fonts/regular.woff);font-weight:400;font-display:swap}
-@font-face{font-family:Body;src:url(../company-town/studio/fonts/sans.woff);font-weight:600 900;font-display:swap}
+@font-face{font-family:League;src:url(../fonts/ohko/BarlowCondensed-ExtraBold.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Body;src:url(../fonts/ohko/regular.woff);font-weight:400;font-display:swap}
+@font-face{font-family:Body;src:url(../fonts/ohko/sans.woff);font-weight:600 900;font-display:swap}
 :root{--ink:#162037;--muted:#59657d;--rule:#dde2eb;--paper:#f6f8fc;--blue:#285fe0;--red:#ce493a;--lime:#d6ff53;color:var(--ink);background:#eef1f7;font:14px Body,Arial,sans-serif;font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}
 [hidden]{display:none!important}

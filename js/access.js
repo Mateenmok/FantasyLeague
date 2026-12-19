@@ -54,11 +54,6 @@
     if (form.getAttribute("aria-busy") === "true") return;
     const code = window.PokeLeagueGuest.normalize(input.value);
     if (!code) return;
-    if (code === "SEASON2") {
-      sessionStorage.setItem("pokeleague.companyTown", code);
-      window.location.assign("company-town/index.html");
-      return;
-    }
     if (code === "OHKO") {
       sessionStorage.setItem("pokeleague.ohko", code);
       window.location.assign("ohko.html");
