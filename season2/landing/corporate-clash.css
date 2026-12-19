@@ -44,9 +44,65 @@ body { margin: 0; }
   left: 50%;
   transform: translate(-50%, -78%);
   width: var(--art-width);
-  height: auto;
+  overflow: hidden;
   user-select: none;
   pointer-events: none;
+}
+
+.skyline img { display: block; width: 100%; height: auto; }
+.beacons { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .prompt > path { animation: cursor-pulse 2.1s ease-in-out infinite; }
+
+  .beacons {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .beacons circle { animation: beacon-blink 4.8s ease-in-out infinite; }
+  .beacons circle:nth-child(2) { animation-delay: -2.1s; }
+  .beacons circle:nth-child(3) { animation-delay: -3.8s; }
+  .beacons circle:nth-child(4) { animation-delay: -1.2s; }
+  .beacons circle:nth-child(5) { animation-delay: -3.1s; }
+
+  /* Drift two sets of narrow reflection bands below row 741 of the 941px art. */
+  @supports (mask-image: repeating-linear-gradient(black, transparent)) {
+    .skyline::before, .skyline::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 21.25%;
+      background: url(corporate-clash.png) center bottom / 100% auto no-repeat;
+      mask-image: repeating-linear-gradient(black 0 2px, transparent 2px 10px,
+        black 10px 11px, transparent 11px 17px, black 17px 20px, transparent 20px 31px);
+      animation: water-drift 3.9s ease-in-out infinite;
+    }
+
+    .skyline::after {
+      mask-image: repeating-linear-gradient(transparent 0 4px, black 4px 6px,
+        transparent 6px 13px, black 13px 15px, transparent 15px 24px,
+        black 24px 26px, transparent 26px 31px);
+      animation: water-drift 5.3s -2s ease-in-out infinite reverse;
+    }
+  }
+}
+
+@keyframes cursor-pulse {
+  50% { opacity: .56; }
+}
+
+@keyframes beacon-blink {
+  0%, 24%, 100% { opacity: 0; }
+  10% { opacity: .95; }
+}
+
+@keyframes water-drift {
+  0%, 100% { transform: translateX(clamp(-4px, -.18vw, -1px)); opacity: .6; }
+  50% { transform: translateX(clamp(1px, .18vw, 4px)); opacity: .85; }
 }
 
 h1 {

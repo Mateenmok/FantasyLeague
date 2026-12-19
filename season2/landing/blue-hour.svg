@@ -47,7 +47,6 @@
     </g>
   </symbol>
   <symbol id="prompt" viewBox="0 0 249 14" fill="#fff" fill-rule="evenodd">
-    <path fill="#fa351b" d="M0 0l11 7-11 7Z"/>
     <g transform="translate(23 2)">
       <use href="#E"/><use href="#N" x="14"/><use href="#T" x="28"/>
       <use href="#E" x="42"/><use href="#R" x="56"/>

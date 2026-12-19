@@ -21,7 +21,25 @@
 <body>
   <main class="title-screen">
     <div class="scene">
-      <img class="skyline" src="corporate-clash.png" width="1671" height="941" fetchpriority="high" alt="" draggable="false">
+      <div class="skyline" aria-hidden="true">
+        <img src="corporate-clash.png" width="1671" height="941" fetchpriority="high" alt="" draggable="false">
+        <svg class="beacons" viewBox="0 0 1671 941">
+          <defs>
+            <radialGradient id="beacon">
+              <stop offset=".16" stop-color="#fff7c5"/>
+              <stop offset=".37" stop-color="#ff4522"/>
+              <stop offset="1" stop-color="#ff3019" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g fill="url(#beacon)">
+            <circle cx="140" cy="480" r="9"/>
+            <circle cx="199" cy="516" r="7"/>
+            <circle cx="247" cy="539" r="8"/>
+            <circle cx="342" cy="590" r="7"/>
+            <circle cx="522" cy="640" r="6"/>
+          </g>
+        </svg>
+      </div>
       <h1>
         <span class="visually-hidden">PokéLeague Season 2 · Corporate Clash</span>
         <svg aria-hidden="true" viewBox="0 0 1122 206"><use href="blue-hour.svg#wordmark"/></svg>
@@ -32,7 +50,10 @@
         <input id="accessCodeInput" type="text" placeholder="Enter access code" required
           autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
           enterkeyhint="go" aria-describedby="accessStatus">
-        <svg class="prompt" aria-hidden="true" viewBox="0 0 249 14"><use href="blue-hour.svg#prompt"/></svg>
+        <svg class="prompt" aria-hidden="true" viewBox="0 0 249 14">
+          <path fill="#fa351b" d="M0 0l11 7-11 7Z"/>
+          <use href="blue-hour.svg#prompt"/>
+        </svg>
         <button type="submit" aria-label="Enter league"></button>
         <p class="access-status" id="accessStatus" data-access-status role="status" aria-live="polite"></p>
       </form>
