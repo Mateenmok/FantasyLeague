@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The title follows the original artwork's drawing coordinates. -->
+  <symbol id="wordmark" viewBox="273 200 1122 206" fill="#fff9e9" fill-rule="evenodd">
+    <path d="M273 247l33-43q3-4 10-4h76c60 0 82 30 68 76-13 42-50 61-97 61h-16l-15 43q-2 5-8 5h-46l39-102q2-5 7-5h38l-6 17h16c25 0 43-8 48-25 5-16-5-23-33-23Z"/>
+    <path d="M453 319c0-37 29-68 64-68 29 0 48 19 48 48 0 38-28 69-64 69-30 0-48-19-48-49Zm34-4c0 10 7 16 18 16 14 0 26-12 26-27 0-10-7-16-17-16-15 0-27 12-27 27Z"/>
+    <path d="M561 365l30-135q1-5 6-5h33l-15 62 38-33h34l-48 48 31 63h-43q-4 0-6-4l-17-35-9 39Z"/>
+    <use href="#e" x="659" y="250"/>
+    <path fill="#fa351b" d="M703 245l16-28h40l-34 28Z"/>
+    <path d="M760 355l38-133q1-5 6-5h35l-28 99q-1 4 4 4h33l-9 40q-1 5-6 5h-65q-11 0-8-10Z"/>
+    <use href="#e" x="854" y="250"/>
+    <path d="M961 318c0-37 30-69 68-69 30 0 48 20 40 56l-12 57h-33l2-14c-9 11-21 17-33 17-21 0-32-20-32-47Zm33-6c0 10 7 15 17 15 14 0 25-12 25-26 0-10-7-16-17-16-14 0-25 12-25 27Z"/>
+    <path d="M1074 314c0-36 29-65 62-65 34 0 51 23 43 58l-9 43c-8 38-34 55-77 55-25 0-46-5-63-13l29-24c10 4 22 6 35 6 20 0 34-9 38-27-8 7-19 11-30 11-18 0-28-17-28-44Zm31-5c0 10 6 16 17 16 14 0 26-11 26-25 0-10-7-16-17-16-14 0-26 12-26 25Z"/>
+    <path d="M1184 318l12-65h35l-10 56q-3 16 10 16 15 0 19-20l11-52h33l-11 58c-7 39-29 57-62 57-27 0-43-18-37-50Z"/>
+    <use href="#e" x="1290" y="250"/>
+  </symbol>
+  <path id="e" d="M0 69C0 33 29 0 64 0c28 0 45 20 40 49-16 10-44 19-68 24 3 8 12 11 25 11 14 0 26-4 38-10l-8 29c-10 9-27 15-44 15C17 118 0 100 0 69Zm35-14c18-3 30-7 38-12 1-7-4-12-13-12-11 0-21 9-25 24Z"/>
+
+  <!-- Shared ten-unit pixel alphabet for the subtitle and the entry prompt. -->
+  <defs fill-rule="evenodd">
+    <path id="A" d="M0 10V7h1V5h1V3h1V1h1V0h2v1h1v2h1v2h1v2h1v3H8V8H2v2ZM3 6h4V5H6V3H4v2H3Z"/>
+    <path id="C" d="M1 0h8v1h1v2H8V2H2v6h6V7h2v2H9v1H1V9H0V1h1Z"/>
+    <path id="D" d="M0 0h8v1h1v1h1v6H9v1H8v1H0Zm2 2v6h5V7h1V3H7V2Z"/>
+    <path id="E" d="M0 0h10v2H2v2h7v2H2v2h8v2H0Z"/>
+    <path id="H" d="M0 0h2v4h6V0h2v10H8V6H2v4H0Z"/>
+    <path id="L" d="M0 0h2v8h8v2H0Z"/>
+    <path id="N" d="M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1V0h2v10H8V9H7V8H6V7H5V6H4V5H3V4H2v6H0Z"/>
+    <path id="O" d="M1 0h8v1h1v8H9v1H1V9H0V1h1ZM2 2v6h6V2Z"/>
+    <path id="P" d="M0 0h9v1h1v4H9v1H2v4H0ZM2 2v2h6V2Z"/>
+    <path id="R" d="M0 0h9v1h1v4H9v1H7v1h1v1h1v1h1v1H7V9H6V8H5V7H4V6H2v4H0ZM2 2v2h6V2Z"/>
+    <path id="S" d="M1 0h9v2H2v2h7v1h1v4H9v1H0V8h8V6H1V5H0V1h1Z"/>
+    <path id="T" d="M0 0h10v2H6v8H4V2H0Z"/>
+    <path id="two" d="M0 1h1V0h8v1h1v4H9v1H5v1H3v1h7v2H0V7h1V6h2V5h2V4h3V2H2v1H0Z"/>
+  </defs>
+  <symbol id="subtitle" viewBox="0 0 372 10" fill="#fff" fill-rule="evenodd">
+    <g transform="translate(0 .8) scale(.84)" opacity=".88">
+      <use href="#S"/><use href="#E" x="16"/><use href="#A" x="32"/>
+      <use href="#S" x="48"/><use href="#O" x="64"/><use href="#N" x="80"/>
+      <use href="#two" x="108"/>
+    </g>
+    <path opacity=".8" d="M122 9l4-8h2l-4 8Z"/>
+    <g transform="translate(148)">
+      <use href="#C"/><use href="#O" x="16"/><use href="#R" x="32"/>
+      <use href="#P" x="48"/><use href="#O" x="64"/><use href="#R" x="80"/>
+      <use href="#A" x="96"/><use href="#T" x="112"/><use href="#E" x="128"/>
+      <use href="#C" x="150"/><use href="#L" x="166"/><use href="#A" x="182"/>
+      <use href="#S" x="198"/><use href="#H" x="214"/>
+    </g>
+  </symbol>
+  <symbol id="prompt" viewBox="0 0 249 14" fill="#fff" fill-rule="evenodd">
+    <path fill="#fa351b" d="M0 0l11 7-11 7Z"/>
+    <g transform="translate(23 2)">
+      <use href="#E"/><use href="#N" x="14"/><use href="#T" x="28"/>
+      <use href="#E" x="42"/><use href="#R" x="56"/>
+      <use href="#A" x="80"/><use href="#C" x="94"/><use href="#C" x="108"/>
+      <use href="#E" x="122"/><use href="#S" x="136"/><use href="#S" x="150"/>
+      <use href="#C" x="174"/><use href="#O" x="188"/><use href="#D" x="202"/><use href="#E" x="216"/>
+    </g>
+  </symbol>
+</svg>
