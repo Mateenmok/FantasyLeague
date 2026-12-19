@@ -12,7 +12,7 @@ async function enter(code) {
     if (!nodes.has(selector)) nodes.set(selector, {
       value: '', events: {}, action: 'home.html', opened: false,
       addEventListener(event, fn) { this.events[event] = fn; },
-      getAttribute() { return null; }, setAttribute() {}, removeAttribute() {}, select() {},
+      getAttribute() { return null; }, setAttribute() {}, removeAttribute() {}, select() {}, focus() {},
       showModal() { this.opened = true; }, close() {}, querySelector(child) { return get(selector + ' ' + child); },
     });
     return nodes.get(selector);
@@ -23,7 +23,7 @@ async function enter(code) {
   const before = { local: [...local], session: [...session] };
   const requests = [];
   let destination;
-  vm.runInNewContext(source('js/access.js'), {
+  const context = vm.createContext({
     document: { querySelector: get }, localStorage: storage(local), sessionStorage: storage(session),
     window: { location: { assign: url => { destination = url; } }, PokeLeagueGuest: {
       normalize: value => value.trim().toUpperCase(),
@@ -31,8 +31,10 @@ async function enter(code) {
     } },
     fetch: async url => { requests.push(url); return { ok: true, json: async () => JSON.parse(source('data/teams.json')) }; },
   });
+  vm.runInContext(source('../season2/home/trainers.js'), context);
+  vm.runInContext(source('js/access.js'), context);
   await get('.access-form').events.submit({ preventDefault() {} });
-  return { destination, local, session, before, requests, nodes };
+  return { destination, local, session, before, requests, nodes, profiles: context.window.PokeLeagueSeason2 };
 }
 
 (async () => {
@@ -54,9 +56,28 @@ async function enter(code) {
   assert.equal((await enter('NETO')).destination, 'home.html');
   assert.equal((await enter('DRAFTTEST1')).destination, 'home.html');
   assert.equal((await enter('PREP')).destination, 'matchup-prep.html');
+  for (const code of ['WORM', '  WoRm ']) {
+    const result = await enter(code);
+    assert.equal(result.destination, 'season2/');
+    assert.deepEqual(result.requests, []);
+    assert.deepEqual([...result.local], result.before.local);
+    assert.deepEqual([...result.session], [...result.before.session, ['pokeleague.season2.trainerId', 'pufferz']]);
+    const profile = result.profiles.current();
+    assert.equal(profile.name, 'Pufferz');
+    assert.equal(profile.corporation.name, 'The Worm Depot');
+    assert.equal(profile.isAdmin, undefined);
+    assert.equal(profile.teamId, undefined);
+    result.profiles.clear();
+    assert.equal(result.profiles.current(), undefined);
+    assert.deepEqual([...result.session], result.before.session);
+  }
   const guest = await enter('GUEST1');
   assert.equal(guest.nodes.get('[data-guest-dialog]').opened, true);
   assert.equal(guest.destination, undefined);
+  const guestForm = guest.nodes.get('[data-guest-form]');
+  guestForm.querySelector('input').value = 'wOrM';
+  await guestForm.events.submit({ preventDefault() {} });
+  assert.match(guestForm.querySelector('[data-guest-status]').textContent, /reserved/);
   const invalid = await enter('not-an-account');
   assert.equal(invalid.destination, undefined);
   assert.deepEqual([...invalid.local], invalid.before.local);
@@ -77,6 +98,9 @@ async function enter(code) {
     await db.exec(source('supabase/migrations/20261211201500_reserve_ohko_access_code.sql'));
     await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'OHKO']), /guest_ohko_code_reserved/);
     await assert.rejects(db.query("insert into league_teams(team_access_code) values(' ohko ')"), /team_ohko_code_reserved/);
+    await db.exec(source('supabase/migrations/20261218220000_reserve_worm_access_code.sql'));
+    await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Worm']), /guest_worm_code_reserved/);
+    await assert.rejects(db.query("insert into league_teams(team_access_code) values(' worm ')"), /team_worm_code_reserved/);
     const account = (await db.query('select register_flash_family_guest($1,$2) as account', ['GUEST1', 'Viewer Test'])).rows[0].account;
     assert.equal(account.isAdmin, false);
     assert.equal(account.teamId, null);

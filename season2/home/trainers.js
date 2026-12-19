@@ -1,0 +1,36 @@
+// Public, read-only Season 2 profiles. Codes select a card and grant no account permissions.
+// Each trainer needs a unique, stable id and an uppercase code reserved against guest/team names.
+(() => {
+  const trainers = [
+    {
+      id: "pufferz",
+      code: "WORM",
+      name: "Pufferz",
+      sprite: "images/pokemaniac.png",
+      corporation: {
+        name: "The Worm Depot",
+        logo: "images/worm-depot.jpg",
+        accent: "#ff722d",
+      },
+      title: "Season 0 Champion",
+      seasons: [
+        { season: 0, team: "Smear Squad", placement: "1st" },
+        { season: 1, team: "Boston Eeltics", placement: null },
+      ],
+      bestKnownFor: null,
+      achievements: [],
+      roster: null,
+    },
+  ];
+
+  const selectionKey = "pokeleague.season2.trainerId";
+  window.PokeLeagueSeason2 = {
+    byCode: code => trainers.find(trainer => trainer.code === code),
+    select: trainer => sessionStorage.setItem(selectionKey, trainer.id),
+    current() {
+      const id = sessionStorage.getItem(selectionKey);
+      return trainers.find(trainer => trainer.id === id);
+    },
+    clear: () => sessionStorage.removeItem(selectionKey),
+  };
+})();

@@ -1,8 +1,16 @@
 # PokéLeague
 
 - `season1/` contains the current website, assets, scripts and Supabase project. League History still displays the Season 0 honors. Keep the full migration history so a new database can replay it in order.
-- `season2/landing/` supplies the Corporate Clash homepage. The other Season 2 files stay outside the live site.
+- `season2/landing/` supplies the Blue Hour title screen. `season2/home/` supplies the Season 2 League Card at `/season2/`.
 
 Run Season 1 scripts and Supabase commands from `season1/`. For a local preview from the repository root, run `sh build.sh && python3 -m http.server 8000 --bind 127.0.0.1 --directory public` and open [localhost:8000](http://localhost:8000/).
 
 Vercel runs `build.sh` to copy the league pages and browser assets into `public/` and replace the original index with the Season 2 title screen. Existing page URLs and access codes stay the same.
+
+## Season 2 cards
+
+Edit `season2/home/trainers.js` and rerun `sh build.sh`. Each public profile has a stable ID, an uppercase card code, a sprite, company branding and season results. Leave unknown text or placements as `null`. The optional `achievements` and `roster` fields accept lists of display names. No Season 1 roster is used.
+
+These codes only select a public card in the current tab. Never put private credentials in the profile file or use the selection to authorize league actions. Reserve new codes against existing access routes, teams and guest names before release. The WORM reservation is in `season1/supabase/migrations/20261218220000_reserve_worm_access_code.sql`.
+
+The card uses the [Pokémaniac sprite](https://play.pokemonshowdown.com/sprites/trainers/pokemaniac.png) from [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/), a web-sized copy of `season2/NewLogos/WormDepot.png`, and Jersey 10 under the license in `season2/home/fonts/`. Keep sprites intact and credit any listed artists when adding more trainers.

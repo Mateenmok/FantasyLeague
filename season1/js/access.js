@@ -28,7 +28,8 @@
     guestForm.setAttribute("aria-busy", "true"); submit.disabled = true;
     message.textContent = "Creating your guest account…";
     try {
-      if (["SEASON2", "OHKO"].includes(window.PokeLeagueGuest.normalize(nicknameInput.value))) {
+      const nickname = window.PokeLeagueGuest.normalize(nicknameInput.value);
+      if (["SEASON2", "OHKO"].includes(nickname) || window.PokeLeagueSeason2?.byCode(nickname)) {
         throw new Error("That nickname is reserved. Please choose another.");
       }
       const account = await window.PokeLeagueGuest.register(nicknameInput.value);
@@ -68,6 +69,15 @@
     if (code === "GUEST1") {
       guestForm.querySelector("[data-guest-status]").textContent = "";
       guestDialog.showModal();
+      return;
+    }
+
+    // A public card selection must never create a Season 1 team or admin session.
+    const trainer = window.PokeLeagueSeason2?.byCode(code);
+    if (trainer) {
+      window.PokeLeagueSeason2.select(trainer);
+      input.value = "";
+      window.location.assign("season2/");
       return;
     }
 

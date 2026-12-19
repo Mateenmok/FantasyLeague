@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a53">
+  <title>PokéLeague | Season 2 · League Card</title>
+  <link rel="icon" href="../images/favicon.webp" type="image/webp">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/jersey-10.woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <script defer src="trainers.js"></script>
+  <script type="module" src="home.js"></script>
+</head>
+<body>
+  <header class="season-header">
+    <a href="../" data-exit>Title screen</a>
+    <span class="season-caption">
+      <svg role="img" aria-label="Season 2 · Corporate Clash" viewBox="0 0 372 10">
+        <use href="../blue-hour.svg#subtitle"/>
+      </svg>
+    </span>
+  </header>
+  <main class="season-home" aria-label="Season 2">
+    <noscript>Enable JavaScript to view your League Card.</noscript>
+  </main>
+
+  <template id="league-card">
+    <article class="league-card">
+      <div class="card-sides">
+        <section class="card-face card-front" aria-label="Trainer">
+          <div class="card-print">
+            <div class="harbor"></div>
+            <div class="flag">
+              <svg class="wordmark" role="img" aria-label="PokéLeague" viewBox="0 0 1122 206">
+                <use href="../blue-hour.svg#wordmark"/>
+              </svg>
+            </div>
+            <div class="season-number">Season <b>2</b></div>
+            <div class="platform"></div>
+            <img class="sprite" width="80" height="80" alt="" draggable="false">
+            <div class="nameplate">
+              <div class="identity">
+                <div class="honor">
+                  <svg viewBox="0 0 18 14" aria-hidden="true">
+                    <path fill="currentColor" d="M0 2h2v2h2v2h2V3h2V0h2v3h2v3h2V4h2V2h2v5h-2v3H2V7H0zm2 10h14v2H2z"/>
+                  </svg>
+                  <span data-title></span>
+                </div>
+                <h1 class="trainer-name" data-name></h1>
+                <p class="company">CEO <span class="slash">/</span> <span data-company></span></p>
+              </div>
+              <img class="logo" alt="">
+            </div>
+          </div>
+        </section>
+        <section class="card-face card-back" aria-label="Trainer history" aria-hidden="true" inert>
+          <div class="card-print">
+            <div class="back-heading">
+              <svg class="wordmark" role="img" aria-label="PokéLeague" viewBox="0 0 1122 206">
+                <use href="../blue-hour.svg#wordmark"/>
+              </svg>
+              Corporate Clash
+            </div>
+            <div class="career">
+              <div class="back-id">
+                <img class="logo" alt="">
+                <div>
+                  <h2 class="trainer-name" data-name></h2>
+                  <p class="company">CEO · <span data-company></span></p>
+                </div>
+              </div>
+              <dl class="record"></dl>
+              <div>
+                <h3>Best known for…</h3>
+                <p class="blurb"></p>
+              </div>
+              <div class="achievements" hidden>
+                <h3>Career achievements</h3>
+                <ul></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <dialog class="roster" aria-label="Season 2 roster">
+        <header>
+          <img class="logo" alt="">
+          <div>
+            <p data-company></p>
+            <h2>Season 2 roster</h2>
+          </div>
+        </header>
+        <p class="roster-message">Roster not yet available.</p>
+        <ul hidden></ul>
+        <form method="dialog">
+          <button autofocus>Back to card</button>
+        </form>
+      </dialog>
+    </article>
+  </template>
+
+  <template id="card-commands">
+    <footer class="card-commands">
+      <button type="button" data-flip>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/>
+        </svg>
+        <span>Flip card</span>
+      </button>
+      <button type="button" data-roster aria-haspopup="dialog">View roster</button>
+    </footer>
+  </template>
+</body>
+</html>

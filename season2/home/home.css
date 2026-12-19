@@ -1,0 +1,366 @@
+@font-face {
+  font-family: "Jersey 10";
+  src: url(fonts/jersey-10.woff2) format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url(../fonts/ohko/BarlowCondensed-ExtraBold.ttf) format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --ink: #101f4e;
+  --cream: #fff8e8;
+  --pixel: "Jersey 10", monospace;
+  --display: "Barlow Condensed", sans-serif;
+  --edge: clamp(16px, 3.5vw, 65px);
+  --top: max(12px, env(safe-area-inset-top));
+  color: var(--cream);
+  font-family: var(--pixel);
+  background: #081641;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, dl, dd, ul { margin: 0; }
+button { padding: 0; border: none; background: none; font: inherit; color: inherit; cursor: pointer; }
+button, a { min-height: 44px; }
+:focus-visible { outline: 2px solid #91f9ff; outline-offset: -3px; }
+
+/* Dim the wider view of the bay, keeping the sharp skyline and full color on the card. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -6px;
+  z-index: -1;
+  background: url(../corporate-clash.png) center 72% / cover no-repeat;
+  opacity: .42;
+  filter: blur(2px);
+}
+
+.season-header {
+  position: absolute;
+  top: var(--top);
+  left: max(var(--edge), env(safe-area-inset-left));
+  right: max(var(--edge), env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: min(1.5vh, 16px);
+}
+
+.season-header a {
+  color: var(--cream);
+  text-decoration: none;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 22px;
+}
+
+.season-header a::before, [data-roster]::before {
+  content: "";
+  width: .46em;
+  height: .64em;
+  background: #ff7852;
+  clip-path: polygon(0 0, 33% 0, 33% 14%, 66% 14%, 66% 29%, 100% 29%,
+    100% 71%, 66% 71%, 66% 86%, 33% 86%, 33% 100%, 0 100%);
+}
+.season-header a::before { transform: rotate(180deg); }
+.season-caption svg { width: clamp(300px, 32vw, 370px); display: block; }
+
+.season-home {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--top) + 60px) var(--edge) max(48px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Each face includes its own controls. Only the visible side is focusable. */
+.league-card {
+  width: min(100%, clamp(300px, 49svh, 428px));
+  container-type: inline-size;
+  perspective: 1400px;
+  color: var(--ink);
+}
+
+.card-sides {
+  display: grid;
+  transform-style: preserve-3d;
+}
+
+.league-card.is-flipped .card-sides { transform: rotateY(180deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-sides { transition: transform .46s cubic-bezier(.45, .06, .25, 1); }
+}
+
+.card-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 1.5%;
+  border-radius: 5.4cqw;
+  background: #f7f2dc;
+  border: 2px solid var(--ink);
+  box-shadow: 0 20px 38px -12px #02092ebd, 0 2px 3px #02092e6b;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-back { transform: rotateY(180deg); }
+
+.card-print {
+  min-height: max(384px, 128cqw);
+  position: relative;
+  border-radius: 3.6cqw 3.6cqw 0 0;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.harbor {
+  position: absolute;
+  inset: 0 0 19%;
+  background: #1737bc url(../corporate-clash.png) 62% 58% / cover no-repeat;
+}
+
+.harbor::before {
+  content: "";
+  position: absolute;
+  inset: 3% 3% 20%;
+  border: 1px solid #f1f7ff80;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+.flag {
+  position: absolute;
+  padding: 4% 7.5% 3.7% 5%;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 87% 100%, 0 100%);
+}
+
+.wordmark { display: block; width: 32cqw; aspect-ratio: 1122 / 206; }
+
+.season-number {
+  position: absolute;
+  right: 6%;
+  top: 4.5%;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--cream);
+  font-size: 5.5cqw;
+  text-transform: uppercase;
+}
+
+.season-number b {
+  font: 800 7.6cqw/.8 var(--display);
+  transform: skewX(-9deg);
+}
+
+.platform {
+  position: absolute;
+  left: 18.5%;
+  top: 63%;
+  width: 63%;
+  height: 5.5%;
+  border-radius: 100%;
+  background: #0a0d37a3;
+  box-shadow: 0 0 0 1px #97dfff99, 0 0 0 5px #89ccff22;
+}
+
+.sprite {
+  position: absolute;
+  width: 69cqw;
+  height: auto;
+  bottom: 32.7%;
+  left: 50%;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+.nameplate {
+  position: absolute;
+  inset: auto -2px -1px;
+  height: 28.5%;
+  transform: skewY(-4deg);
+  transform-origin: top left;
+  border-top: 2cqw solid var(--company-color);
+  background: var(--cream);
+  box-shadow: 0 -3px var(--ink), 0 9cqw var(--cream);
+  padding: 0 4.8%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27%;
+  gap: 3%;
+  align-items: center;
+}
+
+.identity { padding-bottom: 1.5cqw; }
+
+.honor {
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  font-size: 5.4cqw;
+  line-height: .95;
+  color: #863808;
+}
+.honor svg { width: 5cqw; flex: none; }
+
+.trainer-name {
+  font: 800 calc(18.7cqw * var(--name-scale))/.9 var(--display);
+  letter-spacing: -.02em;
+  transform: skewX(-9deg);
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: 1cqw 0 1.7cqw;
+}
+
+.company { font-size: 5.75cqw; line-height: 1; }
+.slash { margin: 0 1.1cqw; }
+
+.logo { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 23%; }
+.nameplate .logo { transform: skewY(4deg); box-shadow: 0 0 0 1px #ecddc4; margin-bottom: 4cqw; }
+
+.card-commands {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 1cqw 0;
+  border-radius: 0 0 3.6cqw 3.6cqw;
+  font-size: clamp(20px, 6.3cqw, 27px);
+}
+
+.card-commands::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 46%;
+  top: 27%;
+  left: 45.45%;
+  background: #fff5;
+}
+
+.card-commands button, .roster button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  line-height: 1;
+  min-height: max(44px, 12cqw);
+}
+
+.card-commands svg { width: .96em; }
+.card-commands button:hover, .season-header a:hover { color: #92fbff; }
+
+/* Career record */
+.card-back .card-print {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1.5cqw solid var(--company-color);
+}
+
+.back-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--cream);
+  background: var(--ink);
+  padding: 4.5% 6.5%;
+  font-size: 5.6cqw;
+}
+
+.career {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4cqw;
+  justify-content: space-evenly;
+  padding: 5% 7%;
+  overflow-wrap: anywhere;
+}
+
+.back-id { display: flex; align-items: center; gap: 4cqw; }
+.back-id .logo { width: 22cqw; }
+.back-id .trainer-name { font-size: calc(12.5cqw * var(--name-scale)); }
+.back-id .company { font-size: 5.3cqw; }
+
+.record > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #c6bdab;
+  padding: 2.2cqw 0;
+  font-size: 6.6cqw;
+}
+.record span { margin-left: 2.2cqw; color: #51566c; font-size: 4.9cqw; }
+.record dd { color: #873b0f; }
+
+.career h3 {
+  margin-bottom: 2cqw;
+  color: #834019;
+  font: bold max(12px, 3.4cqw)/1.2 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.blurb, .career ul { font: max(15px, 4.2cqw)/1.35 Arial, sans-serif; }
+.blurb { min-height: 2.7em; }
+.career ul, .roster ul { padding-left: 1.2em; }
+
+.roster {
+  padding: 0;
+  width: min(92vw, 360px);
+  color: var(--ink);
+  background: var(--cream);
+  border: 4px solid var(--cream);
+  border-radius: 14px;
+  box-shadow: 0 12px 45px #0006;
+}
+.roster::backdrop { background: #050f36b8; }
+.roster header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 20px;
+}
+.roster .logo { width: 58px; }
+.roster h2 { font: 800 28px/1 var(--display); text-transform: uppercase; }
+.roster-message, .roster ul { margin: 24px 18px; font-size: 22px; }
+.roster button { width: 100%; font-size: 22px; color: var(--cream); background: var(--ink); }
+
+@media (max-width: 640px) {
+  /* The card already says Season 2. Keep just the 224-unit Corporate Clash wordmark. */
+  .season-caption { width: min(50vw, 224px); overflow: hidden; }
+  .season-caption svg { width: calc(100% * 372 / 224); transform: translateX(-39.785%); }
+  .season-header a { font-size: 19px; gap: 6px; }
+  .season-home { padding-bottom: max(60px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-height: 640px) {
+  .season-home { padding-top: calc(var(--top) + 48px); padding-bottom: 10px; }
+  .season-header { padding-top: 0; }
+}
+
+/* Position the return link alongside the card on short landscape displays. */
+@media (max-height: 520px) and (min-width: 530px) {
+  .season-caption { display: none; }
+  .season-home { padding-block: 6px; }
+  .league-card { width: min(300px, calc(72svh - 48px)); }
+  .card-print { min-height: 128cqw; }
+  .card-commands { font-size: clamp(16px, 7.5cqw, 20px); }
+  .career { gap: 2cqw; }
+  .blurb, .career ul { font-size: 13px; }
+}
