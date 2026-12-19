@@ -6,7 +6,7 @@
       id: "pufferz",
       code: "WORM",
       name: "Pufferz",
-      sprite: "images/pokemaniac.png",
+      sprite: "images/blaine.png",
       corporation: {
         name: "The Worm Depot",
         logo: "images/worm-depot.jpg",

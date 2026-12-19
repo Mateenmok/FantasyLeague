@@ -13,4 +13,4 @@ Edit `season2/home/trainers.js` and rerun `sh build.sh`. Each public profile has
 
 These codes only select a public card in the current tab. Never put private credentials in the profile file or use the selection to authorize league actions. Reserve new codes against existing access routes, teams and guest names before release. The WORM reservation is in `season1/supabase/migrations/20261218220000_reserve_worm_access_code.sql`.
 
-The card uses the [Pokémaniac sprite](https://play.pokemonshowdown.com/sprites/trainers/pokemaniac.png) from [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/), a web-sized copy of `season2/NewLogos/WormDepot.png`, and Jersey 10 under the license in `season2/home/fonts/`. Keep sprites intact and credit any listed artists when adding more trainers.
+The card uses the [Blaine sprite](https://play.pokemonshowdown.com/sprites/trainers/blaine.png) from [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/), a web-sized copy of `season2/NewLogos/WormDepot.png`, and Jersey 10 under the license in `season2/home/fonts/`. Keep sprites intact and credit any listed artists when adding more trainers.
