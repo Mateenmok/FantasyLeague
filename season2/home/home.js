@@ -11,7 +11,9 @@ function showTrainer() {
     return;
   }
   document.title = trainer.name + " | PokéLeague · Season 2";
-  home.replaceChildren(createLeagueCard(trainer));
+  home.querySelector(".league-card")?.remove();
+  home.prepend(createLeagueCard(trainer));
+  home.querySelector("nav").hidden = false;
 }
 
 exit.addEventListener("click", () => profiles.clear());

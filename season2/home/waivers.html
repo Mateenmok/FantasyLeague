@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d2053">
+  <title>Waivers | PokéLeague · Season 2</title>
+  <link rel="icon" href="../images/favicon.webp" type="image/webp">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/jersey-10.woff2" crossorigin>
+  <link rel="preload" as="image" href="../images/sprites/ohko-md.png">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="waivers.css">
+  <link rel="stylesheet" href="waiver-details.css">
+  <script defer src="trainers.js"></script>
+  <script type="module" src="waivers.js"></script>
+</head>
+<body>
+  <header class="bay">
+    <div class="wrap">
+      <div class="season-header">
+        <a href="./">League Card</a>
+        <span class="season-caption">
+          <svg role="img" aria-label="Season 2 · Corporate Clash" viewBox="0 0 372 10">
+            <use href="../blue-hour.svg#subtitle"/>
+          </svg>
+        </span>
+      </div>
+      <div class="title-line"><h1>Waivers</h1><span>Reg. M-D</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="team-bar">
+      <span id="window" role="status">Checking availability…</span>
+      <div class="team-actions">
+        <button id="roster" aria-haspopup="dialog" disabled>My roster <span></span></button>
+        <button id="history" aria-haspopup="dialog" disabled>Transaction log</button>
+      </div>
+    </div>
+    <form id="filters" role="search">
+      <label class="query">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/>
+        </svg>
+        <input type="search" name="query" aria-label="Search Pokémon, moves, abilities, types, tiers or points"
+               placeholder="Search Pokémon, moves, abilities…" autocomplete="off">
+      </label>
+      <div class="tiers" role="group" aria-label="Filter by tier">
+        <button type="button" data-tier="" aria-pressed="true">All tiers</button>
+        <button type="button" data-tier="Diamond" aria-pressed="false">Diamond</button>
+        <button type="button" data-tier="Gold" aria-pressed="false">Gold</button>
+        <button type="button" data-tier="Silver" aria-pressed="false">Silver</button>
+        <button type="button" data-tier="Bronze" aria-pressed="false">Bronze</button>
+      </div>
+      <div class="filter-line">
+        <span id="count" role="status">Loading Pokémon…</span>
+        <button type="reset" hidden>Reset</button>
+        <div class="selects">
+          <select name="type" aria-label="Pokémon type"><option value="">All types</option></select>
+          <select name="points" aria-label="Point value"><option value="">All points</option></select>
+          <button type="button" id="mega" aria-pressed="false" title="Has a Mega Evolution">
+            <img src="../images/icons/mega-evolution-v2.webp" alt="" width="19" height="19"> Mega
+          </button>
+          <select name="sort" aria-label="Sort Pokémon">
+            <option value="high">Points ↓</option>
+            <option value="low">Points ↑</option>
+            <option value="name">Name A–Z</option>
+            <option value="dex">Dex no.</option>
+          </select>
+        </div>
+      </div>
+    </form>
+    <section id="grid" aria-label="Pokémon"></section>
+    <p id="empty" hidden>No matches. Try another search or reset the filters.</p>
+    <noscript>Enable JavaScript to browse Season 2 Waivers.</noscript>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header>
+      <h2 id="panel-title"></h2>
+      <button type="button" id="close" aria-label="Close" autofocus>×</button>
+    </header>
+    <div id="panel-content"></div>
+  </dialog>
+  <p id="notice" role="status"></p>
+</body>
+</html>

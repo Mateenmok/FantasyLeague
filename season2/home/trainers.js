@@ -19,7 +19,6 @@
       ],
       bestKnownFor: null,
       achievements: [],
-      roster: null,
     },
   ];
 

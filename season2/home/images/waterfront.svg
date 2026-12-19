@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <style>g[id]:not(:target) { display:none }</style>
+  <!-- Sky details and distant blocks. Each fragment selects one district. -->
+  <path fill="#fff8ec" opacity=".6" d="M0 37h6v-1h3v1h4v1h5v1H0zm21 2h3v1h-3zM88 30h6v-1h6v-1h6v-2h6v-1h4v2h4v3h-18v1H88zm-6 2h4v1h-4zM0 44h14v1h10v1H0zm99-3h5v-1h6v-1h10v3H99Z"/>
+  <path fill="#fffad8" d="M22 23h1v2h2v1h-2v2h-1v-2h-2v-1h2zm74 16h1v1h1v1h-1v1h-1v-1h-1v-1h1zM9 30h1v1H9zm92-12h1v1h-1z"/>
+  <path fill="#283777" opacity=".35" d="M0 51h7v6h10v-3h4v3h5V45h6v14h4v-4h3v6h7v-6h4v4h14v-7h10v5h6v-5h5v-6h6v4h3v6h17V44h9v29H0Z"/>
+  <path fill="#243872" opacity=".62" d="M0 46h5v13h2V48h4v-2h4v8h4v-3h4v10h4v-2h4v-5h4v9h7v-3h6v4h26v-3h9v-4h9v-4h4v7h3V48h2v-3h6v6h3v-2h4v8h2V44h4v25H0Z"/>
+  <g id="Diamond">
+    <!-- Crown tower, light masts and the horns of the stadium -->
+    <path fill="#20336b" d="M0 45h5v20h2V33h2v8l8-3v24h3V49h4v17H0zm87 1h1v17h-1zm26-7h1v23h-1z"/>
+    <path fill="#fff4af" d="M7 32h2v2H7zm3 11 1 1 2-2 1 2 2-2-1 4h-4zm0 5h5v1h-5zm-8 3h2v1H2zm0 3h2v1H2zm8 1h2v3h-2zm4 1h2v2h-2zm7-4h2v2h-2zM85 45h5v2h-5zm26-7h5v2h-5z"/>
+    <path fill="#293973" d="M78 58q20-13 42-8v14H79Z"/>
+    <path fill="#ffdc93" d="M80 58q24-12 40-7v5l-37 5Z"/>
+    <path fill="#c6d9ff" d="M80 58q12-14 20-14-8 5-10 12 14 2 30-1v5l-8 5H85Z"/>
+    <path fill="#5065a8" d="M82 59q24 3 38-3v2l-19 7H88Z"/>
+  </g>
+  <g id="Gold">
+    <!-- Office towers and an elevated railway -->
+    <path fill="#1d3159" d="M0 28h4v7h3v25h3V46h3v-4h4v4h2v21H0zm93 19h4V35h2v-6h1v6h4v24h3V45h5v-4h2V25h2v15h4v26H93Z"/>
+    <path fill="#ffdc89" d="M1 33h2v2H1zm0 6h4v1H1zm0 3h4v1H1zm0 4h2v2H1zm11 4h4v1h-4zm0 3h2v1h-2zm87-16h2v2h-2zm0 4h2v2h-2zm0 4h2v2h-2zm10 5h5v1h-5zm0 3h5v1h-5zm6-10h5v2h-5z"/>
+    <path fill="#152956" d="m0 49 50 12v3L0 52Zm85 12 35-8v3l-35 7zM4 51h3v16H4zm21 5h2v10h-2zm80 1h3v9h-3z"/>
+    <path fill="#ffb473" d="m0 49 50 12v1L0 50Zm85 12 35-8v1l-35 8z"/>
+  </g>
+  <g id="Silver">
+    <!-- Suspension bridge -->
+    <path fill="none" stroke="#2c406e" d="M0 51Q6 47 14 37q10 21 44 21t47-21q5 13 15 14M4 48v10m4-14v14m11-13v13m6-8v8m7-5v5m60-7v7m6-14v14m12-13v13m5-9v9"/>
+    <path fill="#273768" d="M0 58h120v3H0zm12-21h2v31h-2zm4 0h2v31h-2zm-2 2h2v2h-2zm0 8h2v2h-2zm89-10h2v31h-2zm4 0h2v31h-2zm-2 2h2v2h-2zm0 8h2v2h-2z"/>
+    <path fill="#fff7ae" d="M0 57h120v1H0zm12-21h2v2h-2zm4 0h2v2h-2zm87 0h2v2h-2zm4 0h2v2h-2z"/>
+  </g>
+  <g id="Bronze">
+    <!-- Container terminal -->
+    <path fill="#41365b" d="M0 40h33v2H0zm6 1 4-9 4 9h-2l-2-5-2 5zM8 42h4v23H8zm18 0h1v8h-1zm-3 7h7v5h-7zM92 42h28v2H92zm15 2h4v22h-4zm-3 0 5-10 5 10h-2l-3-6-3 6zM96 44h1v9h-1z"/>
+    <path fill="none" stroke="#41365b" d="m9 33 21 8m78-6-15 8"/>
+    <path fill="#f89254" d="M0 55h13v5H0zm15 6h9v4h-9zm87-3h11v6h-11zM9 32h2v2H9zm99 1h2v2h-2z"/>
+    <path fill="#28335c" d="M0 61h14v6H0zm12-6h8v5h-8zm102-5h6v15h-6zm-23 9h10v7H91Z"/>
+  </g>
+  <path fill="#192e69" d="M0 65h5v-3h6v1h7v-2h4v4h6v-1h4v1h7v1h49v-1h6v-2h4v1h7v-4h5v-1h4v5h6v25H0Z"/>
+  <path fill="#394a82" d="M0 68h120v24H0Z"/>
+  <path fill="#dcdffd" opacity=".65" d="M0 70h16v1H0zm9 3h16v1H9zm8 4h9v1h-9zm-15 2h11v1H2zm97-9h21v1H99zm-2 3h10v1H97zm13 3h10v1h-10z"/>
+  <path fill="#ffb076" d="M11 70h5v1h-5zm2 2h4v1h-4zm-2 3h3v1h-3zm9-6h2v1h-2zm82 2h6v1h-6zm-2 3h4v1h-4zm12-5h3v1h-3z"/>
+</svg>

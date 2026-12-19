@@ -1,7 +1,9 @@
+import { readWaivers, loadPool } from "./waiver-api.js";
+
 // Instances own their controls and dialog, so multiple trainers can share the template.
 export function createLeagueCard(trainer) {
   const card = document.querySelector("#league-card").content.firstElementChild.cloneNode(true);
-  const { name, corporation, title, seasons, bestKnownFor, achievements, roster } = trainer;
+  const { name, corporation, title, seasons, bestKnownFor, achievements } = trainer;
   card.setAttribute("aria-label", name + " · League Card");
   card.style.setProperty("--company-color", corporation.accent);
   card.style.setProperty("--name-scale", Math.min(1, 7 / name.length));
@@ -33,9 +35,25 @@ export function createLeagueCard(trainer) {
   }
 
   const dialog = card.querySelector(".roster");
-  if (roster?.length) {
-    dialog.querySelector(".roster-message").hidden = true;
-    fillList(dialog.querySelector("ul"), roster);
+  async function showRoster() {
+    const message = dialog.querySelector(".roster-message");
+    const list = dialog.querySelector("ul");
+    list.hidden = true;
+    message.hidden = false;
+    message.textContent = "Loading roster…";
+    dialog.showModal();
+    try {
+      const [{ pool }, { rosters }] = await Promise.all([loadPool(), readWaivers(trainer.id)]);
+      const roster = rosters[trainer.id];
+      message.textContent = "No Pokémon on your Season 2 roster yet.";
+      if (roster.length) {
+        list.replaceChildren();
+        fillList(list, roster.map(id => pool.find(row => row.id === id).name));
+        message.hidden = true;
+      }
+    } catch {
+      message.textContent = "Couldn’t load the Season 2 roster. Please try again.";
+    }
   }
 
   const [front, back] = card.querySelectorAll(".card-face");
@@ -53,7 +71,7 @@ export function createLeagueCard(trainer) {
       face.inert = true;
       face.setAttribute("aria-hidden", "true");
     });
-    face.querySelector("[data-roster]").addEventListener("click", () => dialog.showModal());
+    face.querySelector("[data-roster]").addEventListener("click", showRoster);
   }
   return card;
 }
