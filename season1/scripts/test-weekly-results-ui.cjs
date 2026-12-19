@@ -28,7 +28,8 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
         const endpoint = url.pathname.split('/').pop();
         if (['read_flash_family_point_values','read_flash_family_draft_points'].includes(endpoint)) return route.fulfill({ json: points });
         if (endpoint==='team_rosters') return route.fulfill({json:teams.flatMap(t=>catalog.slice(0,6).map((p,i)=>({team_id:t.id,pokemon_slug:p.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''),slot_number:i+1})))});
-        if (['flash_family_transaction_log','flash_family_pickems'].includes(endpoint)) return route.fulfill({ json: [] });
+        if (['flash_family_transaction_log','flash_family_pickems','flash_family_weekly_waiver_usage','flash_family_weekly_waiver_allowances'].includes(endpoint)) return route.fulfill({ json: [] });
+        if (endpoint === 'read_flash_family_fnpl') return route.fulfill({ json: { currentWeek: week, matchups, events: [] } });
         if (endpoint === 'leagues') return route.fulfill({ json: [{ current_matchup_number: week, regular_season_matches: 10, roster_point_cap: 50, roster_pokemon_cap: 10, playoff_team_count: 8, waiver_window_start_at: new Date(Date.now()-86400000).toISOString(), waiver_window_end_at: new Date(Date.now()+86400000).toISOString() }] });
         if (endpoint === 'flash_family_matchups') return route.fulfill({ json: matchups });
         if (endpoint === 'set_flash_family_current_week') { week = route.request().postDataJSON().p_week; return route.fulfill({ status: 204 }); }
@@ -76,11 +77,11 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
     [matchups[0].away_team_id, matchups[1].away_team_id] = [matchups[1].away_team_id, matchups[0].away_team_id];
     const scheduled = structuredClone(matchups);
     await page.locator('[data-advance-week]').click();
-    await page.waitForFunction(() => document.querySelector('[data-current-week]').textContent === '1');
+    await page.waitForFunction(() => document.querySelector('[data-current-week]').textContent === 'Week 1');
     assert.equal(week, 1);
     assert.equal(scheduleWrites, 0);
     assert.deepEqual(matchups, scheduled);
-    assert.deepEqual(await page.locator('[data-schedule-row] [data-away-team]').evaluateAll(inputs => inputs.map(i => i.value)), scheduled.map(m => m.away_team_id));
+    assert.deepEqual(await page.locator('[data-schedule-rows] [data-away-team]').evaluateAll(inputs => inputs.map(i => i.value)), scheduled.map(m => m.away_team_id));
     await page.locator('[data-admin-tab="scores"]').click();
     const row = page.locator('[data-score-row]').first();
     await row.locator('[data-home-score]').fill('2');
@@ -169,6 +170,11 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
     await page.waitForFunction(()=>document.querySelector('[data-history-status]').textContent.length>0);
     assert.deepEqual(errors,[]);
     assert.equal(await page.locator('[data-history-week]').textContent(),'Week 1','History opens to the live season week');
+    await page.click('#season0Tab');
+    const logos = page.locator('#season0Panel .history-honor-logo');
+    assert.equal(await logos.count(), 4);
+    await logos.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    await page.click('#season1Tab');
     assert.equal(await page.locator('[data-game-matchup]').count(),7);
     const grid=page.locator('[data-history-scores]'),cards=page.locator('[data-game-matchup]');
     const gridBox=await grid.boundingBox(),firstBox=await cards.first().boundingBox(),lastBox=await cards.last().boundingBox();

@@ -62,7 +62,7 @@ const origin = 'http://127.0.0.1:8014';
         if (!fs.existsSync(file)) return route.fulfill({ status: 404 });
         // Optionally exercise exactly the Git index, excluding unrelated local edits.
         const body = process.env.GUEST_TEST_INDEX === '1'
-          ? execFileSync('git', ['show', `:${path.relative(root, file)}`], { cwd: root, maxBuffer: 30 * 1024 * 1024 })
+          ? execFileSync('git', ['show', `:./${path.relative(root, file)}`], { cwd: root, maxBuffer: 30 * 1024 * 1024 })
           : fs.readFileSync(file);
         return route.fulfill({ body, contentType: mime[path.extname(file)] || 'application/octet-stream' });
       }
