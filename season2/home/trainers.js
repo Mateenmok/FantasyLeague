@@ -10,6 +10,7 @@
       corporation: {
         name: "The Worm Depot",
         logo: "images/worm-depot.jpg",
+        portraitBackground: "images/worm-depot-warehouse.webp",
         accent: "#ff722d",
       },
       title: "Season 0 Champion",

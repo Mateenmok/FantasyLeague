@@ -30,7 +30,7 @@ button { padding: 0; border: none; background: none; font: inherit; color: inher
 button, a { min-height: 44px; }
 :focus-visible { outline: 2px solid #91f9ff; outline-offset: -3px; }
 
-/* Dim the wider view of the bay, keeping the sharp skyline and full color on the card. */
+/* The bay behind the page stays independent of each company's portrait. */
 body::before {
   content: "";
   position: fixed;
@@ -152,7 +152,7 @@ body::before {
 .harbor {
   position: absolute;
   inset: 0 0 19%;
-  background: #1737bc url(../corporate-clash.png) 62% 58% / cover no-repeat;
+  background: #1737bc var(--portrait-background, url(../corporate-clash.png) 62% 58%) / cover no-repeat;
 }
 
 .harbor::before {

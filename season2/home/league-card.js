@@ -6,6 +6,9 @@ export function createLeagueCard(trainer) {
   const { name, corporation, title, seasons, bestKnownFor, achievements } = trainer;
   card.setAttribute("aria-label", name + " · League Card");
   card.style.setProperty("--company-color", corporation.accent);
+  if (corporation.portraitBackground) {
+    card.style.setProperty("--portrait-background", `url("${corporation.portraitBackground}") center`);
+  }
   card.style.setProperty("--name-scale", Math.min(1, 7 / name.length));
   card.querySelectorAll("[data-name]").forEach(el => { el.textContent = name; });
   card.querySelectorAll("[data-company]").forEach(el => { el.textContent = corporation.name; });
