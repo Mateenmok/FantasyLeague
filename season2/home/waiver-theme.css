@@ -1,0 +1,72 @@
+/* The light view is the default. Both themes share the harbor, team inks,
+   selection marks, and every measurement of the printed card. */
+#theme { order: 3; justify-content: center; width: 40px; margin-left: -8px; }
+#theme .icon { color: inherit; width: 19px; height: 19px; }
+#theme .sun, [data-theme="dark"] #theme .moon { display: none; }
+[data-theme="dark"] #theme .sun { display: block; color: #ffe291; }
+@media (max-width: 425px) {
+  .mini { display: none; }
+  #theme { margin-left: 0; }
+}
+@media (max-width: 350px) {
+  #trainer .brand { width: 79px; }
+  #theme { width: 32px; }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14244a;
+  --ink: #f2f6ff;
+  --cream: #101e40;
+  --subtext: #c4d7ff;
+  --line: #41577e;
+  --control: #1a2e58;
+  background: #050f2d;
+}
+[data-theme="dark"] .lagoon {
+  background: linear-gradient(180deg, #102559, #0a1b4c 40%, #051132 80%);
+}
+[data-theme="dark"] .lagoon::after { opacity: .23; }
+[data-theme="dark"] .upper { background-color: #08173ede; }
+[data-theme="dark"] .shore { filter: brightness(.78); }
+[data-theme="dark"] #filters.pinned::before { background: #081637e8; }
+[data-theme="dark"] .filter-bar {
+  color: var(--ink);
+  background: linear-gradient(165deg, #1a3165, #13244c);
+  box-shadow: inset 0 0 0 1px #486ba4, 0 3px #0a173c, 0 6px 12px #030f3770;
+}
+[data-theme="dark"] .find .icon { color: #aaceff; }
+[data-theme="dark"] .find input::placeholder { color: var(--subtext); }
+[data-theme="dark"] .find:focus-within { box-shadow: 0 2px #88cfff; }
+[data-theme="dark"] :is(.ranks, .options) { border-color: var(--line); }
+[data-theme="dark"] :is(.ranks, .options)::before { background: var(--line); }
+[data-theme="dark"] .filter-bar :is(button, .choose):hover { background: #294779; }
+[data-theme="dark"] .filter-bar :is(button[aria-pressed="true"], .choose.chosen) { background: #264fba; }
+[data-theme="dark"] .ticket::after { box-shadow: inset 0 0 0 1.1cqw #6c86ba; }
+[data-theme="dark"] .ticket :is(.type-icons, .con) { color: var(--subtext); }
+[data-theme="dark"] .contact { background: radial-gradient(ellipse closest-side, #03081ab8, transparent); }
+
+[data-theme="dark"] :is(#panel, dialog.waiver-details, .choose select option) {
+  --muted: var(--subtext);
+  --rule: var(--line);
+  color: var(--ink);
+  background: var(--cream);
+}
+[data-theme="dark"] :is(#panel-content, .waiver-details) :is(input, select) {
+  background: var(--control);
+  color: var(--ink);
+  border-color: #6d89b5;
+}
+[data-theme="dark"] :is(#panel-content, .waiver-details) :focus-visible { outline-color: #a6fbff; }
+[data-theme="dark"] :is(#panel-content .action, .wd-strip, #notice:not(:empty)) {
+  background: #1c438e;
+  color: white;
+}
+[data-theme="dark"] #panel-content small,
+[data-theme="dark"] .waiver-details :is(.wd-bst, .wd-count, .wd-move-name > span:last-child) { color: var(--subtext); }
+[data-theme="dark"] #panel-content .warning { color: #ffad8f; }
+[data-theme="dark"] .waiver-details .wd-identity::before { background: var(--control); }
+[data-theme="dark"] .waiver-details .wd-stats > div::after {
+  background: linear-gradient(to right, #87beff var(--fill), #324974 var(--fill));
+}
+[data-theme="dark"] .waiver-details .wd-tools { border-color: var(--line); }

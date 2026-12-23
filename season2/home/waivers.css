@@ -386,10 +386,14 @@ dialog.waiver-details .wd-strip { background: #143c99; }
   .ordering { gap: 3px; padding: 0; min-height: 40px; }
   .ordering .icon { width: 15px; height: 15px; }
   .reg { display: none; }
-  #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  #grid { gap: 12px 10px; }
   main.bound { margin-top: 7px; }
   .pass { scroll-margin-top: 179px; }
   main:has(#window.extended) .pass { scroll-margin-top: 208px; }
+}
+/* Keep card sizes near the native detail available in the sprite sheet. */
+@media (max-width: 500px) {
+  #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 363px) {
   .stripe { font-size: 15px; gap: 3px; }

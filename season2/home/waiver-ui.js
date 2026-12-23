@@ -30,30 +30,11 @@ export function typeIcons(types) {
   return group;
 }
 
-const enamels = {
-  Diamond: ["#065b8e", "#def6ff"],
-  Gold: ["#92520b", "#fff1bf"],
-  Silver: ["#445372", "#e5eaf8"],
-  Bronze: ["#973c16", "#ffe3d4"],
-};
+const tiers = new Set(["Diamond", "Gold", "Silver", "Bronze"]);
 
 export function enamel(tier) {
-  if (!Object.hasOwn(enamels, tier)) return "";
+  if (!tiers.has(tier)) return "";
   return '<svg class="insignia" aria-hidden="true" viewBox="0 0 24 24"><use href="#rank-' + tier + '"/></svg>';
-}
-
-// The little bars below the serial reflect the national Dex number.
-function speciesCode(dexNo) {
-  const bits = "1" + dexNo.toString(2).padStart(11, "0") + "1";
-  let x = 0;
-  let lines = "";
-  for (const bit of bits) {
-    const width = 1 + Number(bit);
-    lines += "M" + x + " 0h" + width + "v6h-" + width + "z";
-    x += width + 1;
-  }
-  return '<svg class="code" viewBox="0 0 ' + (x - 1) +
-    ' 6" preserveAspectRatio="none"><path fill="currentColor" d="' + lines + '"/></svg>';
 }
 
 // Midtone and edge ink for each of the two sweeps on the printed ticket.
@@ -89,19 +70,20 @@ function illustration(row, pokemon) {
   }
   art.innerHTML = '<svg class="print" viewBox="0 0 100 74"><use href="#ticket-print"/></svg>';
 
-  const [left, top, width, center, contact, airborne] = framing[row.id] || [18, 5, 64, 50, 34, 0];
+  // Align by the visible center and either the feet or the airborne center.
+  // At the native tile limit the anchor stays fixed as the card grows.
+  const [size, center, anchor, shift, foot, contact, airborne] =
+    framing[row.id] || [48, 50, 98, 0, 0, 55, 0];
+  art.style.setProperty("--tile", "min(128px, " + size + "cqw)");
   const shadow = element("span", airborne ? "contact airborne" : "contact");
-  shadow.style.left = center + "cqw";
-  shadow.style.width = contact * 1.25 + "cqw";
+  const x = (50 + shift) + "%";
+  shadow.style.left = "calc(" + x + " + var(--tile) * " + foot + ")";
+  shadow.style.width = "calc(var(--tile) * " + contact + " / 100)";
   const sprite = portrait(pokemon);
-  sprite.style.left = left + "cqw";
-  sprite.style.top = top + "cqw";
-  sprite.style.width = width + "cqw";
-
-  const serial = element("span", "index");
-  serial.append(element("span", "", "#" + String(row.dex).padStart(4, "0")));
-  serial.insertAdjacentHTML("beforeend", speciesCode(row.dex));
-  art.append(shadow, sprite, serial);
+  const y = airborne ? "41cqw" : "68.5cqw";
+  sprite.style.left = "calc(" + x + " - var(--tile) * " + center + " / 100)";
+  sprite.style.top = "calc(" + y + " - var(--tile) * " + anchor + " / 100)";
+  art.append(shadow, sprite);
   if (row.megaForms.length) {
     const seal = new Image(22, 22);
     seal.className = "seal";
@@ -125,22 +107,19 @@ export function pokemonCard(row, pokemon, pricing, onDetails) {
   const ticket = element("span", "ticket");
   const caption = element("span", "cap");
   caption.append(nameplate(row.name));
-  const stub = element("span", "stub");
-  const [ink, paper] = enamels[tier] || enamels.Silver;
-  stub.style.setProperty("--stub", paper);
-  stub.style.setProperty("--tint", ink);
-  const rank = element("span", "tier", tier || "Pending");
-  if (enamels[tier]) rank.insertAdjacentHTML("afterbegin", enamel(tier));
-  stub.append(rank, fare(points));
-  ticket.append(illustration(row, pokemon), caption, typeIcons(pokemon.types), stub);
+  const value = element("span", "value");
+  value.title = (tier || "Pending") + " tier";
+  value.insertAdjacentHTML("afterbegin", enamel(tier));
+  value.append(fare(points));
+  ticket.append(illustration(row, pokemon), value, caption, typeIcons(pokemon.types));
   inspect.append(ticket);
-  const label = [row.name, "No. " + row.dex, ...pokemon.types, tier,
+  const label = [row.name, ...pokemon.types, (tier || "Pending") + " tier",
     points == null ? "Price pending" : points + (points === 1 ? " point" : " points")];
   if (row.megaForms.length) label.push("Mega eligible");
   if (row.conditional) {
     const note = row.points + " solo · " + row.conditional.points + " with Tatsugiri";
     label.push(note);
-    inspect.append(element("span", "con", note));
+    ticket.append(element("span", "con", note));
   }
   inspect.setAttribute("aria-label", label.join(", "));
   card.append(inspect);

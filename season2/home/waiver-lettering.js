@@ -118,8 +118,8 @@ export function fare(points) {
   }
   const unit = points === 1 ? "PT" : "PTS";
   const amount = line(String(points), 1.25);
-  const letters = line(unit, 1.55);
-  const start = amount.width + 3.05;
+  const letters = line(unit, 1.3);
+  const start = amount.width + 2.55;
   const svg = stamp(points + " " + unit, start + letters.width * .67, 10);
   svg.insertAdjacentHTML("beforeend", amount.paths +
     '<g transform="translate(' + start + ' 2.05) scale(.67)">' + letters.paths + '</g>');
