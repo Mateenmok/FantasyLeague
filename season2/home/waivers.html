@@ -3,74 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0d2053">
+  <meta name="theme-color" content="#113fa9">
   <title>Waivers | PokéLeague · Season 2</title>
   <link rel="icon" href="../images/favicon.webp" type="image/webp">
   <link rel="preload" as="font" type="font/woff2" href="fonts/jersey-10.woff2" crossorigin>
   <link rel="preload" as="image" href="../images/sprites/ohko-md.png">
-  <link rel="stylesheet" href="home.css">
+  <link rel="preload" as="image" href="images/waiver-harbor.png">
   <link rel="stylesheet" href="waivers.css">
   <link rel="stylesheet" href="waiver-details.css">
+  <link rel="stylesheet" href="waiver-ticket.css">
   <script defer src="trainers.js"></script>
   <script type="module" src="waivers.js"></script>
 </head>
 <body>
-  <header class="bay">
-    <div class="wrap">
-      <div class="season-header">
-        <a href="./">League Card</a>
-        <span class="season-caption">
-          <svg role="img" aria-label="Season 2 · Corporate Clash" viewBox="0 0 372 10">
-            <use href="../blue-hour.svg#subtitle"/>
-          </svg>
-        </span>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <defs>
+   <!-- The two sides of the ticket meet along a half-turn symmetric curve.
+        A single ink on both sides produces the mono-type edition. -->
+   <radialGradient id="center-light" cx=".5" cy=".57" r=".6">
+    <stop stop-color="#fff" stop-opacity=".76"/>
+    <stop offset=".68" stop-color="#f0faff" stop-opacity=".26"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+   </radialGradient>
+   <symbol id="ticket-print" viewBox="0 0 100 74">
+    <path fill="var(--first)" d="M0 0H100V70H0Z"/>
+    <path fill="var(--second)" d="M0 72C34 20 66 52 100 0V72Z"/>
+    <path fill="var(--first-edge)" d="M0 0H81C47 27 23 17 0 48Z"/>
+    <path fill="var(--second-edge)" d="M100 72H19C53 45 77 55 100 24Z"/>
+    <path fill="#fff" opacity=".32" d="M0 72C32 13 68 59 100 0C76 64 24 8 0 72Z"/>
+    <path fill="url(#center-light)" d="M0 0H100V71H0Z"/>
+    <path d="M0 54C28 15 53 31 88 0M12 72C47 41 72 57 100 18"
+          fill="none" stroke="white" stroke-width=".55" opacity=".65"/>
+    <path d="M0 64Q50 49 100 64V71H0Z" fill="white" opacity=".32"/>
+    <path d="M0 69Q50 55 100 69V74H0Z" fill="var(--paper)"/>
+   </symbol>
+   <symbol id="rank-Diamond" viewBox="0 0 24 24">
+    <path d="M1 9 6 3H18L23 9 12 22Z" fill="#0875a8"/>
+    <path d="M2.7 9 6.6 4.6H17.4L21.3 9Z" fill="#89f5ff"/>
+    <path d="M2.7 9H21.3L12 19.8Z" fill="#299fe8"/>
+    <path d="M8.2 9 12 4.4 15.8 9 12 19.8Z" fill="#85e6ff"/>
+    <path d="M6.6 4.6H12L8.2 9H2.7ZM8.2 9H15.8L12 13Z" fill="#faffff"/>
+    <path d="M15.8 9H21.3L12 19.8Z" fill="#1c6abb"/>
+   </symbol>
+   <symbol id="rank-Gold" viewBox="0 0 24 24">
+    <path d="M1 6 7 10 12 3 17 10 23 6 20 20H4Z" fill="#a35404" stroke="#a35404" stroke-linejoin="round"/>
+    <path d="M3 9 8 12 12 5 17 12 21 9 19.3 16H4.7Z" fill="#ffcd34"/>
+    <path d="M3 9 8 12 12 5 11 14 4 14" fill="#ffed94"/>
+    <path d="M12 10 14 13 12 16 10 13Z" fill="#ef7900"/>
+    <path d="M5 18H19" stroke="#ffe27b" stroke-width="2"/>
+   </symbol>
+   <symbol id="rank-Silver" viewBox="0 0 24 24">
+    <path d="M12 1 22 6V15L12 23 2 15V6Z" fill="#505d7d"/>
+    <path d="M12 3 20 7V14L12 20 4 14V7Z" fill="#b8cae3"/>
+    <path d="M12 3V20L4 14V7Z" fill="#fff"/>
+    <path d="M6 9 12 6 18 9V12L12 9 6 12Z" fill="#94a6bd"/>
+    <path d="M6 13 12 10 18 13 12 17Z" fill="#8494ab"/>
+   </symbol>
+   <symbol id="rank-Bronze" viewBox="0 0 24 24">
+    <path d="M8 2H16L22 8V16L16 22H8L2 16V8Z" fill="#9c431e"/>
+    <path d="M8.7 4H15L20 9V15L15 20H9L4 15V9Z" fill="#e78550"/>
+    <path d="M9 4H15L18 7 7 18 4 15V9Z" fill="#ffc590"/>
+    <circle cx="12" cy="12" r="5.6" fill="#b65626"/>
+    <circle cx="12" cy="12" r="4.3" fill="#f89957"/>
+   </symbol>
+   <symbol id="waivers" viewBox="0 0 476 94">
+    <g transform="translate(25 2) skewX(-13)" fill="#fffaf0" fill-rule="evenodd">
+     <path d="M-3 3H24L27 60 48 3H70L74 60 93 3H120L83 88H57L53 38 33 88H7Z"/>
+     <path d="M176 22V88H153V80Q145 90 132 90C114 90 104 74 106 54C108 34 120 20 139 20Q151 20 156 29L157 22ZM142 40C134 40 129 46 129 56C129 65 134 70 141 70C148 70 154 63 154 53Q154 40 142 40Z"/>
+     <path d="M184 22H207V88H184Z"/>
+     <path fill="#ff503b" d="M184 15V0H217L202 15Z"/>
+     <path d="M211 22H236L247 63L259 22H283L256 88H231Z"/>
+     <path d="M342 59H299C300 68 306 72 316 72Q328 72 338 66V83Q328 90 312 90C290 90 276 78 276 56C276 34 291 20 312 20C336 20 345 36 342 59ZM299 47H321Q320 37 311 37Q303 37 299 47Z"/>
+     <path d="M348 22H370V34Q377 18 396 21L393 44Q371 41 371 60V88H348Z"/>
+     <path d="M451 25V43Q442 37 429 37Q420 37 420 41C420 48 454 43 454 66C454 82 441 90 422 90Q406 90 394 84V65Q406 72 421 72Q430 72 430 68C430 61 397 66 397 44C397 26 413 20 429 20Q442 20 451 25Z"/>
+    </g>
+   </symbol>
+   <symbol id="glass" viewBox="0 0 24 24"><path d="M2 9a7.5 7.5 0 1 0 15 0 7.5 7.5 0 1 0-15 0Zm13 6 6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+   <symbol id="clock" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5 18M3 4v6h6M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2" stroke="currentColor"/></symbol>
+   <symbol id="players" viewBox="0 0 24 24"><path d="M2 4H7V9H2ZM9.5 4H14.5V9H9.5ZM17 4H22V9H17ZM2 12H7V17H2ZM9.5 12H14.5V17H9.5ZM17 12H22V17H17Z" fill="currentColor" transform="translate(0 1)"/></symbol>
+   <symbol id="down" viewBox="0 0 10 6"><path d="M0 0H10L5 6Z" fill="currentColor"/></symbol>
+   <symbol id="by" viewBox="0 0 24 24"><path d="M2 5h12M2 11h9M2 17h6M18 4v15m-4-4 4 4 4-4" stroke-linecap="square" stroke-linejoin="miter" fill="none" stroke-width="2.4" stroke="currentColor"/></symbol>
+   <symbol id="back" viewBox="0 0 20 20"><path d="m9 2-8 8 8 8m-7-8h17" stroke="currentColor" stroke-width="2.4" fill="none"/></symbol>
+  </defs>
+  </svg>
+  <div class="lagoon" aria-hidden="true"></div>
+  <div class="shore" aria-hidden="true"></div>
+  <header class="panorama">
+    <nav class="upper" aria-label="League">
+      <div class="navline bound">
+        <a id="trainer" href="./" aria-label="League Card">
+          <svg class="icon" aria-hidden="true"><use href="#back"/></svg>
+          <svg class="brand" viewBox="0 0 1122 206" aria-hidden="true"><use href="../blue-hour.svg#wordmark"/></svg>
+          <span>League Card</span>
+        </a>
+        <span class="mini">REG. M-D</span>
+        <div class="accounts">
+          <button id="roster" aria-haspopup="dialog" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#players"/></svg>
+            My roster <span></span>
+          </button>
+          <button id="history" aria-haspopup="dialog" aria-label="Transaction log" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#clock"/></svg>
+            <span>Transaction log</span>
+          </button>
+        </div>
       </div>
-      <div class="title-line"><h1>Waivers</h1><span>Reg. M-D</span></div>
+    </nav>
+    <div class="headline">
+      <h1><svg role="img" aria-label="Waivers" viewBox="0 0 476 94"><use href="#waivers"/></svg></h1>
+      <svg class="sub" role="img" aria-label="Season 2 · Corporate Clash" viewBox="0 0 372 10">
+        <use href="../blue-hour.svg#subtitle"/>
+      </svg>
     </div>
   </header>
-  <main class="wrap">
-    <div class="team-bar">
-      <span id="window" role="status">Checking availability…</span>
-      <div class="team-actions">
-        <button id="roster" aria-haspopup="dialog" disabled>My roster <span></span></button>
-        <button id="history" aria-haspopup="dialog" disabled>Transaction log</button>
-      </div>
-    </div>
-    <form id="filters" role="search">
-      <label class="query">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
-          <circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/>
-        </svg>
-        <input type="search" name="query" aria-label="Search Pokémon, moves, abilities, types, tiers or points"
-               placeholder="Search Pokémon, moves, abilities…" autocomplete="off">
-      </label>
-      <div class="tiers" role="group" aria-label="Filter by tier">
-        <button type="button" data-tier="" aria-pressed="true">All tiers</button>
-        <button type="button" data-tier="Diamond" aria-pressed="false">Diamond</button>
-        <button type="button" data-tier="Gold" aria-pressed="false">Gold</button>
-        <button type="button" data-tier="Silver" aria-pressed="false">Silver</button>
-        <button type="button" data-tier="Bronze" aria-pressed="false">Bronze</button>
-      </div>
-      <div class="filter-line">
-        <span id="count" role="status">Loading Pokémon…</span>
-        <button type="reset" hidden>Reset</button>
-        <div class="selects">
-          <select name="type" aria-label="Pokémon type"><option value="">All types</option></select>
-          <select name="points" aria-label="Point value"><option value="">All points</option></select>
-          <button type="button" id="mega" aria-pressed="false" title="Has a Mega Evolution">
-            <img src="../images/icons/mega-evolution-v2.webp" alt="" width="19" height="19"> Mega
+  <main class="bound">
+    <form id="filters" role="search" autocomplete="off">
+      <div class="filter-bar">
+        <label class="find">
+          <svg class="icon" aria-hidden="true"><use href="#glass"/></svg>
+          <input type="search" id="query" name="query" aria-label="Search Pokémon, moves, abilities, types, tiers or points"
+                 aria-keyshortcuts="/" placeholder="Search Pokémon, moves, abilities…">
+        </label>
+        <div class="ranks" role="group" aria-label="Filter by tier">
+          <button type="button" data-tier="" aria-pressed="true" aria-label="All tiers">All<span>tiers</span></button>
+          <button type="button" data-tier="Diamond" aria-pressed="false">Diamond</button>
+          <button type="button" data-tier="Gold" aria-pressed="false">Gold</button>
+          <button type="button" data-tier="Silver" aria-pressed="false">Silver</button>
+          <button type="button" data-tier="Bronze" aria-pressed="false">Bronze</button>
+        </div>
+        <div class="options">
+          <label class="choose">
+            <select name="type" id="type" aria-label="Pokémon type"><option value="">All types</option></select>
+            <span aria-hidden="true">All types</span><svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
+          <label class="choose">
+            <select name="points" id="points" aria-label="Point value"><option value="">All points</option></select>
+            <span aria-hidden="true">All points</span><svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
+          <button id="mega" type="button" aria-pressed="false" aria-label="Has a Mega Evolution" title="Has a Mega Evolution">
+            <img src="../images/icons/mega-evolution-v2.webp" width="19" height="19" alt=""> Mega
           </button>
-          <select name="sort" aria-label="Sort Pokémon">
+        </div>
+      </div>
+      <div class="stripe">
+        <div class="pool-left">
+          <span class="reg">REG. M-D</span>
+          <span id="count" role="status">Loading…</span>
+          <button id="reset" type="reset" hidden>Reset</button>
+        </div>
+        <span id="window" role="status">Checking…</span>
+        <label class="choose ordering">
+          <select id="sort" name="sort" aria-label="Sort Pokémon">
             <option value="high">Points ↓</option>
             <option value="low">Points ↑</option>
             <option value="name">Name A–Z</option>
             <option value="dex">Dex no.</option>
+            <option value="mix">Showcase</option>
           </select>
-        </div>
+          <svg class="icon" aria-hidden="true"><use href="#by"/></svg>
+          <span aria-hidden="true">Points ↓</span><svg aria-hidden="true"><use href="#down"/></svg>
+        </label>
       </div>
     </form>
     <section id="grid" aria-label="Pokémon"></section>
-    <p id="empty" hidden>No matches. Try another search or reset the filters.</p>
+    <div id="empty" hidden>
+      <p>No Pokémon match this selection.</p>
+      <button type="reset" form="filters">Reset filters</button>
+    </div>
     <noscript>Enable JavaScript to browse Season 2 Waivers.</noscript>
   </main>
   <dialog id="panel" aria-labelledby="panel-title">

@@ -1,0 +1,126 @@
+/* Ticket measurements use a 100-unit grid set by the width of .pass. */
+.ticket {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 131cqw;
+  border-radius: 5cqw;
+  overflow: hidden;
+  background: var(--paper);
+  color: #12275a;
+  mask:
+    radial-gradient(circle 3.6cqw at 0 106cqw, transparent calc(100% - .35px), black calc(100% + .35px)) left/51% 100% no-repeat,
+    radial-gradient(circle 3.6cqw at 100% 106cqw, transparent calc(100% - .35px), black calc(100% + .35px)) right/51% 100% no-repeat;
+}
+
+/* The arch at the lower edge of the printed field runs behind the feet. */
+.illustration {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 74cqw;
+  overflow: hidden;
+}
+.illustration .print { width: 100%; height: 100%; }
+.illustration .portrait {
+  position: absolute;
+  filter: drop-shadow(.4cqw 1.2cqw .45cqw #09154236);
+}
+.contact {
+  position: absolute;
+  top: 68.6cqw;
+  height: 6.5cqw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--second-edge) 32%, transparent) 15%, transparent 100%);
+}
+.contact.airborne { opacity: .58; height: 5cqw; }
+.index {
+  position: absolute;
+  top: 4cqw;
+  left: 5cqw;
+  display: grid;
+  justify-items: start;
+  gap: .9cqw;
+  color: #fff;
+  font: 400 9.25cqw/.83 var(--pixel);
+  letter-spacing: .04em;
+  text-shadow: 0 .45cqw #0a174748;
+}
+.index .code { width: 18cqw; height: 2.3cqw; opacity: .85; }
+.seal {
+  position: absolute;
+  right: 5cqw;
+  top: 4.6cqw;
+  width: 12.6cqw;
+  height: 12.6cqw;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .85cqw white, 0 1cqw 1.6cqw #11194933;
+}
+.ticket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.1cqw #ffffffef;
+  pointer-events: none;
+}
+
+/* Names and prices share the same cut-pixel alphabet. Only names can
+   tighten to fit the long regional forms on a single line. */
+.stamp {
+  fill: currentColor;
+  fill-rule: evenodd;
+  transform: skewX(-5deg);
+}
+.cap {
+  position: absolute;
+  inset: 74.8cqw 0 auto;
+  height: 14cqw;
+  display: grid;
+  place-items: center;
+  font: 400 13cqw/1 var(--pixel);
+}
+.cap .stamp {
+  width: min(91cqw, calc(var(--units) * .955cqw));
+  height: calc(12.65cqw * (.58 + .42 * var(--fit)));
+}
+.ticket .type-icons {
+  position: absolute;
+  inset: 89.6cqw 0 auto;
+  font: 400 10.25cqw/1 var(--pixel);
+  color: #304474;
+  letter-spacing: .01em;
+}
+.ticket .type-icons img { width: 8.6cqw; height: 8.6cqw; }
+.stub {
+  position: absolute;
+  inset: 106cqw 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6cqw;
+  background: var(--stub);
+  color: var(--tint);
+}
+.stub::before {
+  content: "";
+  position: absolute;
+  inset: -.5cqw 4cqw auto;
+  height: 1cqw;
+  background: radial-gradient(circle, #47639488 .47cqw, transparent .54cqw) center/2.7cqw 1cqw;
+}
+.tier, .cost { display: flex; align-items: center; font: 400 11cqw/1 var(--pixel); }
+.tier { gap: 2.4cqw; }
+.tier .insignia { width: 12.1cqw; height: 12.1cqw; }
+.cost { color: #102355; padding-inline: .55cqw; }
+.cost .stamp { width: calc(var(--units) * .967cqw); height: 9.85cqw; }
+.con {
+  display: block;
+  color: #f6fcff;
+  background: #183474;
+  padding: 1.6cqw 0 2.3cqw;
+  border-radius: 0 0 4cqw 4cqw;
+  font: 400 9.8cqw/1.4 var(--pixel);
+}

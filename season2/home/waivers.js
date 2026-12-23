@@ -1,6 +1,6 @@
 import { loadPool, loadDex, readWaivers } from "./waiver-api.js";
 import { buildIndex, search, openWindow, pickupOptions } from "./waiver-rules.js";
-import { element, pokemonCard } from "./waiver-ui.js";
+import { element, pokemonCard, enamel } from "./waiver-ui.js";
 import { createPanel } from "./waiver-panel.js";
 import { showDetails } from "./waiver-details.js";
 
@@ -11,12 +11,20 @@ const grid = find("#grid");
 const status = find("#window");
 const count = find("#count");
 
+// An optional sampler across the types and tiers. Ownership and search always
+// apply first, then the rest of the available pool stays in points order.
+const showcase = new Map([
+  "charizard", "umbreon", "ninetalesalola", "gengar", "rillaboom", "pikachu",
+  "garchomp", "azumarill", "typhlosionhisui", "beedrill", "ditto", "metagross",
+  "heracross", "tyranitar", "dondozo", "decidueyehisui", "scizor", "avalugghisui",
+].map((id, index) => [id, index]));
+
 if (!trainer) {
   location.replace("../");
 } else {
   start().catch(error => {
     console.error(error);
-    count.textContent = "Couldn’t load Pokémon. Reload to try again.";
+    count.textContent = "Reload to retry";
     status.textContent = "Waivers unavailable";
   });
 }
@@ -27,11 +35,29 @@ function windowMessage(state) {
   const format = time => new Date(time).toLocaleString(undefined, {
     month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
   });
-  if (!settings.startAt) return "Pickups closed · No window scheduled";
+  if (!settings.startAt) return "Pickups closed";
   if (Date.parse(serverTime) < Date.parse(settings.startAt)) return "Pickups open " + format(settings.startAt);
   if (!openWindow(state)) return "Pickups closed " + format(settings.endAt);
   const usage = state.managerConfigured ? allowance.used + "/" + allowance.limit + " weekly pickups used" : "View only";
   return "Open until " + format(settings.endAt) + " · " + usage;
+}
+
+function gridNavigation(event) {
+  if (event.altKey || event.ctrlKey || event.metaKey || find("dialog[open]")) return;
+  if (event.key === "/" && event.target !== form.elements.query) {
+    event.preventDefault();
+    form.elements.query.focus();
+    return;
+  }
+  const current = event.target.closest(".pass");
+  if (!current || !event.key.startsWith("Arrow")) return;
+  const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: columns, ArrowUp: -columns }[event.key];
+  const next = grid.children[Array.from(grid.children).indexOf(current) + step];
+  if (!next) return;
+  event.preventDefault();
+  next.querySelector("button").focus({ preventScroll: true });
+  next.scrollIntoView({ block: "nearest" });
 }
 
 async function start() {
@@ -39,10 +65,13 @@ async function start() {
   const [{ pool }, dex] = await Promise.all([loadPool(), loadDex()]);
   const index = buildIndex(pool, dex);
   const byId = new Map(pool.map(row => [row.id, row]));
+  // Avoid rebuilding the printed SVG lettering on every keystroke. Keep
+  // availability and transaction controls outside the cached presentation.
+  const tickets = new Map();
   const controls = form.elements;
   const tiers = [...form.querySelectorAll("[data-tier]")];
   const mega = find("#mega");
-  const reset = find("button[type=reset]");
+  const reset = find("#reset");
   let tier = "";
   let state = null;
   let request = 0;
@@ -61,6 +90,9 @@ async function start() {
   });
   find("#roster").onclick = panel.showRoster;
   find("#history").onclick = panel.showHistory;
+  for (const button of tiers) {
+    if (button.dataset.tier) button.insertAdjacentHTML("afterbegin", enamel(button.dataset.tier));
+  }
   const types = new Set(index.flatMap(entry => entry.types));
   for (const type of [...types].sort()) controls.type.add(new Option(type, type));
   const values = new Set(pool.map(row => row.points).filter(Number.isFinite));
@@ -73,19 +105,44 @@ async function start() {
     for (const button of tiers) button.setAttribute("aria-pressed", button.dataset.tier === tier);
   }
 
+  function inspect(row, pricing, initialForm) {
+    showDetails(row, dex, pricing, initialForm);
+    // Carry exact move searches into the Move Dex on the matching form.
+    const term = controls.query.value.trim().toLowerCase();
+    const move = term && dex.pokemon[initialForm].moves.find(name => name.toLowerCase() === term);
+    if (!move) return;
+    const searchMoves = find(".wd-filters input");
+    searchMoves.value = move;
+    searchMoves.dispatchEvent(new Event("input"));
+    if (matchMedia("(max-width: 760px)").matches) find(".wd-tools").scrollIntoView({ block: "start" });
+  }
+
   function render() {
     const filters = { ...Object.fromEntries(new FormData(form)), tier, mega: mega.getAttribute("aria-pressed") === "true" };
     const roster = state?.rosters[id] || [];
     const owned = new Set(Object.values(state?.rosters || {}).flat());
     const matches = search(index, filters, owned, roster);
+    if (filters.sort === "mix") {
+      const rank = item => showcase.get(item.row.id) ?? showcase.size;
+      matches.sort((a, b) => rank(a) - rank(b));
+    }
     reset.hidden = !tier && !filters.query && !filters.type && !filters.points && !filters.mega && filters.sort === "high";
-    for (const select of form.querySelectorAll("select")) select.classList.toggle("active", select.selectedIndex !== 0);
+    for (const select of form.querySelectorAll("select")) {
+      select.parentElement.querySelector("span").textContent = select.selectedOptions[0].textContent;
+      select.parentElement.classList.toggle("chosen", select.selectedIndex !== 0);
+    }
     count.textContent = matches.length + (state ? " available" : " Pokémon");
     find("#empty").hidden = Boolean(matches.length);
     const cards = document.createDocumentFragment();
     const active = openWindow(state) && state.managerConfigured;
     for (const { row, pricing, initialForm } of matches) {
-      const card = pokemonCard(row, dex.pokemon[row.forms[0]], pricing, () => showDetails(row, dex, pricing, initialForm));
+      const cached = tickets.get(row.id);
+      let card = cached?.card;
+      if (!cached || cached.pricing !== pricing || cached.initialForm !== initialForm) {
+        card = pokemonCard(row, dex.pokemon[row.forms[0]], pricing, () => inspect(row, pricing, initialForm));
+        tickets.set(row.id, { card, initialForm, pricing });
+      }
+      card.querySelector(".pickup")?.remove();
       if (active) {
         const options = pickupOptions(byId, state, id, row.id);
         const capped = state.allowance.used >= state.allowance.limit;
@@ -105,6 +162,8 @@ async function start() {
   function update(next) {
     state = next;
     status.textContent = windowMessage(state);
+    if (state && !state.settings.startAt) status.append(element("span", "schedule", " · No window scheduled"));
+    status.classList.toggle("extended", !state || Boolean(state.settings.startAt));
     status.classList.toggle("open", openWindow(state));
     find("#roster").disabled = find("#history").disabled = !state;
     find("#roster span").textContent = state ? state.rosters[id].length + "/" + state.settings.rosterCap : "";
@@ -133,22 +192,33 @@ async function start() {
     if (token === request) update(latest);
   }
 
+  function filterChanged() {
+    render();
+    if (window.scrollY > form.parentElement.offsetTop) window.scrollTo(0, form.parentElement.offsetTop);
+  }
+
+  function stick() {
+    form.classList.toggle("pinned", window.scrollY >= form.parentElement.offsetTop - 1);
+  }
+  window.addEventListener("scroll", stick, { passive: true });
+  window.addEventListener("resize", stick);
+  stick();
+  document.addEventListener("keydown", gridNavigation);
   form.onsubmit = event => event.preventDefault();
-  form.oninput = render;
+  form.oninput = filterChanged;
   for (const button of tiers) button.onclick = () => {
     selectTier(button.dataset.tier);
-    render();
+    filterChanged();
   };
   mega.onclick = () => {
     mega.setAttribute("aria-pressed", mega.getAttribute("aria-pressed") !== "true");
-    render();
+    filterChanged();
   };
-  reset.onclick = event => {
-    event.preventDefault();
-    form.reset();
+  form.onreset = () => {
     selectTier("");
     mega.setAttribute("aria-pressed", "false");
-    render();
+    // The browser restores native select and search values after this event.
+    requestAnimationFrame(filterChanged);
     controls.query.focus({ preventScroll: true });
   };
   render();
