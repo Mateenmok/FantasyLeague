@@ -74,7 +74,9 @@ function illustration(row, pokemon) {
   // At the native tile limit the anchor stays fixed as the card grows.
   const [size, center, anchor, shift, foot, contact, hoverY] =
     framing[row.id] || [48, 50, 98, 0, 0, 55, 0];
-  art.style.setProperty("--tile", "min(128px, " + size + "cqw)");
+  // Above a 200px card, stop dense poses growing past lighter sprites
+  // that have already reached their native 128px tile size.
+  art.style.setProperty("--tile", "min(128px, " + size + "cqw, " + size * 2 + "px)");
   const shadow = element("span", hoverY ? "contact airborne" : "contact");
   const x = (50 + shift) + "%";
   shadow.style.left = "calc(" + x + " + var(--tile) * " + foot + ")";
