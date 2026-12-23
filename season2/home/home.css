@@ -109,7 +109,10 @@ body::before {
   container-type: inline-size;
   perspective: 1400px;
   color: var(--ink);
+  text-transform: uppercase;
 }
+
+.league-card button { text-transform: inherit; }
 
 .card-sides {
   display: grid;
@@ -171,7 +174,6 @@ body::before {
   align-items: center;
   font: 5.5cqw/1 var(--pixel);
   letter-spacing: .045em;
-  text-transform: uppercase;
 }
 
 .season-number b {
@@ -240,25 +242,14 @@ body::before {
 .honor svg { width: .88em; flex: none; }
 
 .trainer-name {
-  font: calc(15cqw * var(--name-scale))/1 var(--pixel);
+  font-size: calc(17.5cqw * var(--name-scale));
+  font-weight: 400;
+  line-height: .84;
+  letter-spacing: .02em;
   overflow-wrap: anywhere;
 }
 
-.trainer-name .stamp {
-  display: block;
-  fill: currentColor;
-  fill-rule: evenodd;
-  transform: skewX(-5deg);
-  width: min(86cqw, calc(var(--units) * 1.06cqw));
-  height: calc(14cqw * var(--fit));
-  margin-bottom: -1.7cqw;
-}
-
-/* Allow for the slanted edges and the lettering's built-in descender space. */
-.identity .trainer-name { padding-inline: .75cqw; }
-.identity .stamp { transform: translateY(.8cqw) skewX(-5deg); }
-
-.company { font-size: max(17px, 7.4cqw); line-height: 1; text-wrap: balance; }
+.company { font-size: max(17px, 6.6cqw); line-height: 1; text-wrap: balance; }
 .role { color: var(--company-color); letter-spacing: .035em; }
 .slash { color: #90929a; margin: 0 .12em; }
 
@@ -328,11 +319,6 @@ body::before {
 .back-id { display: flex; align-items: center; gap: 4cqw; }
 .back-id .logo { width: 22cqw; }
 .back-id .trainer-name { font-size: calc(11cqw * var(--name-scale)); }
-.back-id .trainer-name .stamp {
-  width: min(56cqw, calc(var(--units) * .7cqw));
-  height: calc(9.2cqw * var(--fit));
-  margin-bottom: 1cqw;
-}
 .back-id .company { font-size: 5.7cqw; }
 
 .record > div {
@@ -350,11 +336,10 @@ body::before {
   margin-bottom: 2cqw;
   color: var(--subtext);
   font: max(15px, 5cqw)/1.1 var(--pixel);
-  text-transform: uppercase;
   letter-spacing: .07em;
 }
-.blurb, .career ul { font: max(15px, 4.2cqw)/1.35 Arial, sans-serif; }
-.blurb { min-height: 2.7em; }
+.blurb, .career ul { font-size: max(18px, 5.1cqw); line-height: 1.1; letter-spacing: .01em; }
+.blurb { min-height: 2.2em; text-wrap: pretty; }
 .career ul, .roster ul { padding-left: 1.2em; }
 
 .roster {
@@ -406,9 +391,11 @@ body::before {
   .season-home { padding-block: 6px; grid-template-columns: minmax(0, 300px) minmax(200px, 264px); }
   .league-card { width: min(300px, calc(72svh - 48px)); }
   .card-print { min-height: 128cqw; }
-  .card-commands { font-size: clamp(14px, 7.5cqw, 20px); }
+  .honor { font-size: max(13px, 5.6cqw); }
+  .identity .company { font-size: max(15px, 6.6cqw); }
+  .card-commands { font-size: clamp(14px, 6.6cqw, 20px); }
   .career { gap: 2cqw; }
-  .blurb, .career ul { font-size: 13px; }
+  .blurb, .career ul { font-size: 14px; }
 }
 
 /* On narrow landscape phones the return link fits above the menu. */
