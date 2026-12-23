@@ -16,9 +16,9 @@
       title: "Season 0 Champion",
       seasons: [
         { season: 0, team: "Smear Squad", placement: "1st" },
-        { season: 1, team: "Boston Eeltics", placement: null },
+        { season: 1, team: "Boston Eeltics", placement: "3rd" },
       ],
-      bestKnownFor: null,
+      bestKnownFor: "Masterful strategies, such as Air Balloon Torkoal or No Moves Scolipede",
       achievements: [],
     },
   ];
