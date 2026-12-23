@@ -15,37 +15,54 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #14244a;
-  --ink: #f2f6ff;
-  --cream: #101e40;
-  --subtext: #c4d7ff;
-  --line: #41577e;
-  --control: #1a2e58;
+  --paper: #202126;
+  --ink: #f6f6f8;
+  --cream: #191a1e;
+  --subtext: #caced6;
+  --line: #474950;
+  --control: #292b30;
+  --raised: #36383f;
+  --selected: #4b4e57;
+  --edge: #60636c;
+  --recess: #141518;
   background: #050f2d;
 }
 [data-theme="dark"] .lagoon {
   background: linear-gradient(180deg, #102559, #0a1b4c 40%, #051132 80%);
 }
 [data-theme="dark"] .lagoon::after { opacity: .23; }
-[data-theme="dark"] .upper { background-color: #08173ede; }
 [data-theme="dark"] .shore { filter: brightness(.78); }
-[data-theme="dark"] #filters.pinned::before { background: #081637e8; }
+
+[data-theme="dark"] .upper {
+  background-color: var(--recess);
+  box-shadow: 0 1px 0 var(--line);
+}
+[data-theme="dark"] #filters.pinned::before { background: #141518ed; }
 [data-theme="dark"] .filter-bar {
   color: var(--ink);
-  background: linear-gradient(165deg, #1a3165, #13244c);
-  box-shadow: inset 0 0 0 1px #486ba4, 0 3px #0a173c, 0 6px 12px #030f3770;
+  background: linear-gradient(165deg, var(--control), var(--paper));
+  box-shadow: inset 0 0 0 1px var(--edge), 0 3px var(--recess), 0 6px 12px #10111470;
 }
-[data-theme="dark"] .find .icon { color: #aaceff; }
+[data-theme="dark"] .find .icon { color: var(--subtext); }
 [data-theme="dark"] .find input::placeholder { color: var(--subtext); }
 [data-theme="dark"] .find:focus-within { box-shadow: 0 2px #88cfff; }
 [data-theme="dark"] :is(.ranks, .options) { border-color: var(--line); }
 [data-theme="dark"] :is(.ranks, .options)::before { background: var(--line); }
-[data-theme="dark"] .filter-bar :is(button, .choose):hover { background: #294779; }
-[data-theme="dark"] .filter-bar :is(button[aria-pressed="true"], .choose.chosen) { background: #264fba; }
-[data-theme="dark"] .ticket::after { box-shadow: inset 0 0 0 1.1cqw #6c86ba; }
+[data-theme="dark"] .filter-bar :is(button, .choose):hover { background: var(--raised); }
+[data-theme="dark"] .filter-bar :is(button[aria-pressed="true"], .choose.chosen) {
+  background: var(--selected);
+  box-shadow: inset 0 -2px var(--raised);
+}
+[data-theme="dark"] .filter-bar :is(button:focus-visible, .choose:focus-within) {
+  box-shadow: inset 0 0 0 2px #ee593b;
+}
+
+[data-theme="dark"] .ticket::after { box-shadow: inset 0 0 0 1.1cqw var(--edge); }
+[data-theme="dark"] .value { background: var(--recess); }
 [data-theme="dark"] .ticket :is(.type-icons, .con) { color: var(--subtext); }
 [data-theme="dark"] .contact { background: radial-gradient(ellipse closest-side, #03081ab8, transparent); }
 
+[data-theme="dark"] dialog::backdrop { background: #101114bf; }
 [data-theme="dark"] :is(#panel, dialog.waiver-details, .choose select option) {
   --muted: var(--subtext);
   --rule: var(--line);
@@ -55,18 +72,30 @@
 [data-theme="dark"] :is(#panel-content, .waiver-details) :is(input, select) {
   background: var(--control);
   color: var(--ink);
-  border-color: #6d89b5;
+  border-color: #797d86;
 }
 [data-theme="dark"] :is(#panel-content, .waiver-details) :focus-visible { outline-color: #a6fbff; }
-[data-theme="dark"] :is(#panel-content .action, .wd-strip, #notice:not(:empty)) {
-  background: #1c438e;
+[data-theme="dark"] :is(#panel header, .wd-strip, #notice:not(:empty)) {
+  background: var(--control);
+  border-color: var(--edge);
   color: white;
 }
+[data-theme="dark"] :is(.pickup:enabled, #panel-content .action, .wd-number) {
+  background: var(--raised);
+  border-color: var(--edge);
+}
+[data-theme="dark"] :is(.pickup:enabled, #panel-content .action):hover { background: var(--selected); }
+[data-theme="dark"] .pickup:disabled {
+  background: var(--paper);
+  color: var(--subtext);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.roster-item, .move-item) { border-color: var(--line); }
 [data-theme="dark"] #panel-content small,
 [data-theme="dark"] .waiver-details :is(.wd-bst, .wd-count, .wd-move-name > span:last-child) { color: var(--subtext); }
 [data-theme="dark"] #panel-content .warning { color: #ffad8f; }
 [data-theme="dark"] .waiver-details .wd-identity::before { background: var(--control); }
 [data-theme="dark"] .waiver-details .wd-stats > div::after {
-  background: linear-gradient(to right, #87beff var(--fill), #324974 var(--fill));
+  background: linear-gradient(to right, #87beff var(--fill), var(--raised) var(--fill));
 }
 [data-theme="dark"] .waiver-details .wd-tools { border-color: var(--line); }

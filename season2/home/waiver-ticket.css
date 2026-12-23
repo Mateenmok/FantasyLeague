@@ -40,15 +40,16 @@
   inset: 0 auto auto 0;
   align-items: center;
   height: 16.7cqw;
-  gap: 1.75cqw;
-  padding: .8cqw 3.4cqw 0 3.6cqw;
+  gap: 1.9cqw;
+  padding: 1cqw 3.25cqw 0 3.6cqw;
   background: #102355;
   color: white;
   border-bottom-right-radius: 3.8cqw;
   font: 400 10cqw/1 var(--pixel);
 }
 .value .insignia { width: 11.5cqw; height: 11.5cqw; }
-.cost .stamp { width: calc(var(--units) * .74cqw); height: 8.45cqw; }
+.cost { display: grid; place-items: center; min-width: 7cqw; }
+.cost .stamp { width: calc(var(--units) * .88cqw); height: 9.15cqw; }
 .seal {
   position: absolute;
   right: 5cqw;

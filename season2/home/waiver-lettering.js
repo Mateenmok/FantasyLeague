@@ -107,8 +107,6 @@ export function nameplate(name) {
   return svg;
 }
 
-// Draw both parts as one small-cap price imprint. The unit is optically
-// centered against the numerals and always finishes at the same right edge.
 export function fare(points) {
   const cost = document.createElement("span");
   cost.className = "cost";
@@ -116,13 +114,10 @@ export function fare(points) {
     cost.textContent = "—";
     return cost;
   }
-  const unit = points === 1 ? "PT" : "PTS";
-  const amount = line(String(points), 1.25);
-  const letters = line(unit, 1.3);
-  const start = amount.width + 2.55;
-  const svg = stamp(points + " " + unit, start + letters.width * .67, 10);
-  svg.insertAdjacentHTML("beforeend", amount.paths +
-    '<g transform="translate(' + start + ' 2.05) scale(.67)">' + letters.paths + '</g>');
+  const text = String(points);
+  const { width, paths } = line(text, 1.25);
+  const svg = stamp(text, width, 10);
+  svg.insertAdjacentHTML("beforeend", paths);
   cost.append(svg);
   return cost;
 }
