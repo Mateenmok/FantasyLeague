@@ -56,9 +56,8 @@
                   <span data-title></span>
                 </div>
                 <h1 class="trainer-name" data-name></h1>
-                <p class="company">CEO <span class="slash">/</span> <span data-company></span></p>
+                <p class="company"><span class="role">CEO</span> <span class="slash">/</span> <span data-company></span></p>
               </div>
-              <img class="logo" alt="">
             </div>
           </div>
         </section>
@@ -75,7 +74,7 @@
                 <img class="logo" alt="">
                 <div>
                   <h2 class="trainer-name" data-name></h2>
-                  <p class="company">CEO · <span data-company></span></p>
+                  <p class="company"><span class="role">CEO</span> <span class="slash">/</span> <span data-company></span></p>
                 </div>
               </div>
               <dl class="record"></dl>
@@ -112,12 +111,17 @@
   <template id="card-commands">
     <footer class="card-commands">
       <button type="button" data-flip>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 11V7H4V5H6V3H16V1H18V3H20V5H22V7H20V9H18V11H16V8H7V11ZM22 13V17H20V19H18V21H8V23H6V21H4V19H2V17H4V15H6V13H8V16H17V13Z"/>
         </svg>
         <span>Flip card</span>
       </button>
-      <button type="button" data-roster aria-haspopup="dialog">View roster</button>
+      <button type="button" data-roster aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 5H7V10H2ZM9.5 5H14.5V10H9.5ZM17 5H22V10H17ZM2 13H7V18H2ZM9.5 13H14.5V18H9.5ZM17 13H22V18H17Z"/>
+        </svg>
+        View roster
+      </button>
     </footer>
   </template>
 </body>

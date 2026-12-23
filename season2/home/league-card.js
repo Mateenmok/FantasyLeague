@@ -1,4 +1,5 @@
 import { readWaivers, loadPool } from "./waiver-api.js";
+import { nameplate } from "./waiver-lettering.js";
 
 // Instances own their controls and dialog, so multiple trainers can share the template.
 export function createLeagueCard(trainer) {
@@ -10,7 +11,10 @@ export function createLeagueCard(trainer) {
     card.style.setProperty("--portrait-background", `url("${corporation.portraitBackground}") center`);
   }
   card.style.setProperty("--name-scale", Math.min(1, 7 / name.length));
-  card.querySelectorAll("[data-name]").forEach(el => { el.textContent = name; });
+  card.querySelectorAll("[data-name]").forEach(el => {
+    el.setAttribute("aria-label", name);
+    el.append(nameplate(name));
+  });
   card.querySelectorAll("[data-company]").forEach(el => { el.textContent = corporation.name; });
   card.querySelectorAll(".logo").forEach(img => { img.src = corporation.logo; });
   card.querySelector(".sprite").src = trainer.sprite;
