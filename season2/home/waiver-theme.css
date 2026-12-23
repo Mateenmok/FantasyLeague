@@ -58,7 +58,6 @@
 }
 
 [data-theme="dark"] .ticket::after { box-shadow: inset 0 0 0 1.1cqw var(--edge); }
-[data-theme="dark"] .value { background: var(--recess); }
 [data-theme="dark"] .ticket :is(.type-icons, .con) { color: var(--subtext); }
 [data-theme="dark"] .contact { background: radial-gradient(ellipse closest-side, #03081ab8, transparent); }
 

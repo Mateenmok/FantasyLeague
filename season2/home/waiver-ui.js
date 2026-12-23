@@ -70,17 +70,17 @@ function illustration(row, pokemon) {
   }
   art.innerHTML = '<svg class="print" viewBox="0 0 100 74"><use href="#ticket-print"/></svg>';
 
-  // Align by the visible center and either the feet or the airborne center.
+  // Align by the visible center and either the feet or the hover anchor.
   // At the native tile limit the anchor stays fixed as the card grows.
-  const [size, center, anchor, shift, foot, contact, airborne] =
+  const [size, center, anchor, shift, foot, contact, hoverY] =
     framing[row.id] || [48, 50, 98, 0, 0, 55, 0];
   art.style.setProperty("--tile", "min(128px, " + size + "cqw)");
-  const shadow = element("span", airborne ? "contact airborne" : "contact");
+  const shadow = element("span", hoverY ? "contact airborne" : "contact");
   const x = (50 + shift) + "%";
   shadow.style.left = "calc(" + x + " + var(--tile) * " + foot + ")";
   shadow.style.width = "calc(var(--tile) * " + contact + " / 100)";
   const sprite = portrait(pokemon);
-  const y = airborne ? "41cqw" : "68.5cqw";
+  const y = (hoverY || 68.5) + "cqw";
   sprite.style.left = "calc(" + x + " - var(--tile) * " + center + " / 100)";
   sprite.style.top = "calc(" + y + " - var(--tile) * " + anchor + " / 100)";
   art.append(shadow, sprite);

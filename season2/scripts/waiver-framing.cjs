@@ -61,7 +61,7 @@ function frame(row) {
   const { w, h, top, bottom, mass, center, foot, edges } = measure(pokemon[row.forms[0]].icon);
   const floats = airborne.has(row.id);
   const anchor = floats ? (top + bottom) / 2 : bottom;
-  const y = floats ? 41 : 68.5;
+  // Preserve the existing corner clearances even without the badge backing.
   const priceRight = Math.max(row.points, row.conditional?.points || 0) >= 10 ? 49 : 43.5;
   // The sheet gives smaller species less space in the tile. Preserve some
   // of that difference, balancing height, breadth and ink coverage.
@@ -73,6 +73,11 @@ function frame(row) {
   for (let step = 0; step < 40; step++) {
     const scale = size - step * .006;
     if (best && best.score > scale * tile) break;
+    // Let short airborne silhouettes approach the arch without dropping
+    // tall ones. Floette's thin legs can overlap the arch like a foot.
+    const hoverY = row.id === "floetteeternal" ? 44.5
+      : Math.max(41, Math.min(46, 65 - h * scale / 2));
+    const y = floats ? hoverY : 68.5;
     for (let shift = -5; shift <= 5; shift++) {
       const x = 50 + shift;
       const score = scale * tile - Math.abs(shift) * .73;
@@ -84,15 +89,18 @@ function frame(row) {
         const r = x + (edge.r - center) * scale;
         return (high < 19 && l < priceRight) || (row.megaForms.length && r > 79);
       });
-      if (!blocked) best = { scale, shift, score };
+      if (!blocked) best = { scale, shift, score, y };
     }
   }
   assert(best, row.id + " needs a clear pose");
+  // When the 128px cap kicks in, let the extra space open mostly above
+  // short floaters. Pin their lower quarter instead of their midpoint.
+  const pin = floats && best.y > 41 ? h / 4 : 0;
   const contact = Math.max(24, w * (floats ? .56 : .8));
   const offset = floats ? 0 : (foot - center) * .6 / tile;
   return [
-    best.scale * tile, center / tile * 100, anchor / tile * 100,
-    best.shift, offset, contact / tile * 100, Number(floats)
+    best.scale * tile, center / tile * 100, (anchor + pin) / tile * 100,
+    best.shift, offset, contact / tile * 100, floats ? best.y + pin * best.scale : 0
   ].map(n => Number(n.toFixed(3)));
 }
 
@@ -100,7 +108,8 @@ const lines = pool.map(row => "  " + row.id + ": [" + frame(row).join(", ") + "]
 const output = [
   "// Generated from Champions alpha masks by season2/scripts/waiver-framing.cjs.",
   "// Tile width (% card), optical center & anchor (% tile), horizontal shift",
-  "// (% card), shadow offset (tiles), contact width (% tile), airborne flag.",
+  "// (% card), shadow offset (tiles), contact width (% tile), hover anchor",
+  "// (% card width, zero for grounded poses).",
   "export const framing = {", ...lines, "};", "",
 ].join("\n");
 const dest = path.resolve(__dirname, "../home/waiver-framing.js");
