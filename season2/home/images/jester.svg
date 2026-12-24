@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges">
+  <path fill="#8654d6" d="M2 13V9H3V7H5V6H9V7H11V9H13V17H6V13H5V11H4V13Z"/>
+  <path fill="#c499ff" d="M3 9V7H5V6H9V7H6V8H5V9Z"/>
+  <path fill="#ff427a" d="M8 17V11H9V8H10V6H12V4H14V3H18V5H16V7H15V10H14V17Z"/>
+  <path fill="#ffa1bc" d="M9 12V9H10V7H11V6H12V5H14V4H16V5H14V6H13V7H12V9H11V12Z"/>
+  <path fill="#a071f4" d="M13 17V12H14V10H15V9H17V8H21V9H22V11H23V14H21V12H19V14H18V17Z"/>
+  <path fill="#e4c9ff" d="M15 11V9H17V8H21V9H18V10H17V11Z"/>
+  <path fill="#ffae38" d="M5 16H19V20H5Z"/>
+  <path fill="#ffe486" d="M5 16H19V18H5Z"/>
+  <path fill="#fb3571" d="M11 15H13V16H14V19H13V20H11V19H10V16H11Z"/>
+  <path fill="#fff" d="M11 16H12V18H11Z"/>
+  <g id="bell">
+    <path fill="#ffae38" d="M1 12H3V13H4V15H3V16H1V15H0V13H1Z"/>
+    <path fill="#fff1a2" d="M1 12H3V14H0V13H1Z"/>
+  </g>
+  <use href="#bell" x="16" y="-11"/>
+  <use href="#bell" x="20" y="1"/>
+</svg>

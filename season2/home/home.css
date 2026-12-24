@@ -257,10 +257,19 @@ body::before {
 .harbor {
   position: absolute;
   inset: 0 0 19%;
-  background:
-    var(--portrait-sign, none) no-repeat,
-    #1737bc var(--portrait-background, url(../corporate-clash.png) 62% 58%) / cover no-repeat;
-  background-blend-mode: var(--logo-blend, normal), normal;
+  isolation: isolate;
+  background: #1737bc var(--portrait-background, url(../corporate-clash.png) 62% 58%) / cover no-repeat;
+}
+
+.harbor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--portrait-sign, none) no-repeat;
+  mix-blend-mode: var(--logo-blend, normal);
+  mask: var(--sign-mask, none);
+  transform-origin: top left;
+  transform: var(--sign-transform, none);
 }
 
 .flag {
@@ -369,6 +378,7 @@ body::before {
   object-fit: contain;
   border-radius: 23%;
   mix-blend-mode: var(--logo-blend, normal);
+  mask: var(--logo-mask, none);
 }
 
 .card-commands {
@@ -435,7 +445,7 @@ body::before {
 .back-id { display: flex; align-items: center; gap: 4cqw; }
 .back-id .logo { width: 22cqw; }
 .back-id .trainer-name { font-size: calc(11cqw * var(--name-scale)); }
-.back-id .company { font-size: 5.7cqw; }
+.back-id .company { font-size: 5.7cqw; text-wrap: wrap; }
 
 .record > div {
   display: flex;

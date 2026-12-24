@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1984 793">
+  <!-- Display the supplied badge without the white paper around its red rim. -->
+  <rect x="51" y="277" width="1881" height="492" rx="105"/>
+  <path d="M482 291C684 -12 1276 -12 1478 291Z"/>
+</svg>

@@ -11,7 +11,14 @@ export function createLeagueCard(trainer, { directory = false } = {}) {
     card.style.setProperty("--portrait-background", `url("${corporation.portraitBackground}") center`);
     if (corporation.portraitSign) {
       card.style.setProperty("--portrait-sign", `url("${corporation.logo}") ${corporation.portraitSign}`);
-      card.style.setProperty("--logo-blend", "screen");
+      if (corporation.logoMask) {
+        const mask = `url("${corporation.logoMask}")`;
+        card.style.setProperty("--sign-mask", `${mask} ${corporation.portraitSign} no-repeat`);
+        card.style.setProperty("--logo-mask", `${mask} center / contain no-repeat`);
+      } else {
+        card.style.setProperty("--logo-blend", "screen");
+      }
+      if (corporation.signTransform) card.style.setProperty("--sign-transform", corporation.signTransform);
     }
   }
   card.style.setProperty("--name-scale", Math.min(1, 7 / name.length));

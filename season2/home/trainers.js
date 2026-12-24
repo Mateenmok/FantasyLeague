@@ -64,6 +64,30 @@
       bestKnownFor: "Using his mascots in battle, even when it's not a good matchup, because he's just that loyal.",
       achievements: [],
     },
+    {
+      id: "chorizo",
+      code: "SALAZ",
+      name: "CHORIZO",
+      sprite: "images/swimmerf-gen6.png",
+      corporation: {
+        name: "Salazzler Steakhouse",
+        logo: "images/salazzler.webp",
+        portraitBackground: "images/salazzler-buffet.webp",
+        logoMask: "images/salazzler-sign.svg",
+        portraitSign: "4% 20.5% / 29.5% auto",
+        signTransform: "skewY(8deg)",
+        accent: "#ff497a",
+      },
+      title: "Jester",
+      titleIcon: "images/jester.svg",
+      titleColor: "#ff99c6",
+      seasons: [
+        { season: 0, team: null, placement: null },
+        { season: 1, team: "Chicago Conkquerers", placement: "4th" },
+      ],
+      bestKnownFor: "Being the most rooted for player on the LetsNot YouTube channel.",
+      achievements: [],
+    },
   ];
 
   const selectionKey = "pokeleague.season2.trainerId";

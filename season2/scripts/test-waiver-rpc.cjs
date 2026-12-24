@@ -11,6 +11,7 @@ const migration = path.join(path.dirname(sqlFile), '20261219010000_season2_waive
 const publicTeams = [
   { id: 'shdwemp', code: 'HYDRA', migration: '20261223160100_season2_shdwemp.sql' },
   { id: 'flan', code: 'DELI', migration: '20261223161600_season2_flan.sql' },
+  { id: 'chorizo', code: 'SALAZ', migration: '20261224180100_season2_chorizo.sql' },
 ];
 const { pool } = JSON.parse(fs.readFileSync(poolFile, 'utf8'));
 const prices = fs.readFileSync(sqlFile, 'utf8');
@@ -54,8 +55,8 @@ assert.throws(() => seedSql([{id: 'ok', points: 2, conditional: {with: 'absent',
       assert.ok(Number.isFinite(Date.parse((await read()).serverTime)));
       assert.deepEqual(await snapshot(), {
         settings: {currentWeek: 0, pointCap: 50, rosterCap: 10, startAt: null, endAt: null},
-        teams: {pufferz: 'The Worm Depot', shdwemp: "Hydrapplebee's", flan: "Emboar's Head"},
-        rosters: {pufferz: [], shdwemp: [], flan: []},
+        teams: {pufferz: 'The Worm Depot', shdwemp: "Hydrapplebee's", flan: "Emboar's Head", chorizo: 'Salazzler Steakhouse'},
+        rosters: {pufferz: [], shdwemp: [], flan: [], chorizo: []},
         managerConfigured: false, mascot: null, allowance: {used: 0, limit: 1},
         transactions: [], hasMore: false,
       });
