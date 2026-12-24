@@ -88,6 +88,31 @@
       bestKnownFor: "Being the most rooted for player on the LetsNot YouTube channel.",
       achievements: [],
     },
+    {
+      id: "omen",
+      code: "OMEN",
+      name: "OMEN",
+      sprite: "images/omen.png",
+      corporation: {
+        name: "RuneBalance",
+        logo: "images/runebalance.webp",
+        logoBlend: "lighten",
+        portraitBackground: "images/runebalance-store.webp",
+        shadeSeason: true, // The overhead track light passes behind the season label.
+        portraitSign: "8% 28% / 55% auto",
+        signTransform: "perspective(53cqw) rotateY(32deg) skewY(29deg) scaleY(.6)",
+        accent: "#c598ff",
+      },
+      title: "Mr. Impactful",
+      titleIcon: "images/rune-eye.svg",
+      titleColor: "#f4a7e8",
+      seasons: [
+        { season: 0, team: "South Jersey Hounds", placement: "7th" },
+        { season: 1, team: "South Jersey Hounds", placement: "14th" },
+      ],
+      bestKnownFor: "Striking fear into the hearts of opposing GMs.",
+      achievements: [],
+    },
   ];
 
   const selectionKey = "pokeleague.season2.trainerId";
