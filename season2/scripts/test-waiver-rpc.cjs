@@ -14,6 +14,8 @@ const publicTeams = [
   { id: 'chorizo', code: 'SALAZ', migration: '20261224180100_season2_chorizo.sql' },
   { id: 'omen', code: 'OMEN', migration: '20261224190100_season2_omen.sql' },
   { id: 'norfiril', code: 'SNARL', migration: '20261224200100_season2_norfiril.sql' },
+  { id: 'fear', code: 'HOT', migration: '20261224210100_season2_fear_letsnot.sql' },
+  { id: 'letsnot', code: 'RBULL', migration: '20261224210100_season2_fear_letsnot.sql' },
 ];
 const { pool } = JSON.parse(fs.readFileSync(poolFile, 'utf8'));
 const prices = fs.readFileSync(sqlFile, 'utf8');
@@ -43,8 +45,8 @@ assert.throws(() => seedSql([{id: 'ok', points: 2, conditional: {with: 'absent',
     await db.exec('create role anon; create role authenticated; grant usage on schema public to anon, authenticated');
     await db.exec(fs.readFileSync(migration, 'utf8'));
     await db.exec(prices);
-    for (const team of publicTeams) {
-      await db.exec(fs.readFileSync(path.join(path.dirname(sqlFile), team.migration), 'utf8'));
+    for (const file of new Set(publicTeams.map(team => team.migration))) {
+      await db.exec(fs.readFileSync(path.join(path.dirname(sqlFile), file), 'utf8'));
     }
     const seeded = await db.query('select count(*)::int as n from season2_waivers.prices');
     assert.equal(seeded.rows[0].n, pool.length);
@@ -57,8 +59,12 @@ assert.throws(() => seedSql([{id: 'ok', points: 2, conditional: {with: 'absent',
       assert.ok(Number.isFinite(Date.parse((await read()).serverTime)));
       assert.deepEqual(await snapshot(), {
         settings: {currentWeek: 0, pointCap: 50, rosterCap: 10, startAt: null, endAt: null},
-        teams: {pufferz: 'The Worm Depot', shdwemp: "Hydrapplebee's", flan: "Emboar's Head", chorizo: 'Salazzler Steakhouse', omen: 'RuneBalance', norfiril: 'ZapChat'},
-        rosters: {pufferz: [], shdwemp: [], flan: [], chorizo: [], omen: [], norfiril: []},
+        teams: {
+          pufferz: 'The Worm Depot', shdwemp: "Hydrapplebee's", flan: "Emboar's Head",
+          chorizo: 'Salazzler Steakhouse', omen: 'RuneBalance', norfiril: 'ZapChat',
+          fear: "Flamin' Hot Typhlos", letsnot: 'Rage Bull',
+        },
+        rosters: {pufferz: [], shdwemp: [], flan: [], chorizo: [], omen: [], norfiril: [], fear: [], letsnot: []},
         managerConfigured: false, mascot: null, allowance: {used: 0, limit: 1},
         transactions: [], hasMore: false,
       });

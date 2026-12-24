@@ -68,6 +68,8 @@ async function enter(code) {
     { code: 'SaLaZ', id: 'chorizo', name: 'CHORIZO', company: 'Salazzler Steakhouse' },
     { code: 'OmEn', id: 'omen', name: 'OMEN', company: 'RuneBalance' },
     { code: 'SnArL', id: 'norfiril', name: 'NORFIRIL', company: 'ZapChat' },
+    { code: 'HoT', id: 'fear', name: 'FEAR', company: "Flamin' Hot Typhlos" },
+    { code: 'RbUlL', id: 'letsnot', name: 'LETSNOT', company: 'Rage Bull' },
   ]) {
     for (const input of [code.toUpperCase(), '  ' + code + ' ']) {
       const result = await enter(input);
@@ -132,6 +134,11 @@ async function enter(code) {
     await db.exec(source('supabase/migrations/20261224200000_reserve_snarl_access_code.sql'));
     await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Snarl']), /guest_snarl_code_reserved/);
     await assert.rejects(db.query("insert into league_teams(team_access_code) values(' snarl ')"), /team_snarl_code_reserved/);
+    await db.exec(source('supabase/migrations/20261224210000_reserve_hot_rbull_access_codes.sql'));
+    for (const code of ['hot', 'rbull']) {
+      await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', code]), new RegExp('guest_' + code + '_code_reserved'));
+      await assert.rejects(db.query("insert into league_teams(team_access_code) values($1)", [' ' + code + ' ']), new RegExp('team_' + code + '_code_reserved'));
+    }
     const account = (await db.query('select register_flash_family_guest($1,$2) as account', ['GUEST1', 'Viewer Test'])).rows[0].account;
     assert.equal(account.isAdmin, false);
     assert.equal(account.teamId, null);

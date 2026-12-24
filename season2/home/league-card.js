@@ -12,6 +12,11 @@ export function createLeagueCard(trainer, { directory = false } = {}) {
     if (corporation.shadeSeason) card.querySelector(".harbor").classList.add("shade-season");
     if (corporation.portraitSign) {
       card.style.setProperty("--portrait-sign", `url("${corporation.logo}") ${corporation.portraitSign}`);
+      if (corporation.portraitRatio) {
+        const portrait = card.querySelector(".harbor");
+        portrait.classList.add("fit-sign");
+        portrait.style.setProperty("--portrait-ratio", corporation.portraitRatio);
+      }
       if (corporation.logoMask) {
         const mask = `url("${corporation.logoMask}")`;
         card.style.setProperty("--sign-mask", `${mask} ${corporation.portraitSign} no-repeat`);

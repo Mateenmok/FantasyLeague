@@ -139,6 +139,55 @@
       bestKnownFor: "Clicking Snarl and traumatizing UConn.",
       achievements: [],
     },
+    {
+      id: "fear",
+      code: "HOT",
+      name: "FEAR",
+      sprite: "images/benga.png",
+      corporation: {
+        name: "Flamin' Hot Typhlos",
+        logo: "images/typhlos.webp",
+        portraitBackground: "images/typhlos-factory.webp",
+        portraitRatio: "1190 / 1322",
+        portraitSign: "5.45% 28% / 20.9% auto",
+        accent: "#ff642a",
+      },
+      title: "Season 0 Runner Up",
+      titleIcon: "images/runner-up.svg",
+      titleColor: "#d4dfea",
+      seasons: [
+        { season: 0, team: "Fukushima Fear", placement: "2nd" },
+        { season: 1, team: "Sunnyshore City Shelter", placement: "13th" },
+      ],
+      bestKnownFor: "Enjoying his time out on the lake #FuckThePults",
+      achievements: [],
+    },
+    {
+      id: "letsnot",
+      code: "RBULL",
+      name: "LETSNOT",
+      sprite: "images/kamado.png",
+      spriteOffset: "1.25%", // One transparent row below the trainer's feet.
+      corporation: {
+        name: "Rage Bull",
+        logo: "images/rage-bull.webp",
+        logoBlend: "normal",
+        portraitBackground: "images/rage-bull-stadium.webp",
+        portraitRatio: "1190 / 1322",
+        portraitSign: "left top / 24% auto",
+        signTransform: "translate(6.4%, 21.2%) skewY(2.7deg) scaleY(.87)",
+        accent: "#ff4663",
+      },
+      title: "Season 1 Runner Up",
+      titleIcon: "images/runner-up.svg",
+      titleColor: "#d4dfea",
+      seasons: [
+        { season: 0, team: null, placement: null },
+        { season: 1, team: "Stockholm Spin Cycles", placement: "2nd" },
+      ],
+      bestKnownFor: "Megahorn (and making YouTube videos I guess)",
+      achievements: [],
+    },
   ];
 
   const selectionKey = "pokeleague.season2.trainerId";
