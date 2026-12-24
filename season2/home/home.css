@@ -61,6 +61,7 @@ body::before {
     100% 71%, 66% 71%, 66% 86%, 33% 86%, 33% 100%, 0 100%);
 }
 .season-header a::before { transform: rotate(180deg); }
+.season-caption { margin-left: auto; }
 .season-caption svg { width: clamp(300px, 32vw, 370px); display: block; }
 
 .season-home {
