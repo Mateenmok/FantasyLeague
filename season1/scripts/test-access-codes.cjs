@@ -67,6 +67,7 @@ async function enter(code) {
     { code: 'DeLi', id: 'flan', name: 'FLAN', company: "Emboar's Head" },
     { code: 'SaLaZ', id: 'chorizo', name: 'CHORIZO', company: 'Salazzler Steakhouse' },
     { code: 'OmEn', id: 'omen', name: 'OMEN', company: 'RuneBalance' },
+    { code: 'SnArL', id: 'norfiril', name: 'NORFIRIL', company: 'ZapChat' },
   ]) {
     for (const input of [code.toUpperCase(), '  ' + code + ' ']) {
       const result = await enter(input);
@@ -128,6 +129,9 @@ async function enter(code) {
     await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Omen']), /That nickname is reserved/);
     await assert.rejects(db.query("insert into flash_family_guest_accounts(nickname) values('Omen')"), /guest_omen_code_reserved/);
     await assert.rejects(db.query("insert into league_teams(team_access_code) values(' omen ')"), /team_omen_code_reserved/);
+    await db.exec(source('supabase/migrations/20261224200000_reserve_snarl_access_code.sql'));
+    await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Snarl']), /guest_snarl_code_reserved/);
+    await assert.rejects(db.query("insert into league_teams(team_access_code) values(' snarl ')"), /team_snarl_code_reserved/);
     const account = (await db.query('select register_flash_family_guest($1,$2) as account', ['GUEST1', 'Viewer Test'])).rows[0].account;
     assert.equal(account.isAdmin, false);
     assert.equal(account.teamId, null);

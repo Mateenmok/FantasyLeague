@@ -13,6 +13,7 @@ const publicTeams = [
   { id: 'flan', code: 'DELI', migration: '20261223161600_season2_flan.sql' },
   { id: 'chorizo', code: 'SALAZ', migration: '20261224180100_season2_chorizo.sql' },
   { id: 'omen', code: 'OMEN', migration: '20261224190100_season2_omen.sql' },
+  { id: 'norfiril', code: 'SNARL', migration: '20261224200100_season2_norfiril.sql' },
 ];
 const { pool } = JSON.parse(fs.readFileSync(poolFile, 'utf8'));
 const prices = fs.readFileSync(sqlFile, 'utf8');
@@ -56,8 +57,8 @@ assert.throws(() => seedSql([{id: 'ok', points: 2, conditional: {with: 'absent',
       assert.ok(Number.isFinite(Date.parse((await read()).serverTime)));
       assert.deepEqual(await snapshot(), {
         settings: {currentWeek: 0, pointCap: 50, rosterCap: 10, startAt: null, endAt: null},
-        teams: {pufferz: 'The Worm Depot', shdwemp: "Hydrapplebee's", flan: "Emboar's Head", chorizo: 'Salazzler Steakhouse', omen: 'RuneBalance'},
-        rosters: {pufferz: [], shdwemp: [], flan: [], chorizo: [], omen: []},
+        teams: {pufferz: 'The Worm Depot', shdwemp: "Hydrapplebee's", flan: "Emboar's Head", chorizo: 'Salazzler Steakhouse', omen: 'RuneBalance', norfiril: 'ZapChat'},
+        rosters: {pufferz: [], shdwemp: [], flan: [], chorizo: [], omen: [], norfiril: []},
         managerConfigured: false, mascot: null, allowance: {used: 0, limit: 1},
         transactions: [], hasMore: false,
       });

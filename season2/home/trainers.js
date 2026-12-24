@@ -113,6 +113,32 @@
       bestKnownFor: "Striking fear into the hearts of opposing GMs.",
       achievements: [],
     },
+    {
+      id: "norfiril",
+      code: "SNARL",
+      name: "NORFIRIL",
+      sprite: "images/norfiril.png",
+      spriteOffset: "2.5%", // Two transparent rows below the trainer's feet.
+      corporation: {
+        name: "ZapChat",
+        logo: "images/zapchat.webp",
+        logoBlend: "normal",
+        portraitBackground: "images/zapchat-hub.webp",
+        shadeSeason: true,
+        portraitSign: "left top / 23.3% auto",
+        signTransform: "translate(74.9%, 21.5%) perspective(154cqw) rotateY(-33deg) skewY(-6.35deg) scaleY(.85)",
+        accent: "#fff01f",
+      },
+      title: "Israel's Greatest",
+      titleIcon: "images/israel.svg",
+      titleColor: "#a9d5ff",
+      seasons: [
+        { season: 0, team: null, placement: null },
+        { season: 1, team: "San Francisco Soulfire", placement: "9th" },
+      ],
+      bestKnownFor: "Clicking Snarl and traumatizing UConn.",
+      achievements: [],
+    },
   ];
 
   const selectionKey = "pokeleague.season2.trainerId";
