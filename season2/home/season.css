@@ -5,6 +5,19 @@
 }
 
 :root {
+  color-scheme: light;
+  --paper: #fcfdff;
+  --ink: #10244a;
+  --cream: #f9fbff;
+  --subtext: #41537a;
+  --line: #c5d5ee;
+  --control: #dceaff;
+  --raised: #ebf4ff;
+  --selected: #183da8;
+  --edge: #acc4ea;
+  --recess: #e8f1ff;
+  --nav-bar: #0b205bef;
+  --backdrop: #031542b8;
   --season-ink: #fff8e8;
   --pixel: "Jersey 10", monospace;
   --gutter: clamp(16px, 3.5vw, 65px);
@@ -15,8 +28,24 @@
   background: #081641;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #202126;
+  --ink: #f6f6f8;
+  --cream: #191a1e;
+  --subtext: #caced6;
+  --line: #474950;
+  --control: #292b30;
+  --raised: #36383f;
+  --selected: #4b4e57;
+  --edge: #60636c;
+  --recess: #141518;
+  --nav-bar: #191a1ef5;
+  --backdrop: #101114bf;
+}
+
 /* Blue Hour waterfront and navigation shared by all Season 2 destinations. */
-body::before {
+body:has(.season-page)::before {
   content: "";
   position: fixed;
   inset: -6px;
@@ -28,16 +57,21 @@ body::before {
 
 .season-header {
   position: absolute;
-  top: var(--top);
-  left: max(var(--gutter), env(safe-area-inset-left));
-  right: max(var(--gutter), env(safe-area-inset-right));
+  inset: 0 0 auto;
+  z-index: 4;
+  height: var(--nav-height);
+  padding: var(--top) max(var(--gutter), env(safe-area-inset-right)) 10px max(var(--gutter), env(safe-area-inset-left));
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  padding-top: min(1.5vh, 16px);
+  gap: clamp(12px, 1.5vw, 22px);
+  color: var(--season-ink);
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
 }
 
-.season-header a {
+.season-header > a {
+  margin-right: auto;
   color: var(--season-ink);
   text-decoration: none;
   display: inline-flex;
@@ -47,7 +81,7 @@ body::before {
   font: 22px var(--pixel);
 }
 
-.season-header a::before, .destination::after {
+.season-header > a::before, .destination::after {
   content: "";
   width: .46em;
   height: .64em;
@@ -55,19 +89,36 @@ body::before {
   clip-path: polygon(0 0, 33% 0, 33% 14%, 66% 14%, 66% 29%, 100% 29%,
     100% 71%, 66% 71%, 66% 86%, 33% 86%, 33% 100%, 0 100%);
 }
-.season-header a::before { transform: rotate(180deg); }
-.season-caption { margin-left: auto; }
-.season-caption svg { width: clamp(300px, 32vw, 370px); display: block; }
+.season-header > a::before { transform: rotate(180deg); }
+.season-caption { width: clamp(300px, 32vw, 370px); min-width: 0; }
+.season-caption svg { width: 100%; display: block; }
+.season-caption .stacked { display: none; }
+
+#theme {
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#theme .icon { width: 19px; height: 19px; }
+#theme .sun, [data-theme="dark"] #theme .moon { display: none; }
+[data-theme="dark"] #theme .sun { display: block; color: #ffe291; }
+.season-header :is(a, button:enabled):is(:hover, :focus-visible) { color: #92fbff; }
+#theme:hover .icon { color: currentColor; }
+#theme:focus-visible { outline: 2px solid #91f9ff; outline-offset: -3px; }
 
 /* A visible return link pins the bar above long lists. */
 .season-header:has([data-return]:not([hidden])) {
   position: fixed;
-  inset: 0 0 auto;
-  height: var(--nav-height);
-  z-index: 4;
-  padding: var(--top) max(var(--gutter), env(safe-area-inset-right)) 10px max(var(--gutter), env(safe-area-inset-left));
-  background: #0b205bef;
-  border-bottom: 1px solid #adc8ff40;
+  background: var(--nav-bar);
+  border-bottom-color: #adc8ff40;
 }
 .season-page {
   width: min(calc(100% - 2 * var(--gutter)), 1440px);
@@ -84,7 +135,6 @@ body::before {
 }
 .season-heading h1 { font: clamp(32px, 5.3vw, 72px)/.95 var(--pixel); outline: none; }
 .season-heading > img { width: clamp(36px, 5vw, 64px); height: auto; }
-.season-header a:hover { color: #92fbff; }
 
 @media (max-width: 1279px) {
   .season-page { max-width: 1100px; }
@@ -97,15 +147,17 @@ body::before {
   .season-heading { display: grid; grid-template-columns: auto 1fr; row-gap: 4px; }
   .season-heading > img { grid-row: span 2; width: 40px; }
   .season-heading h1 { font-size: clamp(26px, 8.6vw, 36px); }
-  /* Crop the existing lockup to its Corporate Clash wordmark on narrow screens. */
-  .season-caption { width: min(50vw, 224px); overflow: hidden; }
-  .season-caption svg { width: calc(100% * 372 / 224); transform: translateX(-39.785%); }
-  .season-header a { font-size: 19px; gap: 6px; }
+  .season-header { gap: 10px; }
+  .season-header > a { font-size: 19px; gap: 6px; }
 }
-@media (max-height: 640px) {
-  .season-header { padding-top: 0; }
+@media (max-width: 479px) {
+  .season-caption { width: 184px; }
+  .season-caption svg { display: none; }
+  .season-caption .stacked { display: block; }
+}
+@media (max-width: 389px) {
+  .season-header { gap: 6px; }
 }
 @media (max-height: 520px) and (min-width: 641px) {
-  .season-caption { display: none; }
   .season-page { padding-top: calc(var(--top) + 70px); }
 }

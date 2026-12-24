@@ -1,5 +1,4 @@
 :root {
-  color-scheme: dark;
   --cyan: #92fbff;
   background: #122da9;
   color: white;
@@ -258,18 +257,24 @@ h1 .subtitle {
 
 .guest-dialog {
   font-family: Arial, sans-serif;
-  border: 2px solid var(--cyan);
-  background: #12285b;
-  box-shadow: 0 0 28px #5fd4ff55;
-  color: white;
+  border: 2px solid var(--edge);
+  background: var(--paper);
+  box-shadow: 0 12px 45px #0006;
+  color: var(--ink);
 }
 
+.guest-dialog::backdrop { background: var(--backdrop); }
 .guest-dialog h2 { font: italic 900 30px/1.1 Arial, sans-serif; }
-.guest-dialog input { border: 1px solid #6f8dcb; background: #0a1c49; color: white; }
-.guest-dialog .guest-warning { background: #0a1c49; }
+.guest-dialog input { border: 1px solid var(--edge); background: var(--recess); color: var(--ink); }
+.guest-dialog .guest-warning { background: var(--recess); color: var(--ink); }
+.guest-dialog :is(.guest-kicker, .guest-help, .guest-status) { color: var(--subtext); }
+.guest-dialog :is(button,input):focus-visible { outline-color: var(--ink); }
 .guest-dialog .guest-actions button {
+  color: var(--ink);
+  background: var(--control);
   border: none;
   border-radius: 30px;
   font: 700 15px Arial, sans-serif;
   min-height: 44px;
 }
+.guest-dialog .guest-actions button[type=submit] { background: var(--cyan); color: #10244a; }

@@ -11,13 +11,9 @@
 }
 
 :root {
-  --paper: #fcfdff;
-  --ink: #10244a;
-  --cream: #f9fbff;
   --display: var(--pixel);
   color: white;
   font-family: Body, Arial, sans-serif;
-  color-scheme: light;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -43,17 +39,11 @@ svg { display: block; flex: none; }
 }
 
 /* Market actions stay available in the fixed navigation bar. */
-.season-header {
-  gap: clamp(12px, 1.5vw, 22px);
-  color: var(--season-ink);
-  white-space: nowrap;
-}
-.accounts, .accounts button, #theme {
+.accounts, .accounts button {
   display: flex;
   align-items: center;
 }
 .accounts {
-  margin-left: auto;
   gap: clamp(12px, 1.7vw, 26px);
   font: clamp(19px, 1.65vw, 24px)/1 var(--pixel);
 }
@@ -67,8 +57,6 @@ svg { display: block; flex: none; }
   order: 1;
 }
 #history { order: 2; }
-#theme { flex: 0 0 44px; justify-content: center; margin-right: -10px; }
-.season-header button:enabled:is(:hover, :focus-visible) { color: #92fbff; }
 
 /* Search rail and live availability */
 #filters {
@@ -226,7 +214,7 @@ svg { display: block; flex: none; }
 .pickup:enabled:hover { background: #2a57bc; }
 
 /* Live roster, history and manager confirmations */
-dialog::backdrop { background: #031542b8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog::backdrop { background: var(--backdrop); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #panel {
   border: 0; width: min(410px, 93vw); max-height: 86dvh; color: var(--ink);
   padding: 0; border-radius: 14px; font: 19px var(--pixel);
@@ -299,7 +287,6 @@ dialog.waiver-details .wd-strip { background: #143c99; }
 }
 @media (max-width: 640px) {
   .market .season-heading { display: flex; gap: 10px; }
-  .season-header { gap: 10px; }
   .accounts { font-size: 17px; }
   .accounts::before { height: 12px; }
   .filter-bar { grid-template-columns: 1fr; gap: 0; padding: 0 6px 2px; border-radius: 10px; }
@@ -325,7 +312,6 @@ dialog.waiver-details .wd-strip { background: #143c99; }
   #history span span { display: none; }
 }
 @media (max-width: 389px) {
-  .season-header { gap: 6px; }
   .accounts { gap: 7px; }
   .accounts button { gap: 4px; }
 }

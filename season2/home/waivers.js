@@ -19,21 +19,6 @@ const showcase = new Map([
   "heracross", "tyranitar", "dondozo", "decidueyehisui", "scizor", "avalugghisui",
 ].map((id, index) => [id, index]));
 
-const theme = find("#theme");
-function applyTheme(dark) {
-  const choice = dark ? "dark" : "light";
-  document.documentElement.dataset.theme = choice;
-  theme.setAttribute("aria-pressed", String(dark));
-  theme.title = dark ? "Switch to light mode" : "Switch to dark mode";
-}
-applyTheme(document.documentElement.dataset.theme === "dark");
-theme.onclick = () => {
-  applyTheme(theme.getAttribute("aria-pressed") !== "true");
-  try {
-    localStorage.setItem("pokeleague.season2.waivers.theme", document.documentElement.dataset.theme);
-  } catch { /* The active tab still keeps the selected mode. */ }
-};
-
 if (!trainer) {
   location.replace("../");
 } else {

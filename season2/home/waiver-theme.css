@@ -1,22 +1,4 @@
-/* The light view is the default. Both themes share the harbor, team inks,
-   selection marks, and every measurement of the printed card. */
-#theme .icon { color: inherit; width: 19px; height: 19px; }
-#theme .sun, [data-theme="dark"] #theme .moon { display: none; }
-[data-theme="dark"] #theme .sun { display: block; color: #ffe291; }
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #202126;
-  --ink: #f6f6f8;
-  --cream: #191a1e;
-  --subtext: #caced6;
-  --line: #474950;
-  --control: #292b30;
-  --raised: #36383f;
-  --selected: #4b4e57;
-  --edge: #60636c;
-  --recess: #141518;
-}
+/* Market-specific treatments use the shared Season 2 palette. */
 [data-theme="dark"] #filters.pinned::before { background: #141518ed; }
 [data-theme="dark"] .filter-bar {
   color: var(--ink);
@@ -41,7 +23,7 @@
 [data-theme="dark"] .ticket :is(.type-icons, .con) { color: var(--subtext); }
 [data-theme="dark"] .contact { background: radial-gradient(ellipse closest-side, #03081ab8, transparent); }
 
-[data-theme="dark"] dialog::backdrop { background: #101114bf; }
+[data-theme="dark"] .waiver-details::backdrop { background: var(--backdrop); }
 [data-theme="dark"] :is(#panel, dialog.waiver-details, .choose select option) {
   --muted: var(--subtext);
   --rule: var(--line);

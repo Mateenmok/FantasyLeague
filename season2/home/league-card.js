@@ -30,7 +30,7 @@ export function createLeagueCard(trainer, { directory = false } = {}) {
   const honor = card.querySelector(".honor");
   honor.hidden = !title;
   honor.querySelector("[data-title]").textContent = title || "";
-  if (trainer.titleColor) honor.style.color = trainer.titleColor;
+  if (trainer.titleColor) honor.style.setProperty("--title-color", trainer.titleColor);
   if (trainer.titleIcon) {
     const icon = new Image();
     icon.alt = "";
