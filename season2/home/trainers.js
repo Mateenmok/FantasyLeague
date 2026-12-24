@@ -55,7 +55,7 @@
         accent: "#f3b94b",
       },
       title: "Torterra Researcher",
-      titleIcon: "../images/types/grass.png",
+      titleIcon: "images/torterra.png",
       titleColor: "#a7e384",
       seasons: [
         { season: 0, team: "Daytona Torterras", placement: "8th" },

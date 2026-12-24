@@ -242,8 +242,8 @@ body::before {
   letter-spacing: .02em;
   color: var(--gold);
 }
-.honor svg, .honor img { width: .88em; flex: none; }
-.honor img { height: .88em; border-radius: 50%; }
+.honor svg { width: .88em; flex: none; }
+.honor img { width: 1.4em; height: 1.4em; margin-block: -.2em; flex: none; }
 
 .trainer-name {
   font-size: calc(17.5cqw * var(--name-scale));
