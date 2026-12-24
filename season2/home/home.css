@@ -52,7 +52,7 @@ body::before {
   font-size: 22px;
 }
 
-.season-header a::before, .season-menu a::after {
+.season-header a::before, .destination::after {
   content: "";
   width: .46em;
   height: .64em;
@@ -69,7 +69,7 @@ body::before {
   padding: calc(var(--top) + 60px) var(--edge) max(48px, env(safe-area-inset-bottom));
   display: grid;
   place-items: center;
-  grid-template-columns: minmax(0, clamp(300px, 49svh, 428px)) minmax(200px, 284px);
+  grid-template-columns: minmax(0, clamp(300px, 49svh, 428px)) minmax(0, 510px);
   justify-content: center;
   gap: clamp(24px, 5vw, 84px);
 }
@@ -77,25 +77,129 @@ body::before {
 .season-menu {
   width: 100%;
   display: grid;
-  gap: 12px;
+  grid-auto-rows: 1fr;
+  gap: clamp(14px, 2.2vh, 22px);
+  container-type: inline-size;
 }
-.season-menu a {
+
+.destination {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3.8cqw;
+  padding: 4cqw 4.8cqw;
+  color: #ccdefd;
+  text-decoration: none;
+  background: #101e47f5;
+  border: 1px solid #819fe0;
+  border-radius: clamp(10px, 3cqw, 16px);
+  box-shadow: inset 0 2px #b0d5ff1f, 0 4px #07132f;
+  font-size: clamp(17px, 4.8cqw, 24px);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.destination img { width: min(14cqw, 64px); height: auto; }
+.destination strong {
+  display: block;
+  margin-bottom: 1.2cqw;
+  font: clamp(24px, 8cqw, 40px)/.96 var(--pixel);
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.destination::after { font-size: clamp(17px, 4.6cqw, 24px); }
+.destination:is(:hover, :focus-visible) {
+  background: #183887;
+  border-color: #a2e9ff;
+}
+.destination:focus-visible { outline-offset: 3px; }
+.destination:active { transform: translateY(2px); box-shadow: 0 2px #07132f; }
+
+/* Keep the return link available while browsing a long gallery. */
+.season-header:has([data-return]:not([hidden])) {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  padding: var(--top) max(var(--edge), env(safe-area-inset-right)) 10px max(var(--edge), env(safe-area-inset-left));
+  background: #0b205bef;
+  border-bottom: 1px solid #adc8ff40;
+}
+.directory {
+  width: min(calc(100% - 2 * var(--edge)), 1440px);
+  margin: auto;
+  padding-block: calc(var(--top) + 82px) max(40px, env(safe-area-inset-bottom));
+}
+.directory-heading {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 12px 20px;
-  font: 32px/1 var(--pixel);
-  letter-spacing: .025em;
-  color: var(--cream);
-  text-decoration: none;
-  background: #10235af5;
-  border-radius: 10px;
-  border: 1px solid #8da9f9;
-  box-shadow: 0 4px #07143bb8;
+  gap: clamp(12px, 1.5vw, 22px);
+  margin-bottom: clamp(20px, 2.4vw, 38px);
+  text-transform: uppercase;
 }
-.season-menu a:hover, .season-menu a:focus-visible { background: #1b45ac; }
-.season-menu svg { width: 30px; color: #a3dfff; transform: rotate(-18deg); }
-.season-menu a::after { margin-left: auto; font-size: 23px; }
+.directory-heading h1 { font: clamp(32px, 5.3vw, 72px)/.95 var(--pixel); outline: none; }
+.directory-heading img { width: clamp(36px, 5vw, 64px); height: auto; }
+.directory-total {
+  margin-left: auto;
+  font-size: clamp(20px, 2.2vw, 30px);
+  color: #b7dcff;
+  letter-spacing: .04em;
+}
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+}
+.directory-grid .league-card { width: 100%; align-self: start; }
+.directory button { scroll-margin-top: calc(var(--top) + 64px); }
+/* Empty rows stay compact. A vacancy beside a full card fills its slot. */
+.vacancy {
+  container-type: size;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 96px;
+  gap: 6px;
+  border: 1px solid #adc8ff61;
+  border-radius: 16px;
+  background: #0819449e;
+  color: #c4d5f8;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  font-size: 25px;
+}
+.slot-number {
+  font-size: 18px;
+  letter-spacing: .1em;
+  color: #92b1e8;
+}
+@container (min-height: 240px) {
+  .slot-number::before {
+    content: "?" / "";
+    display: block;
+    text-align: center;
+    color: #a7c4ff55;
+    font-size: 104px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 1279px) {
+  .directory { max-width: 1100px; }
+  .directory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 949px) {
+  .directory { max-width: 790px; }
+  .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .directory { max-width: 400px; padding-top: calc(var(--top) + 76px); }
+  .directory-heading { display: grid; grid-template-columns: auto 1fr; row-gap: 4px; }
+  .directory-heading img { grid-row: span 2; width: 40px; }
+  .directory-heading h1 { font-size: clamp(26px, 8.6vw, 36px); }
+  .directory-total { margin: 0; font-size: 17px; }
+  .directory-grid .league-card { grid-column: 1 / -1; }
+  .vacancy { min-height: 90px; font-size: 21px; border-radius: 12px; }
+  .slot-number { font-size: 16px; }
+}
 
 /* Each face includes its own controls. Only the visible side is focusable. */
 .league-card {
@@ -368,6 +472,7 @@ body::before {
   box-shadow: 0 12px 45px #0006;
 }
 .roster::backdrop { background: #101114bf; }
+body:has(.roster[open]) { overflow: hidden; }
 .roster header {
   display: flex;
   align-items: center;
@@ -393,7 +498,8 @@ body::before {
     gap: 18px;
     padding-bottom: max(24px, env(safe-area-inset-bottom));
   }
-  .season-menu a { padding-block: 9px; font-size: 27px; }
+  .season-menu { gap: 13px; }
+  .destination { padding-block: 3.4cqw; }
 }
 
 @media (max-height: 640px) {
@@ -404,17 +510,15 @@ body::before {
 /* Position the return link alongside the card on short landscape displays. */
 @media (max-height: 520px) and (min-width: 641px) {
   .season-caption { display: none; }
-  .season-home { padding-block: 6px; grid-template-columns: minmax(0, 300px) minmax(200px, 264px); }
-  .league-card { width: min(300px, calc(72svh - 48px)); }
-  .card-print { min-height: 128cqw; }
-  .honor { font-size: max(13px, 5.6cqw); }
-  .identity .company { font-size: max(15px, 6.6cqw); }
-  .card-commands { font-size: clamp(14px, 6.6cqw, 20px); }
-  .career { gap: 2cqw; }
-  .blurb, .career ul { font-size: 14px; }
-}
-
-/* On narrow landscape phones the return link fits above the menu. */
-@media (max-height: 520px) and (min-width: 641px) and (max-width: 900px) {
-  .season-header { justify-content: flex-end; }
+  .season-header:has([data-exit]:not([hidden])) { justify-content: flex-end; }
+  .season-home { padding-block: 6px; grid-template-columns: min(300px, 72svh - 48px) minmax(0, 400px); }
+  .season-menu { margin-top: max(0px, 380px - 100svh); }
+  .season-home .league-card { width: 100%; }
+  .season-home .card-print { min-height: 128cqw; }
+  .season-home .honor { font-size: max(13px, 5.6cqw); }
+  .season-home .identity .company { font-size: max(15px, 6.6cqw); }
+  .season-home .card-commands { font-size: clamp(14px, 6.6cqw, 20px); }
+  .season-home .career { gap: 2cqw; }
+  .season-home .blurb, .season-home .career ul { font-size: 14px; }
+  .directory { padding-top: calc(var(--top) + 70px); }
 }

@@ -1,7 +1,7 @@
 import { readWaivers, loadPool } from "./waiver-api.js";
 
 // Instances own their controls and dialog, so multiple trainers can share the template.
-export function createLeagueCard(trainer) {
+export function createLeagueCard(trainer, { directory = false } = {}) {
   const card = document.querySelector("#league-card").content.firstElementChild.cloneNode(true);
   const { name, corporation, title, seasons, bestKnownFor, achievements } = trainer;
   card.setAttribute("aria-label", name + " · League Card");
@@ -53,6 +53,10 @@ export function createLeagueCard(trainer) {
   }
 
   const dialog = card.querySelector(".roster");
+  if (directory) {
+    card.querySelector("h1").setAttribute("aria-level", "2");
+    dialog.setAttribute("aria-label", name + " · Season 2 roster");
+  }
   async function showRoster() {
     const message = dialog.querySelector(".roster-message");
     const list = dialog.querySelector("ul");
@@ -63,7 +67,9 @@ export function createLeagueCard(trainer) {
     try {
       const [{ pool }, { rosters }] = await Promise.all([loadPool(), readWaivers(trainer.id)]);
       const roster = rosters[trainer.id];
-      message.textContent = "No Pokémon on your Season 2 roster yet.";
+      message.textContent = directory
+        ? "No Pokémon on this Season 2 roster yet."
+        : "No Pokémon on your Season 2 roster yet.";
       if (roster.length) {
         list.replaceChildren();
         fillList(list, roster.map(id => pool.find(row => row.id === id).name));
@@ -89,7 +95,12 @@ export function createLeagueCard(trainer) {
       face.inert = true;
       face.setAttribute("aria-hidden", "true");
     });
-    face.querySelector("[data-roster]").addEventListener("click", showRoster);
+    const roster = face.querySelector("[data-roster]");
+    if (directory) {
+      flip.setAttribute("aria-label", flip.textContent.trim() + " · " + name);
+      roster.setAttribute("aria-label", "View roster · " + name);
+    }
+    roster.addEventListener("click", showRoster);
   }
   return card;
 }

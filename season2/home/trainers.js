@@ -68,6 +68,7 @@
 
   const selectionKey = "pokeleague.season2.trainerId";
   window.PokeLeagueSeason2 = {
+    all: () => trainers.map(({ code, ...profile }) => profile),
     byCode: code => trainers.find(trainer => trainer.code === code),
     select: trainer => sessionStorage.setItem(selectionKey, trainer.id),
     current() {

@@ -14,6 +14,7 @@
 <body>
   <header class="season-header">
     <a href="../" data-exit>Title screen</a>
+    <a href="#home" data-return hidden>My League Card</a>
     <span class="season-caption">
       <svg role="img" aria-label="Season 2 · Corporate Clash" viewBox="0 0 372 10">
         <use href="../blue-hour.svg#subtitle"/>
@@ -23,15 +24,38 @@
   <main class="season-home" aria-label="Season 2">
     <noscript>Enable JavaScript to view your League Card.</noscript>
     <nav class="season-menu" aria-label="Season 2 features" hidden>
-      <a href="waivers.html">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
-          <circle cx="16" cy="16" r="12"/>
-          <path d="M4 16h8m8 0h8"/><circle cx="16" cy="16" r="4"/>
-        </svg>
-        Waivers
+      <a class="destination" href="waivers.html" aria-labelledby="waivers-title" aria-describedby="waivers-summary">
+        <img src="images/waivers.svg" alt="" width="64" height="64">
+        <span>
+          <strong id="waivers-title">Waivers</strong>
+          <span id="waivers-summary">Browse available Pokémon and manage your roster.</span>
+        </span>
+      </a>
+      <a class="destination" href="#directory" aria-labelledby="directory-title" aria-describedby="directory-summary">
+        <img src="images/directory.svg" alt="" width="64" height="64">
+        <span>
+          <strong id="directory-title">Executive Directory</strong>
+          <span id="directory-summary">Explore all 16 CEOs, their corporations and career histories.</span>
+        </span>
       </a>
     </nav>
   </main>
+
+  <main class="directory" aria-labelledby="directory-heading" hidden>
+    <div class="directory-heading">
+      <img src="images/directory.svg" alt="" width="56" height="56">
+      <h1 id="directory-heading" tabindex="-1">Executive Directory</h1>
+      <p class="directory-total"></p>
+    </div>
+    <div class="directory-grid"></div>
+  </main>
+
+  <template id="unassigned">
+    <div class="vacancy">
+      <span class="slot-number"></span>
+      Unassigned
+    </div>
+  </template>
 
   <template id="league-card">
     <article class="league-card">
