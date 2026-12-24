@@ -42,7 +42,12 @@ svg { display: block; flex: none; }
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 
-/* The market actions occupy the Directory's assignment-count position. */
+/* Market actions stay available in the fixed navigation bar. */
+.season-header {
+  gap: clamp(12px, 1.5vw, 22px);
+  color: var(--season-ink);
+  white-space: nowrap;
+}
 .accounts, .accounts button, #theme {
   display: flex;
   align-items: center;
@@ -51,7 +56,6 @@ svg { display: block; flex: none; }
   margin-left: auto;
   gap: clamp(12px, 1.7vw, 26px);
   font: clamp(19px, 1.65vw, 24px)/1 var(--pixel);
-  white-space: nowrap;
 }
 .accounts button { gap: 8px; text-transform: uppercase; }
 .accounts .icon, #roster span { color: #b7dcff; }
@@ -63,9 +67,8 @@ svg { display: block; flex: none; }
   order: 1;
 }
 #history { order: 2; }
-#theme { width: 44px; justify-content: center; margin-right: -10px; }
-.market .season-heading button:enabled:is(:hover, :focus-visible) { color: #92fbff; }
-.market .season-heading button { scroll-margin-top: var(--nav-height); }
+#theme { flex: 0 0 44px; justify-content: center; margin-right: -10px; }
+.season-header button:enabled:is(:hover, :focus-visible) { color: #92fbff; }
 
 /* Search rail and live availability */
 #filters {
@@ -295,15 +298,10 @@ dialog.waiver-details .wd-strip { background: #143c99; }
   .stripe { gap: 10px; }
 }
 @media (max-width: 640px) {
-  .market .season-heading {
-    grid-template-columns: auto 1fr auto;
-    gap: 0 10px;
-    margin-bottom: 6px;
-  }
-  .accounts { grid-column: 2; margin: 0; font-size: 17px; }
-  .accounts button { min-height: 34px; }
+  .market .season-heading { display: flex; gap: 10px; }
+  .season-header { gap: 10px; }
+  .accounts { font-size: 17px; }
   .accounts::before { height: 12px; }
-  #theme { grid-column: 3; grid-row: 1 / 3; }
   .filter-bar { grid-template-columns: 1fr; gap: 0; padding: 0 6px 2px; border-radius: 10px; }
   .options { grid-row: 3; justify-content: space-evenly; border-top: 1px solid #bdcfed99; }
   .options .choose, .options button { flex: 1; min-height: 36px; }
@@ -323,10 +321,16 @@ dialog.waiver-details .wd-strip { background: #143c99; }
   .reg { display: none; }
   #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
 }
+@media (max-width: 474px) {
+  #history span span { display: none; }
+}
 @media (max-width: 389px) {
+  .season-header { gap: 6px; }
   .accounts { gap: 7px; }
   .accounts button { gap: 4px; }
-  #history span span { display: none; }
+}
+@media (max-width: 374px) {
+  #trainer span span { display: none; }
 }
 @media (max-width: 363px) {
   .find input { font-size: 17px; }

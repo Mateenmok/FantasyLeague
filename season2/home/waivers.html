@@ -83,35 +83,32 @@
   </defs>
   </svg>
   <header class="season-header">
-    <a id="trainer" href="./" data-return>My League Card</a>
-    <span class="season-caption">
-      <svg role="img" aria-label="Season 2 · Corporate Clash" viewBox="0 0 372 10">
-        <use href="../blue-hour.svg#subtitle"/>
+    <a id="trainer" href="./" data-return aria-label="My League Card">
+      <span>My <span>League </span>Card</span>
+    </a>
+    <div class="accounts">
+      <button id="roster" aria-haspopup="dialog" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#players"/></svg>
+        My roster <span></span>
+      </button>
+      <button id="history" aria-haspopup="dialog" aria-label="Transaction log" title="Transaction log" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#clock"/></svg>
+        <span><span>Transaction </span>log</span>
+      </button>
+    </div>
+    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M8 1h3v2H9v2H8v4h1v2h2v1h4v-1h2V9h2v3h-1v3h-2v2h-3v1H7v-1H4v-2H2v-3H1V7h1V5h2V3h2V2h2z"/>
       </svg>
-    </span>
+      <svg class="sun icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v2H2zM16 2h2v2h-2zM2 16h2v2H2zM16 16h2v2h-2zM8 5h4v1h2v2h1v4h-1v2h-2v1H8v-1H6v-2H5V8h1V6h2z"/>
+      </svg>
+    </button>
   </header>
   <main class="season-page market" aria-labelledby="market-heading">
     <div class="season-heading">
       <img src="images/waivers.svg" alt="" width="56" height="56">
       <h1 id="market-heading">Waiver Market</h1>
-      <div class="accounts">
-        <button id="roster" aria-haspopup="dialog" disabled>
-          <svg class="icon" aria-hidden="true"><use href="#players"/></svg>
-          My roster <span></span>
-        </button>
-        <button id="history" aria-haspopup="dialog" aria-label="Transaction log" title="Transaction log" disabled>
-          <svg class="icon" aria-hidden="true"><use href="#clock"/></svg>
-          <span><span>Transaction </span>log</span>
-        </button>
-      </div>
-      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
-        <svg class="moon icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path d="M8 1h3v2H9v2H8v4h1v2h2v1h4v-1h2V9h2v3h-1v3h-2v2h-3v1H7v-1H4v-2H2v-3H1V7h1V5h2V3h2V2h2z"/>
-        </svg>
-        <svg class="sun icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v2H2zM16 2h2v2h-2zM2 16h2v2H2zM16 16h2v2h-2zM8 5h4v1h2v2h1v4h-1v2h-2v1H8v-1H6v-2H5V8h1V6h2z"/>
-        </svg>
-      </button>
     </div>
     <div class="market-list">
       <form id="filters" role="search" autocomplete="off">
