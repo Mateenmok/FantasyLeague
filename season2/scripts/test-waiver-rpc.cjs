@@ -8,6 +8,7 @@ const path = require('node:path');
 const { seedSql, poolFile, sqlFile } = require('./seed-waivers.cjs');
 
 const migration = path.join(path.dirname(sqlFile), '20261219010000_season2_waivers.sql');
+const shdwempMigration = path.join(path.dirname(sqlFile), '20261223160100_season2_shdwemp.sql');
 const { pool } = JSON.parse(fs.readFileSync(poolFile, 'utf8'));
 const prices = fs.readFileSync(sqlFile, 'utf8');
 assert.equal(prices, seedSql(pool));
@@ -36,6 +37,7 @@ assert.throws(() => seedSql([{id: 'ok', points: 2, conditional: {with: 'absent',
     await db.exec('create role anon; create role authenticated; grant usage on schema public to anon, authenticated');
     await db.exec(fs.readFileSync(migration, 'utf8'));
     await db.exec(prices);
+    await db.exec(fs.readFileSync(shdwempMigration, 'utf8'));
     const seeded = await db.query('select count(*)::int as n from season2_waivers.prices');
     assert.equal(seeded.rows[0].n, pool.length);
     for (const role of ['anon', 'authenticated']) {
@@ -47,7 +49,8 @@ assert.throws(() => seedSql([{id: 'ok', points: 2, conditional: {with: 'absent',
       assert.ok(Number.isFinite(Date.parse((await read()).serverTime)));
       assert.deepEqual(await snapshot(), {
         settings: {currentWeek: 0, pointCap: 50, rosterCap: 10, startAt: null, endAt: null},
-        teams: {pufferz: 'The Worm Depot'}, rosters: {pufferz: []},
+        teams: {pufferz: 'The Worm Depot', shdwemp: "Hydrapplebee's"},
+        rosters: {pufferz: [], shdwemp: []},
         managerConfigured: false, mascot: null, allowance: {used: 0, limit: 1},
         transactions: [], hasMore: false,
       });
@@ -77,6 +80,9 @@ assert.throws(() => seedSql([{id: 'ok', points: 2, conditional: {with: 'absent',
     await rules("start_at = now() - interval '2 hours', end_at = now() - interval '1 hour'");
     await assert.rejects(move('dondozo'), /closed/);
     await rules(open);
+    assert.equal((await read('shdwemp')).managerConfigured, false);
+    await assert.rejects(move('dondozo', null, 'HYDRA', 'shdwemp'), /authorization/);
+    await assert.rejects(move('dondozo', null, code, 'shdwemp'), /authorization/);
     await assert.rejects(move(null), /valid roster move/);
     await assert.rejects(move('dondozo', 'dondozo'), /valid roster move/);
     await assert.rejects(move('missing'), /no Season 2 price/);
@@ -86,6 +92,7 @@ assert.throws(() => seedSql([{id: 'ok', points: 2, conditional: {with: 'absent',
 
     const first = await move('dondozo');
     assert.deepEqual(first.rosters.pufferz, ['dondozo']);
+    assert.deepEqual(first.rosters.shdwemp, []);
     assert.equal(first.mascot, null);
     assert.deepEqual(first.allowance, {used: 1, limit: 1});
     assert.equal(first.transactions[0].action, 'added');

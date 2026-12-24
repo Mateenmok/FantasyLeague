@@ -9,8 +9,8 @@ Vercel runs `build.sh` to copy the league pages and browser assets into `public/
 
 ## Season 2 cards
 
-Edit `season2/home/trainers.js` and rerun `sh build.sh`. Each public profile has a stable ID, an uppercase card code, a sprite, company branding and season results. Leave unknown text or placements as `null`. The optional `achievements` and `roster` fields accept lists of display names. No Season 1 roster is used.
+Edit `season2/home/trainers.js` and rerun `sh build.sh`. Each public profile has a stable ID, an uppercase card code, a sprite, company branding and season results. Leave unknown text or placements as `null`. The optional `achievements` field accepts a list of display names. Register the same ID in `season2_waivers.teams` for [Season 2 rosters](season2/scripts/waivers.md). No Season 1 roster is used.
 
 These codes only select a public card in the current tab. Never put private credentials in the profile file or use the selection to authorize league actions. Reserve new codes against existing access routes, teams and guest names before release. The WORM reservation is in `season1/supabase/migrations/20261218220000_reserve_worm_access_code.sql`.
 
-The card uses the [Blaine sprite](https://play.pokemonshowdown.com/sprites/trainers/blaine.png) from [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/), a web-sized copy of `season2/NewLogos/WormDepot.png`, and Jersey 10 under the license in `season2/home/fonts/`. Keep sprites intact and credit any listed artists when adding more trainers.
+The [Pokémon Showdown trainer sprites](https://play.pokemonshowdown.com/sprites/trainers/) include [Blaine](https://play.pokemonshowdown.com/sprites/trainers/blaine.png) for Pufferz and [Cynthia Masters](https://play.pokemonshowdown.com/sprites/trainers/cynthia-masters.png) by Brumirage for SHDWEMP. Keep sprites intact and credit any listed artists when adding more trainers. The cards use the supplied Worm Depot and Hydrapplebee's logos and Jersey 10 under the license in `season2/home/fonts/`.

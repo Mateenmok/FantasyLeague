@@ -56,28 +56,33 @@ async function enter(code) {
   assert.equal((await enter('NETO')).destination, 'home.html');
   assert.equal((await enter('DRAFTTEST1')).destination, 'home.html');
   assert.equal((await enter('PREP')).destination, 'matchup-prep.html');
-  for (const code of ['WORM', '  WoRm ']) {
-    const result = await enter(code);
-    assert.equal(result.destination, 'season2/');
-    assert.deepEqual(result.requests, []);
-    assert.deepEqual([...result.local], result.before.local);
-    assert.deepEqual([...result.session], [...result.before.session, ['pokeleague.season2.trainerId', 'pufferz']]);
-    const profile = result.profiles.current();
-    assert.equal(profile.name, 'Pufferz');
-    assert.equal(profile.corporation.name, 'The Worm Depot');
-    assert.equal(profile.isAdmin, undefined);
-    assert.equal(profile.teamId, undefined);
-    result.profiles.clear();
-    assert.equal(result.profiles.current(), undefined);
-    assert.deepEqual([...result.session], result.before.session);
+  for (const { code, id, name, company } of [
+    { code: 'WoRm', id: 'pufferz', name: 'Pufferz', company: 'The Worm Depot' },
+    { code: 'HyDrA', id: 'shdwemp', name: 'SHDWEMP', company: "Hydrapplebee's" },
+  ]) {
+    for (const input of [code.toUpperCase(), '  ' + code + ' ']) {
+      const result = await enter(input);
+      assert.equal(result.destination, 'season2/');
+      assert.deepEqual(result.requests, []);
+      assert.deepEqual([...result.local], result.before.local);
+      assert.deepEqual([...result.session], [...result.before.session, ['pokeleague.season2.trainerId', id]]);
+      const profile = result.profiles.current();
+      assert.equal(profile.name, name);
+      assert.equal(profile.corporation.name, company);
+      assert.equal(profile.isAdmin, undefined);
+      assert.equal(profile.teamId, undefined);
+      result.profiles.clear();
+      assert.equal(result.profiles.current(), undefined);
+      assert.deepEqual([...result.session], result.before.session);
+    }
+    const guest = await enter('GUEST1');
+    assert.equal(guest.nodes.get('[data-guest-dialog]').opened, true);
+    assert.equal(guest.destination, undefined);
+    const guestForm = guest.nodes.get('[data-guest-form]');
+    guestForm.querySelector('input').value = code;
+    await guestForm.events.submit({ preventDefault() {} });
+    assert.match(guestForm.querySelector('[data-guest-status]').textContent, /reserved/);
   }
-  const guest = await enter('GUEST1');
-  assert.equal(guest.nodes.get('[data-guest-dialog]').opened, true);
-  assert.equal(guest.destination, undefined);
-  const guestForm = guest.nodes.get('[data-guest-form]');
-  guestForm.querySelector('input').value = 'wOrM';
-  await guestForm.events.submit({ preventDefault() {} });
-  assert.match(guestForm.querySelector('[data-guest-status]').textContent, /reserved/);
   const invalid = await enter('not-an-account');
   assert.equal(invalid.destination, undefined);
   assert.deepEqual([...invalid.local], invalid.before.local);
@@ -101,6 +106,9 @@ async function enter(code) {
     await db.exec(source('supabase/migrations/20261218220000_reserve_worm_access_code.sql'));
     await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Worm']), /guest_worm_code_reserved/);
     await assert.rejects(db.query("insert into league_teams(team_access_code) values(' worm ')"), /team_worm_code_reserved/);
+    await db.exec(source('supabase/migrations/20261223160000_reserve_hydra_access_code.sql'));
+    await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Hydra']), /guest_hydra_code_reserved/);
+    await assert.rejects(db.query("insert into league_teams(team_access_code) values(' hydra ')"), /team_hydra_code_reserved/);
     const account = (await db.query('select register_flash_family_guest($1,$2) as account', ['GUEST1', 'Viewer Test'])).rows[0].account;
     assert.equal(account.isAdmin, false);
     assert.equal(account.teamId, null);

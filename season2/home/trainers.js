@@ -21,6 +21,26 @@
       bestKnownFor: "Masterful strategies, such as Air Balloon Torkoal or No Moves Scolipede",
       achievements: [],
     },
+    {
+      id: "shdwemp",
+      code: "HYDRA",
+      name: "SHDWEMP",
+      sprite: "images/cynthia-masters.png",
+      corporation: {
+        name: "Hydrapplebee's",
+        logo: "images/hydrapplebees.webp",
+        portraitBackground: "images/hydrapplebees-grill.webp",
+        portraitSign: "left 27% / 32% auto",
+        accent: "#ff535c",
+      },
+      title: "Season 1 Champion",
+      seasons: [
+        { season: 0, team: "NC Dark Aura", placement: "5th" },
+        { season: 1, team: "NC Ceruledge", placement: "1st" },
+      ],
+      bestKnownFor: "Admirer of Heliolisk, Toxapex, and Rotom-Fan. Has never missed a raw hypnosis in his life.",
+      achievements: [],
+    },
   ];
 
   const selectionKey = "pokeleague.season2.trainerId";

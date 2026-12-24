@@ -8,6 +8,10 @@ export function createLeagueCard(trainer) {
   card.style.setProperty("--company-color", corporation.accent);
   if (corporation.portraitBackground) {
     card.style.setProperty("--portrait-background", `url("${corporation.portraitBackground}") center`);
+    if (corporation.portraitSign) {
+      card.style.setProperty("--portrait-sign", `url("${corporation.logo}") ${corporation.portraitSign}`);
+      card.style.setProperty("--logo-blend", "screen");
+    }
   }
   card.style.setProperty("--name-scale", Math.min(1, 7 / name.length));
   card.querySelectorAll("[data-name]").forEach(el => { el.textContent = name; });
@@ -27,6 +31,8 @@ export function createLeagueCard(trainer) {
     club.textContent = team;
     label.append(club);
     result.textContent = placement || "—";
+    const place = Number.parseInt(placement, 10);
+    if (place) result.dataset.place = place >= 8 ? "8+" : place;
     row.append(label, result);
     record.append(row);
   }
