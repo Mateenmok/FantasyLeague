@@ -94,7 +94,7 @@ export function createPanel({ trainer, byId, dex, getState, onSuccess, refresh }
         const row = byId.get(move.pokemon_slug);
         if (row) item.append(sprite(row));
         const label = element("span", "", `${page.teams[move.team_id]} ${move.action} ${name(move.pokemon_slug)}`);
-        const source = move.source === "trade" ? "Trade" : "Waivers";
+        const source = move.source === "trade" ? "Trade" : "Waiver Market";
         label.append(element("small", "", `${source} · ${dateFormat.format(new Date(move.created_at))}`));
         item.append(label);
         list.append(item);

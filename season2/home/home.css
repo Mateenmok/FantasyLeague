@@ -1,19 +1,3 @@
-@font-face {
-  font-family: "Jersey 10";
-  src: url(fonts/jersey-10.woff2) format("woff2");
-  font-display: swap;
-}
-
-:root {
-  --cream: #fff8e8;
-  --pixel: "Jersey 10", monospace;
-  --edge: clamp(16px, 3.5vw, 65px);
-  --top: max(12px, env(safe-area-inset-top));
-  color: var(--cream);
-  font-family: var(--pixel);
-  background: #081641;
-}
-
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body, h1, h2, h3, p, dl, dd, ul { margin: 0; }
@@ -21,53 +5,10 @@ button { padding: 0; border: none; background: none; font: inherit; color: inher
 button, a { min-height: 44px; }
 :focus-visible { outline: 2px solid #91f9ff; outline-offset: -3px; }
 
-/* The bay behind the page stays independent of each company's portrait. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: -6px;
-  z-index: -1;
-  background: url(../corporate-clash.png) center 72% / cover no-repeat;
-  opacity: .42;
-  filter: blur(2px);
-}
-
-.season-header {
-  position: absolute;
-  top: var(--top);
-  left: max(var(--edge), env(safe-area-inset-left));
-  right: max(var(--edge), env(safe-area-inset-right));
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: min(1.5vh, 16px);
-}
-
-.season-header a {
-  color: var(--cream);
-  text-decoration: none;
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 22px;
-}
-
-.season-header a::before, .destination::after {
-  content: "";
-  width: .46em;
-  height: .64em;
-  background: #ff7852;
-  clip-path: polygon(0 0, 33% 0, 33% 14%, 66% 14%, 66% 29%, 100% 29%,
-    100% 71%, 66% 71%, 66% 86%, 33% 86%, 33% 100%, 0 100%);
-}
-.season-header a::before { transform: rotate(180deg); }
-.season-caption { margin-left: auto; }
-.season-caption svg { width: clamp(300px, 32vw, 370px); display: block; }
-
 .season-home {
   min-height: 100vh;
   min-height: 100svh;
-  padding: calc(var(--top) + 60px) var(--edge) max(48px, env(safe-area-inset-bottom));
+  padding: calc(var(--top) + 60px) var(--gutter) max(48px, env(safe-area-inset-bottom));
   display: grid;
   place-items: center;
   grid-template-columns: minmax(0, clamp(300px, 49svh, 428px)) minmax(0, 510px);
@@ -105,7 +46,7 @@ body::before {
   margin-bottom: 1.2cqw;
   font: clamp(24px, 8cqw, 40px)/.96 var(--pixel);
   text-transform: uppercase;
-  color: var(--cream);
+  color: var(--season-ink);
 }
 .destination::after { font-size: clamp(17px, 4.6cqw, 24px); }
 .destination:is(:hover, :focus-visible) {
@@ -115,29 +56,6 @@ body::before {
 .destination:focus-visible { outline-offset: 3px; }
 .destination:active { transform: translateY(2px); box-shadow: 0 2px #07132f; }
 
-/* Keep the return link available while browsing a long gallery. */
-.season-header:has([data-return]:not([hidden])) {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 2;
-  padding: var(--top) max(var(--edge), env(safe-area-inset-right)) 10px max(var(--edge), env(safe-area-inset-left));
-  background: #0b205bef;
-  border-bottom: 1px solid #adc8ff40;
-}
-.directory {
-  width: min(calc(100% - 2 * var(--edge)), 1440px);
-  margin: auto;
-  padding-block: calc(var(--top) + 82px) max(40px, env(safe-area-inset-bottom));
-}
-.directory-heading {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 1.5vw, 22px);
-  margin-bottom: clamp(20px, 2.4vw, 38px);
-  text-transform: uppercase;
-}
-.directory-heading h1 { font: clamp(32px, 5.3vw, 72px)/.95 var(--pixel); outline: none; }
-.directory-heading img { width: clamp(36px, 5vw, 64px); height: auto; }
 .directory-total {
   margin-left: auto;
   font-size: clamp(20px, 2.2vw, 30px);
@@ -184,18 +102,12 @@ body::before {
   }
 }
 @media (max-width: 1279px) {
-  .directory { max-width: 1100px; }
   .directory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 949px) {
-  .directory { max-width: 790px; }
   .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .directory { max-width: 400px; padding-top: calc(var(--top) + 76px); }
-  .directory-heading { display: grid; grid-template-columns: auto 1fr; row-gap: 4px; }
-  .directory-heading img { grid-row: span 2; width: 40px; }
-  .directory-heading h1 { font-size: clamp(26px, 8.6vw, 36px); }
   .directory-total { margin: 0; font-size: 17px; }
   .directory-grid .league-card { grid-column: 1 / -1; }
   .vacancy { min-height: 90px; font-size: 21px; border-radius: 12px; }
@@ -334,7 +246,7 @@ body::before {
   text-align: center;
 }
 
-/* Carry the Waivers arch across the portrait in the company's color. */
+/* Carry the Waiver Market arch across the portrait in the company's color. */
 .nameplate::before {
   content: "";
   position: absolute;
@@ -419,8 +331,6 @@ body::before {
 
 .card-commands svg { width: .91em; fill: var(--company-color); }
 .card-commands button:hover, .roster button:hover { background: #292b30; }
-.season-header a:hover { color: #92fbff; }
-
 /* Career record */
 .card-back .card-print {
   display: flex;
@@ -504,10 +414,6 @@ body:has(.roster[open]) { overflow: hidden; }
 .roster button { width: 100%; font-size: 22px; background: var(--recess); }
 
 @media (max-width: 640px) {
-  /* The card already says Season 2. Keep just the 224-unit Corporate Clash wordmark. */
-  .season-caption { width: min(50vw, 224px); overflow: hidden; }
-  .season-caption svg { width: calc(100% * 372 / 224); transform: translateX(-39.785%); }
-  .season-header a { font-size: 19px; gap: 6px; }
   .season-home {
     grid-template-columns: minmax(0, clamp(284px, 43svh, 374px));
     align-content: center;
@@ -520,12 +426,10 @@ body:has(.roster[open]) { overflow: hidden; }
 
 @media (max-height: 640px) {
   .season-home { padding-top: calc(var(--top) + 48px); padding-bottom: 10px; }
-  .season-header { padding-top: 0; }
 }
 
 /* Position the return link alongside the card on short landscape displays. */
 @media (max-height: 520px) and (min-width: 641px) {
-  .season-caption { display: none; }
   .season-header:has([data-exit]:not([hidden])) { justify-content: flex-end; }
   .season-home { padding-block: 6px; grid-template-columns: min(300px, 72svh - 48px) minmax(0, 400px); }
   .season-menu { margin-top: max(0px, 380px - 100svh); }
@@ -536,5 +440,4 @@ body:has(.roster[open]) { overflow: hidden; }
   .season-home .card-commands { font-size: clamp(14px, 6.6cqw, 20px); }
   .season-home .career { gap: 2cqw; }
   .season-home .blurb, .season-home .career ul { font-size: 14px; }
-  .directory { padding-top: calc(var(--top) + 70px); }
 }

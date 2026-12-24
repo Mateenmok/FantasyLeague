@@ -1,0 +1,111 @@
+@font-face {
+  font-family: "Jersey 10";
+  src: url(fonts/jersey-10.woff2) format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --season-ink: #fff8e8;
+  --pixel: "Jersey 10", monospace;
+  --gutter: clamp(16px, 3.5vw, 65px);
+  --top: max(12px, env(safe-area-inset-top));
+  --nav-height: calc(var(--top) + 55px);
+  color: var(--season-ink);
+  font-family: var(--pixel);
+  background: #081641;
+}
+
+/* Blue Hour waterfront and navigation shared by all Season 2 destinations. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -6px;
+  z-index: -1;
+  background: url(../corporate-clash.png) center 72% / cover no-repeat;
+  opacity: .42;
+  filter: blur(2px);
+}
+
+.season-header {
+  position: absolute;
+  top: var(--top);
+  left: max(var(--gutter), env(safe-area-inset-left));
+  right: max(var(--gutter), env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: min(1.5vh, 16px);
+}
+
+.season-header a {
+  color: var(--season-ink);
+  text-decoration: none;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  font: 22px var(--pixel);
+}
+
+.season-header a::before, .destination::after {
+  content: "";
+  width: .46em;
+  height: .64em;
+  background: #ff7852;
+  clip-path: polygon(0 0, 33% 0, 33% 14%, 66% 14%, 66% 29%, 100% 29%,
+    100% 71%, 66% 71%, 66% 86%, 33% 86%, 33% 100%, 0 100%);
+}
+.season-header a::before { transform: rotate(180deg); }
+.season-caption { margin-left: auto; }
+.season-caption svg { width: clamp(300px, 32vw, 370px); display: block; }
+
+/* A visible return link pins the bar above long lists. */
+.season-header:has([data-return]:not([hidden])) {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--nav-height);
+  z-index: 4;
+  padding: var(--top) max(var(--gutter), env(safe-area-inset-right)) 10px max(var(--gutter), env(safe-area-inset-left));
+  background: #0b205bef;
+  border-bottom: 1px solid #adc8ff40;
+}
+.season-page {
+  width: min(calc(100% - 2 * var(--gutter)), 1440px);
+  margin: auto;
+  padding-block: calc(var(--top) + 82px) max(40px, env(safe-area-inset-bottom));
+}
+.season-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 22px);
+  margin-bottom: clamp(20px, 2.4vw, 38px);
+  color: var(--season-ink);
+  text-transform: uppercase;
+}
+.season-heading h1 { font: clamp(32px, 5.3vw, 72px)/.95 var(--pixel); outline: none; }
+.season-heading > img { width: clamp(36px, 5vw, 64px); height: auto; }
+.season-header a:hover { color: #92fbff; }
+
+@media (max-width: 1279px) {
+  .season-page { max-width: 1100px; }
+}
+@media (max-width: 949px) {
+  .season-page { max-width: 790px; }
+}
+@media (max-width: 640px) {
+  .season-page { max-width: 400px; padding-top: calc(var(--top) + 76px); }
+  .season-heading { display: grid; grid-template-columns: auto 1fr; row-gap: 4px; }
+  .season-heading > img { grid-row: span 2; width: 40px; }
+  .season-heading h1 { font-size: clamp(26px, 8.6vw, 36px); }
+  /* Crop the existing lockup to its Corporate Clash wordmark on narrow screens. */
+  .season-caption { width: min(50vw, 224px); overflow: hidden; }
+  .season-caption svg { width: calc(100% * 372 / 224); transform: translateX(-39.785%); }
+  .season-header a { font-size: 19px; gap: 6px; }
+}
+@media (max-height: 640px) {
+  .season-header { padding-top: 0; }
+}
+@media (max-height: 520px) and (min-width: 641px) {
+  .season-caption { display: none; }
+  .season-page { padding-top: calc(var(--top) + 70px); }
+}

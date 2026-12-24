@@ -1,9 +1,4 @@
 @font-face {
-  font-family: "Jersey 10";
-  src: url(fonts/jersey-10.woff2) format("woff2");
-  font-display: swap;
-}
-@font-face {
   font-family: Body;
   src: url(../fonts/ohko/regular.woff) format("woff");
   font-display: swap;
@@ -19,13 +14,8 @@
   --paper: #fcfdff;
   --ink: #10244a;
   --cream: #f9fbff;
-  --pixel: "Jersey 10", monospace;
   --display: var(--pixel);
-  --head: clamp(218px, 18.7vw, 312px);
-  --water: clamp(1024px, 100vw, 2200px);
-  --width: min(91.5%, 1260px);
   color: white;
-  background: #0b2678;
   font-family: Body, Arial, sans-serif;
   color-scheme: light;
 }
@@ -36,7 +26,6 @@ body {
   min-height: 100svh;
   position: relative;
   isolation: isolate;
-  padding-bottom: max(40px, env(safe-area-inset-bottom));
 }
 body:has(dialog[open]) { overflow: hidden; }
 button, input, select { font: inherit; color: inherit; }
@@ -47,76 +36,41 @@ button:disabled { cursor: default; opacity: .65; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 svg { display: block; flex: none; }
 .symbols { position: absolute; width: 0; height: 0; }
-.bound { width: var(--width); margin-inline: auto; }
 .icon { width: 21px; height: 21px; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 
-/* The shoreline scrolls away. Only its water continues behind the grid. */
-.lagoon, .shore { z-index: -2; pointer-events: none; inset: 0; }
-.lagoon {
-  position: fixed;
-  background: linear-gradient(180deg, #135aca, #134cba 41%, #07247f 78%, #071b60);
+/* The market actions occupy the Directory's assignment-count position. */
+.accounts, .accounts button, #theme {
+  display: flex;
+  align-items: center;
 }
-.lagoon::after, .shore { background: url(images/waiver-harbor.png) no-repeat; }
-.lagoon::after {
+.accounts {
+  margin-left: auto;
+  gap: clamp(12px, 1.7vw, 26px);
+  font: clamp(19px, 1.65vw, 24px)/1 var(--pixel);
+  white-space: nowrap;
+}
+.accounts button { gap: 8px; text-transform: uppercase; }
+.accounts .icon, #roster span { color: #b7dcff; }
+.accounts::before {
   content: "";
-  position: absolute;
-  inset: 0;
-  background-size: 100% 201%;
-  background-position: center bottom;
-  mix-blend-mode: screen;
-  opacity: .48;
-  mask-image: linear-gradient(transparent 6%, black 44%, #0008);
+  width: 1px;
+  height: 18px;
+  background: #adc8ff66;
+  order: 1;
 }
-.shore {
-  position: absolute;
-  bottom: auto;
-  height: calc(var(--head) + .29 * var(--water));
-  background-size: var(--water) auto;
-  background-position: center calc(var(--head) - var(--water) * .276);
-  mask-image: linear-gradient(black 0 calc(var(--head) + .18 * var(--water)), transparent calc(var(--head) + .283 * var(--water)));
-}
-.panorama { height: var(--head); position: relative; }
-.upper {
-  height: 57px;
-  background: #0b2777c4;
-  box-shadow: 0 1px 0 #a8e1ff4a;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-.navline, #trainer, .accounts, .accounts button { display: flex; align-items: center; }
-.navline { justify-content: space-between; height: 100%; font: 21px/1 var(--pixel); }
-.brand { width: 139px; margin: 0 6px 2px 0; }
-#trainer { gap: 14px; min-height: 44px; color: inherit; text-decoration: none; }
-#trainer span { border-left: 1px solid #9fbff079; padding-left: 18px; }
-.navline .icon { color: #b7ecff; }
-.mini { display: none; }
-.accounts { gap: 25px; }
-.accounts button { gap: 9px; }
-#roster span { color: #aadaff; font-variant-numeric: tabular-nums; }
-.accounts::before { content: ""; order: 1; height: 17px; width: 1px; background: #aec6fd75; }
 #history { order: 2; }
-.upper :is(button:enabled, #trainer):is(:hover, :focus-visible) { color: #a9f5ff; }
-.headline {
-  position: absolute;
-  top: calc(53% + 11px);
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(265px, 24vw, 399px);
-  text-align: center;
-  filter: drop-shadow(0 3px 0 #122d985c) drop-shadow(0 5px 16px #12349f66);
-}
-.headline svg { width: 100%; }
-.headline .sub { width: 90%; margin: 4.2% auto 0; }
+#theme { width: 44px; justify-content: center; margin-right: -10px; }
+.market .season-heading button:enabled:is(:hover, :focus-visible) { color: #92fbff; }
+.market .season-heading button { scroll-margin-top: var(--nav-height); }
 
 /* Search rail and live availability */
-main.bound { margin-top: 15px; position: relative; }
 #filters {
   position: sticky;
-  top: 0;
+  top: var(--nav-height);
   z-index: 3;
   isolation: isolate;
   display: flow-root;
@@ -128,7 +82,7 @@ main.bound { margin-top: 15px; position: relative; }
   position: absolute;
   inset: 0 -1.3%;
   border-radius: 0 0 18px 18px;
-  background: #0b388dcf;
+  background: #0b205bf5;
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   pointer-events: none;
@@ -229,10 +183,17 @@ main.bound { margin-top: 15px; position: relative; }
 .type-icons { gap: 5.5cqw; white-space: nowrap; }
 .type-icons > span { gap: 2cqw; }
 #grid {
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  display: grid;
+  /* Use the wider Directory canvas without enlarging the printed cards. */
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
   gap: clamp(12px, 1.33vw, 22px) clamp(10px, 1.06vw, 18px);
 }
-.pass { position: relative; container-type: inline-size; min-width: 0; scroll-margin-top: 135px; align-self: start; }
+.pass {
+  position: relative; container-type: inline-size; min-width: 0; align-self: start;
+  scroll-margin-top: calc(var(--nav-height) + var(--filter-height, 120px) + 12px);
+}
+/* Arrow keys target the card, while Tab targets its controls. */
+.pass > button { scroll-margin-top: inherit; }
 .pass > .check {
   display: block; position: relative; width: 100%; color: var(--ink); border-radius: 5cqw;
   filter: drop-shadow(0 3px 0 #04206377) drop-shadow(0 4px 6px #00144945);
@@ -303,72 +264,46 @@ dialog::backdrop { background: #031542b8; -webkit-backdrop-filter: blur(6px); ba
 .waiver-details .wd-move-name h4 { font-size: 25px; }
 dialog.waiver-details .wd-strip { background: #143c99; }
 
-/* Keep two rows in view on widescreen laptops. */
-@media (min-width: 1130px) and (min-aspect-ratio: 3/2) {
-  :root { --width: min(92%, 1260px, max(1032px, 129svh)); --head: clamp(218px, 18.4vw, 299px); }
-  .upper { height: 50px; }
-  main.bound { margin-top: 8px; }
-  .filter-bar { height: 55px; gap: clamp(10px, 1vw, 16px); }
-  .ranks button, .options .choose, .options button { padding-inline: clamp(6px, .55vw, 11px); }
-  .stripe { min-height: 44px; margin-bottom: 1px; }
+@media (min-width: 994px) and (min-aspect-ratio: 3/2) {
+  .filter-bar { height: 54px; }
+  .stripe { min-height: 44px; margin: 0; }
   #grid { row-gap: 15px; }
 }
-@media (min-width: 1129px) and (min-aspect-ratio: 17/10) {
-  .filter-bar { gap: 8px; font-size: 19px; }
-  .ranks button, .options .choose, .options button { padding-inline: 6px; }
-}
-@media (max-width: 1275px) {
-  :root { --width: 94%; }
+@media (max-width: 1279px) {
   .filter-bar { gap: 9px; font-size: 19px; padding-right: 7px; }
   .ranks button, .options button, .options .choose { padding-inline: 7px; gap: 5px; }
   .ranks::before { margin-right: 7px; }
-  .find input { font-size: 19px; }
 }
 @media (max-width: 1130px) {
   .ranks button .insignia { display: none; }
   .ranks button, .options button, .options .choose { padding-inline: 6px; }
-  .navline { font-size: 20px; }
 }
 @media (max-width: 993px) {
-  :root { --width: 95%; --head: 205px; --water: 109vw; }
-  #grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .filter-bar { height: auto; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 6px 11px 5px; }
   .ranks { grid-column: 1 / -1; grid-row: 2; justify-content: space-around; border-top: 1px solid #cbd9ed; padding-top: 4px; }
   .ranks button { flex: 1; }
   .ranks button .insignia { display: block; }
   .ranks::before { display: none; }
-  .headline { width: 27vw; }
   .stripe { font-size: 18px; min-height: 44px; }
-  .upper { height: 49px; }
-  .pass { scroll-margin-top: 168px; }
 }
 @media (max-width: 765px) {
-  :root { --head: calc(49px + 27.6vw); --water: 100vw; }
-  .upper { background: #143caa; }
-  .accounts { gap: 14px; }
-  .navline { font-size: 18px; }
-  #trainer .brand { width: 110px; }
-  #trainer span, .schedule { display: none; }
-  .headline { width: 34vw; top: calc(50% + 14px); }
-  #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .accounts { gap: 10px; font-size: 18px; }
+  .accounts button { gap: 5px; }
+  .accounts .icon { width: 17px; }
+  .schedule { display: none; }
   .ranks button, .options button, .options .choose { padding-inline: 5px; }
   .stripe { gap: 10px; }
 }
-@media (max-width: 600px) {
-  :root { --width: 94%; }
-  .lagoon { background: linear-gradient(#1446bb 10%, #0f3498 42%, #1752b4 76%, #0a217c); }
-  .navline, .accounts { gap: 8px; white-space: nowrap; }
-  .mini { display: block; font: 14px/1 var(--pixel); letter-spacing: .03em; color: #c1ecff; }
-  .navline { font-size: 17px; }
-  #trainer { gap: 6px; }
-  #trainer .brand { width: 99px; margin: 0; }
-  #history span { display: none; }
-  #history { padding: 0 5px; }
-  .navline .icon { width: 17px; }
-  .accounts button { gap: 5px; }
-  .accounts::before { margin-left: 3px; }
-  .headline { top: calc(50% + 18px); width: 42vw; filter: drop-shadow(0 2px 0 #15399752) drop-shadow(0 3px 12px #14369a4a); }
-  .headline .sub { width: 96%; margin-top: 4%; }
+@media (max-width: 640px) {
+  .market .season-heading {
+    grid-template-columns: auto 1fr auto;
+    gap: 0 10px;
+    margin-bottom: 6px;
+  }
+  .accounts { grid-column: 2; margin: 0; font-size: 17px; }
+  .accounts button { min-height: 34px; }
+  .accounts::before { height: 12px; }
+  #theme { grid-column: 3; grid-row: 1 / 3; }
   .filter-bar { grid-template-columns: 1fr; gap: 0; padding: 0 6px 2px; border-radius: 10px; }
   .options { grid-row: 3; justify-content: space-evenly; border-top: 1px solid #bdcfed99; }
   .options .choose, .options button { flex: 1; min-height: 36px; }
@@ -386,25 +321,22 @@ dialog.waiver-details .wd-strip { background: #143c99; }
   .ordering { gap: 3px; padding: 0; min-height: 40px; }
   .ordering .icon { width: 15px; height: 15px; }
   .reg { display: none; }
-  #grid { gap: 12px 10px; }
-  main.bound { margin-top: 7px; }
-  .pass { scroll-margin-top: 179px; }
-  main:has(#window.extended) .pass { scroll-margin-top: 208px; }
+  #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
 }
-/* Keep card sizes near the native detail available in the sprite sheet. */
-@media (max-width: 500px) {
-  #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 389px) {
+  .accounts { gap: 7px; }
+  .accounts button { gap: 4px; }
+  #history span span { display: none; }
 }
 @media (max-width: 363px) {
+  .find input { font-size: 17px; }
   .stripe { font-size: 15px; gap: 3px; }
-  .ordering .icon, .mini { display: none; }
+  .ordering .icon { display: none; }
   .ranks button { padding-inline: 3px; }
   .pool-left { gap: 3px; }
-  .accounts { gap: 5px; }
-  .navline .brand { max-width: 88px; }
 }
 @media (max-height: 430px) {
-  #filters { position: relative; }
+  #filters { position: relative; top: 0; }
   #filters.pinned::before { display: none; }
-  .pass, main:has(#window.extended) .pass { scroll-margin-top: 10px; }
+  .pass { scroll-margin-top: calc(var(--nav-height) + 10px); }
 }

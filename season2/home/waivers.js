@@ -40,7 +40,7 @@ if (!trainer) {
   start().catch(error => {
     console.error(error);
     count.textContent = "Reload to retry";
-    status.textContent = "Waivers unavailable";
+    status.textContent = "Waiver Market unavailable";
   });
 }
 
@@ -207,13 +207,22 @@ async function start() {
     if (token === request) update(latest);
   }
 
+  // Measure the start of the list, since the sticky form moves while scrolling.
+  const header = find(".season-header");
+  const list = form.parentElement;
+  const pinAt = () => list.offsetTop - header.offsetHeight;
+  new ResizeObserver(() => {
+    grid.style.setProperty("--filter-height", form.offsetHeight + "px");
+  }).observe(form);
+
   function filterChanged() {
     render();
-    if (window.scrollY > form.parentElement.offsetTop) window.scrollTo(0, form.parentElement.offsetTop);
+    const top = pinAt();
+    if (window.scrollY > top) window.scrollTo(0, top);
   }
 
   function stick() {
-    form.classList.toggle("pinned", window.scrollY >= form.parentElement.offsetTop - 1);
+    form.classList.toggle("pinned", window.scrollY >= pinAt() - 1);
   }
   window.addEventListener("scroll", stick, { passive: true });
   window.addEventListener("resize", stick);

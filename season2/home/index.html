@@ -7,6 +7,7 @@
   <title>PokéLeague | Season 2 · League Card</title>
   <link rel="icon" href="../images/favicon.webp" type="image/webp">
   <link rel="preload" as="font" type="font/woff2" href="fonts/jersey-10.woff2" crossorigin>
+  <link rel="stylesheet" href="season.css">
   <link rel="stylesheet" href="home.css">
   <script defer src="trainers.js"></script>
   <script type="module" src="home.js"></script>
@@ -27,8 +28,8 @@
       <a class="destination" href="waivers.html" aria-labelledby="waivers-title" aria-describedby="waivers-summary">
         <img src="images/waivers.svg" alt="" width="64" height="64">
         <span>
-          <strong id="waivers-title">Waivers</strong>
-          <span id="waivers-summary">Browse available Pokémon and manage your roster.</span>
+          <strong id="waivers-title">Waiver Market</strong>
+          <span id="waivers-summary">Scout available Pokémon and strengthen your corporation's roster.</span>
         </span>
       </a>
       <a class="destination" href="#directory" aria-labelledby="directory-title" aria-describedby="directory-summary">
@@ -41,8 +42,8 @@
     </nav>
   </main>
 
-  <main class="directory" aria-labelledby="directory-heading" hidden>
-    <div class="directory-heading">
+  <main class="season-page directory" aria-labelledby="directory-heading" hidden>
+    <div class="season-heading">
       <img src="images/directory.svg" alt="" width="56" height="56">
       <h1 id="directory-heading" tabindex="-1">Executive Directory</h1>
       <p class="directory-total"></p>
