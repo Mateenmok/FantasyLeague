@@ -41,6 +41,29 @@
       bestKnownFor: "Admirer of Heliolisk, Toxapex, and Rotom-Fan. Has never missed a raw hypnosis in his life.",
       achievements: [],
     },
+    {
+      id: "flan",
+      code: "DELI",
+      name: "FLAN",
+      sprite: "images/iris-gen5bw2.png",
+      spriteOffset: "3.75%", // Three transparent rows below Iris's feet in the 80px sprite.
+      corporation: {
+        name: "Emboar's Head",
+        logo: "images/emboars-head.webp",
+        portraitBackground: "images/emboars-head-deli.webp",
+        portraitSign: "3.6% 26% / 28.5% auto",
+        accent: "#f3b94b",
+      },
+      title: "Torterra Researcher",
+      titleIcon: "../images/types/grass.png",
+      titleColor: "#a7e384",
+      seasons: [
+        { season: 0, team: "Daytona Torterras", placement: "8th" },
+        { season: 1, team: "Daytona Torterras", placement: "10th" },
+      ],
+      bestKnownFor: "Using his mascots in battle, even when it's not a good matchup, because he's just that loyal.",
+      achievements: [],
+    },
   ];
 
   const selectionKey = "pokeleague.season2.trainerId";

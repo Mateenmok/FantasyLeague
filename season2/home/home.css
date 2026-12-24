@@ -200,7 +200,7 @@ body::before {
   height: auto;
   bottom: 32.7%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, var(--sprite-offset, 0%));
   image-rendering: pixelated;
   user-select: none;
 }
@@ -242,7 +242,8 @@ body::before {
   letter-spacing: .02em;
   color: var(--gold);
 }
-.honor svg { width: .88em; flex: none; }
+.honor svg, .honor img { width: .88em; flex: none; }
+.honor img { height: .88em; border-radius: 50%; }
 
 .trainer-name {
   font-size: calc(17.5cqw * var(--name-scale));

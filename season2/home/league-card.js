@@ -6,6 +6,7 @@ export function createLeagueCard(trainer) {
   const { name, corporation, title, seasons, bestKnownFor, achievements } = trainer;
   card.setAttribute("aria-label", name + " · League Card");
   card.style.setProperty("--company-color", corporation.accent);
+  if (trainer.spriteOffset) card.style.setProperty("--sprite-offset", trainer.spriteOffset);
   if (corporation.portraitBackground) {
     card.style.setProperty("--portrait-background", `url("${corporation.portraitBackground}") center`);
     if (corporation.portraitSign) {
@@ -18,8 +19,16 @@ export function createLeagueCard(trainer) {
   card.querySelectorAll("[data-company]").forEach(el => { el.textContent = corporation.name; });
   card.querySelectorAll(".logo").forEach(img => { img.src = corporation.logo; });
   card.querySelector(".sprite").src = trainer.sprite;
-  card.querySelector(".honor").hidden = !title;
-  card.querySelector("[data-title]").textContent = title || "";
+  const honor = card.querySelector(".honor");
+  honor.hidden = !title;
+  honor.querySelector("[data-title]").textContent = title || "";
+  if (trainer.titleColor) honor.style.color = trainer.titleColor;
+  if (trainer.titleIcon) {
+    const icon = new Image();
+    icon.alt = "";
+    icon.src = trainer.titleIcon;
+    honor.querySelector("svg").replaceWith(icon);
+  }
 
   const record = card.querySelector(".record");
   for (const { season, team, placement } of seasons) {

@@ -59,6 +59,7 @@ async function enter(code) {
   for (const { code, id, name, company } of [
     { code: 'WoRm', id: 'pufferz', name: 'Pufferz', company: 'The Worm Depot' },
     { code: 'HyDrA', id: 'shdwemp', name: 'SHDWEMP', company: "Hydrapplebee's" },
+    { code: 'DeLi', id: 'flan', name: 'FLAN', company: "Emboar's Head" },
   ]) {
     for (const input of [code.toUpperCase(), '  ' + code + ' ']) {
       const result = await enter(input);
@@ -109,6 +110,9 @@ async function enter(code) {
     await db.exec(source('supabase/migrations/20261223160000_reserve_hydra_access_code.sql'));
     await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Hydra']), /guest_hydra_code_reserved/);
     await assert.rejects(db.query("insert into league_teams(team_access_code) values(' hydra ')"), /team_hydra_code_reserved/);
+    await db.exec(source('supabase/migrations/20261223161500_reserve_deli_access_code.sql'));
+    await assert.rejects(db.query('select register_flash_family_guest($1,$2)', ['GUEST1', 'Deli']), /guest_deli_code_reserved/);
+    await assert.rejects(db.query("insert into league_teams(team_access_code) values(' deli ')"), /team_deli_code_reserved/);
     const account = (await db.query('select register_flash_family_guest($1,$2) as account', ['GUEST1', 'Viewer Test'])).rows[0].account;
     assert.equal(account.isAdmin, false);
     assert.equal(account.teamId, null);
