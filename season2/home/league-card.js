@@ -8,7 +8,8 @@ export function createLeagueCard(trainer, { directory = false } = {}) {
   card.style.setProperty("--company-color", corporation.accent);
   if (trainer.spriteOffset) card.style.setProperty("--sprite-offset", trainer.spriteOffset);
   if (corporation.portraitBackground) {
-    card.style.setProperty("--portrait-background", `url("${corporation.portraitBackground}") center`);
+    card.style.setProperty("--portrait-background", `url("${corporation.portraitBackground}") center var(--portrait-y, 50%)`);
+    if (corporation.portraitY) card.style.setProperty("--portrait-y", corporation.portraitY);
     if (corporation.shadeSeason) card.querySelector(".harbor").classList.add("shade-season");
     if (corporation.portraitSign) {
       card.style.setProperty("--portrait-sign", `url("${corporation.logo}") ${corporation.portraitSign}`);

@@ -204,8 +204,8 @@ button, a { min-height: 44px; }
 /* Keep the sign in the artwork's coordinates as background-size: cover crops it. */
 .harbor.fit-sign { container-type: size; }
 .harbor.fit-sign::before {
-  inset: 50% auto auto 50%;
-  translate: -50% -50%;
+  inset: var(--portrait-y, 50%) auto auto 50%;
+  translate: -50% calc(-1 * var(--portrait-y, 50%));
   width: max(100%, calc(100cqh * var(--portrait-ratio)));
   aspect-ratio: var(--portrait-ratio);
 }
