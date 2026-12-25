@@ -43,6 +43,7 @@ function showPage() {
     home.querySelector(".league-card")?.remove();
     home.prepend(createLeagueCard(trainer));
     home.dataset.trainer = trainer.id;
+    home.querySelector('[href="corporate-hq.html"]').hidden = !trainer.corporation.headquarters;
     home.querySelector("nav").hidden = false;
   }
 }

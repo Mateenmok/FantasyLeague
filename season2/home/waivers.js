@@ -3,6 +3,7 @@ import { buildIndex, search, openWindow, pickupOptions } from "./waiver-rules.js
 import { element, pokemonCard, enamel } from "./waiver-ui.js";
 import { createPanel } from "./waiver-panel.js";
 import { showDetails } from "./waiver-details.js";
+import { mountTicketArt } from "./ticket-art.js";
 
 const trainer = window.PokeLeagueSeason2.current();
 const find = selector => document.querySelector(selector);
@@ -61,6 +62,7 @@ function gridNavigation(event) {
 }
 
 async function start() {
+  mountTicketArt();
   const { id } = trainer;
   const [{ pool }, dex] = await Promise.all([loadPool(), loadDex()]);
   const index = buildIndex(pool, dex);

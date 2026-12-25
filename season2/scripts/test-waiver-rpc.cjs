@@ -8,6 +8,7 @@ const path = require('node:path');
 const { seedSql, poolFile, sqlFile } = require('./seed-waivers.cjs');
 
 const migration = path.join(path.dirname(sqlFile), '20261219010000_season2_waivers.sql');
+const mascotMigration = path.join(path.dirname(sqlFile), '20261224220000_season2_worm_depot_mascot.sql');
 const publicTeams = [
   { id: 'shdwemp', code: 'HYDRA', migration: '20261223160100_season2_shdwemp.sql' },
   { id: 'flan', code: 'DELI', migration: '20261223161600_season2_flan.sql' },
@@ -94,6 +95,21 @@ assert.throws(() => seedSql([{id: 'ok', points: 2, conditional: {with: 'absent',
     await rules("start_at = now() - interval '2 hours', end_at = now() - interval '1 hour'");
     await assert.rejects(move('dondozo'), /closed/);
     await rules(open);
+    // Verify the real mascot registration, then restore the empty-roster fixture.
+    const empty = await snapshot();
+    await db.exec('reset role; begin;');
+    await db.exec(fs.readFileSync(mascotMigration, 'utf8'));
+    await db.exec('set role anon');
+    assert.deepEqual(await snapshot(), {
+      ...empty, mascot: 'orthworm', rosters: { ...empty.rosters, pufferz: ['orthworm'] },
+    });
+    const other = await read('shdwemp');
+    assert.equal(other.mascot, null);
+    assert.deepEqual(other.rosters.pufferz, ['orthworm']);
+    await assert.rejects(move(null, 'orthworm'), /mascot/);
+    await db.exec('rollback; set role anon');
+    assert.deepEqual(await snapshot(), empty);
+
     for (const team of publicTeams) {
       assert.equal((await read(team.id)).managerConfigured, false);
       await assert.rejects(move('dondozo', null, team.code, team.id), /authorization/);

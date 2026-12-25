@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a53">
+  <title>Corporate HQ | PokéLeague · Season 2</title>
+  <script src="season-nav.js"></script>
+  <link rel="icon" href="../images/favicon.webp" type="image/webp">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/jersey-10.woff2" crossorigin>
+  <link rel="stylesheet" href="season.css">
+  <link rel="stylesheet" href="waivers.css">
+  <link rel="stylesheet" href="waiver-details.css">
+  <link rel="stylesheet" href="waiver-ticket.css">
+  <link rel="stylesheet" href="waiver-theme.css">
+  <link rel="stylesheet" href="corporate-hq.css">
+  <script defer src="trainers.js"></script>
+  <script type="module" src="corporate-hq.js"></script>
+</head>
+<body class="hq">
+  <svg class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="ball" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd" d="M8 1h8v1h2v1h2v2h1v2h1v2h1v6h-1v2h-1v2h-1v2h-2v1h-2v1H8v-1H6v-1H4v-2H3v-2H2v-2H1V9h1V7h1V5h1V3h2V2h2zM8 4v1H6v2H5v2H4v2h3V9h2V8h6v1h2v2h3V9h-1V7h-1V5h-2V4zM4 14h3v1h2v1h6v-1h2v-1h3v1h-1v2h-1v2h-2v1H8v-1H6v-2H5v-2H4zM10 10h4v4h-4z"/>
+      </symbol>
+      <symbol id="summary" viewBox="0 0 20 20">
+        <path fill="currentColor" d="M2 11h4v7H2zm6-5h4v12H8zm6-4h4v16h-4z"/>
+      </symbol>
+      <symbol id="recent" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M3 2h2v3h2V3h3V2h7v1h3v2h2v3h1v8h-1v3h-2v2h-3v1h-7v-1H7v-2H5v-3h3v2h2v1h7v-1h2v-2h1V8h-1V6h-2V5h-7v1H8v2h3v2H3zM12 7h2v5h3v2h-5z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="season-header" data-brand>
+    <a href="./" data-return>My League Card</a>
+  </header>
+  <main class="season-page" aria-labelledby="company">
+    <div class="hq-identity">
+      <div class="season-heading">
+        <img src="images/hq.svg" width="40" height="40" alt="">
+        <span>Corporate HQ</span>
+      </div>
+      <h1 id="company"></h1>
+      <p class="executive"><img id="sprite" width="52" height="52" alt=""><span>CEO</span> <strong id="ceo"></strong></p>
+    </div>
+    <p class="sync" role="status">Loading team…</p>
+    <div class="hq-layout" hidden>
+      <section class="rack" aria-labelledby="active">
+        <header class="bar">
+          <h2 id="active"><svg aria-hidden="true"><use href="#ball"/></svg>Active roster <span id="open-slots"></span></h2>
+          <a class="market-link" href="waivers.html"><img src="images/waivers.svg" width="28" height="28" alt="">Waiver Market</a>
+        </header>
+        <div class="shelves" id="shelves"></div>
+      </section>
+      <section class="report" aria-labelledby="overview">
+        <header class="bar"><h2 id="overview"><svg aria-hidden="true"><use href="#summary"/></svg>Team overview</h2></header>
+        <div class="budget">
+          <div class="budget-line"><span><strong id="used"></strong> points used</span><span id="remaining"></span></div>
+          <div class="meter" aria-hidden="true"></div>
+        </div>
+        <dl class="metrics">
+          <div><dt>Roster slots</dt><dd id="slots"></dd></div>
+          <div><dt>Mega eligible</dt><dd><img src="../images/icons/mega-evolution-v2.webp" alt="" width="19" height="19"><span id="mega-count"></span></dd></div>
+          <div><dt>Waiver pickups</dt><dd id="availability"></dd></div>
+          <div><dt>Roster types</dt><dd id="types"></dd></div>
+        </dl>
+        <section class="defense" aria-labelledby="matchups">
+          <h3 id="matchups">Defensive matchups</h3>
+          <dl>
+            <div><dt>Weak to</dt><dd id="weak"></dd></div>
+            <div><dt>Resists</dt><dd id="resist"></dd></div>
+            <div><dt>Immune to</dt><dd id="immune"></dd></div>
+          </dl>
+          <p id="basis">Base types only. Abilities are excluded.</p>
+        </section>
+      </section>
+      <section class="activity" aria-labelledby="recent-title">
+        <header class="bar"><h2 id="recent-title"><svg aria-hidden="true"><use href="#recent"/></svg>Recent activity</h2></header>
+        <ul id="moves"></ul>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to view Corporate HQ.</noscript>
+  </main>
+</body>
+</html>

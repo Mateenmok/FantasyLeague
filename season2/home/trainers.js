@@ -11,6 +11,7 @@
         name: "The Worm Depot",
         logo: "images/worm-depot.jpg",
         portraitBackground: "images/worm-depot-warehouse.webp",
+        headquarters: "images/worm-depot-hq.webp",
         accent: "#ff722d",
       },
       title: "Season 0 Champion",
